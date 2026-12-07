@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ACADEMIC360" />
+  <title>ACADEMIC360 • Cloud-Synced Academic Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            bgDark: '#0b0d17',
+            cardDark: '#141829',
+            cardElevated: '#1c2238',
+            brandViolet: '#7c5cff',
+            brandCyan: '#38bdf8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #06080f;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 92, 255, 0.35); border-radius: 9999px; }
+
+    /* Tactile pressable button with radial ripple */
+    .pressable {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s var(--ease-pop), background-color 0.25s var(--ease-spring), border-color 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring);
+      will-change: transform;
+    }
+    .pressable:active {
+      transform: scale(0.965);
+    }
+
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, rgba(124, 92, 255, 0.14) 60%, transparent 100%);
+      animation: rippleAnim 0.52s var(--ease-spring) forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+
+    /* Screen transitions */
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeUpSoft {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-slide-right { animation: slideInRight 0.34s var(--ease-spring) forwards; }
+    .anim-slide-left  { animation: slideInLeft  0.34s var(--ease-spring) forwards; }
+    .anim-fade-up     { animation: fadeUpSoft   0.28s var(--ease-spring) forwards; }
+
+    /* Sliding pill indicator */
+    .sliding-pill {
+      transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring), opacity 0.25s var(--ease-spring);
+      will-change: transform, width;
+    }
+
+    /* Smooth CSS Grid Accordion */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--ease-spring), opacity 0.28s var(--ease-spring);
+      opacity: 0;
+    }
+    .accordion-body.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner { overflow: hidden; }
+    .accordion-chevron { transition: transform 0.34s var(--ease-spring); }
+    .accordion-chevron.open { transform: rotate(180deg); }
+
+    /* Progress bars & SVG rings */
+    .smooth-bar {
+      transition: width 0.55s var(--ease-spring), background-color 0.35s var(--ease-spring);
+    }
+    .smooth-ring {
+      transition: stroke-dashoffset 0.65s var(--ease-spring), stroke 0.35s var(--ease-spring);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.25s var(--ease-spring), visibility 0.25s;
+    }
+    .modal-backdrop.closed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      transition: transform 0.36s var(--ease-spring), opacity 0.28s var(--ease-spring);
+    }
+    .modal-backdrop.closed .modal-sheet {
+      transform: translateY(24px) scale(0.97);
+      opacity: 0;
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c5cff, #38bdf8);
+      border: 2.5px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(124, 92, 255, 0.65);
+      transition: transform 0.2s var(--ease-pop);
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.18);
+    }
+
+    /* Glow cards */
+    .glow-alert {
+      box-shadow: 0 0 36px -10px rgba(244, 63, 94, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .glow-safe {
+      box-shadow: 0 0 36px -10px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .glow-brand {
+      box-shadow: 0 0 32px -10px rgba(124, 92, 255, 0.45);
+    }
+
+    /* Toast */
+    #toast {
+      transition: opacity 0.28s var(--ease-spring), transform 0.34s var(--ease-spring);
+    }
+    #toast.toast-hidden {
+      opacity: 0;
+      transform: translate(-50%, 16px) scale(0.95);
+      pointer-events: none;
+    }
+    #toast.toast-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.8s linear infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start md:py-5 md:px-4 selection:bg-brandViolet/30">
+
+  <!-- Ambient Desktop Glow -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden hidden md:block">
+    <div class="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-brandViolet/15 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 right-1/4 w-[440px] h-[440px] bg-brandCyan/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Centered Mobile PWA Shell -->
+  <div id="app-shell" class="relative w-full md:max-w-[440px] min-h-screen md:min-h-[860px] md:h-[870px] bg-bgDark md:rounded-[36px] md:border md:border-white/10 md:shadow-[0_24px_80px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden">
+
+    <!-- Sticky Glass Top Header -->
+    <header class="sticky top-0 z-30 bg-bgDark/85 backdrop-blur-xl border-b border-white/10 px-4 pt-3.5 pb-3 flex items-center justify-between gap-2">
+      <button onclick="openModal('profile-modal')" class="pressable flex items-center gap-2.5 text-left rounded-2xl pr-2 py-0.5">
+        <div id="header-avatar" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brandViolet via-indigo-500 to-brandCyan flex items-center justify-center shadow-lg shadow-brandViolet/30 font-extrabold text-sm text-white select-none shrink-0">
+          K
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="header-greeting" class="text-sm font-extrabold tracking-tight text-white truncate">Hi, Kash</h1>
+            <span id="header-section" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brandViolet/20 text-indigo-300 border border-brandViolet/30">K4P25ZX</span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <p id="sync-status" class="text-[10px] text-slate-400 font-medium">Cloud Synced</p>
+          </div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- PWA Install / Offline Info Button -->
+        <button onclick="openModal('pwa-modal')" title="Install PWA & Offline Info" class="pressable p-2 rounded-xl bg-cardDark hover:bg-cardElevated border border-white/10 text-brandCyan">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+        </button>
+
+        <!-- Profile / Settings Button -->
+        <button onclick="openModal('profile-modal')" title="Profile & Cloud Account" class="pressable p-2 rounded-xl bg-cardDark hover:bg-cardElevated border border-white/10 text-slate-300 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="main-content" class="flex-1 overflow-y-auto px-4 pt-4 pb-28">
+      <!-- Dynamic view rendered here -->
+    </main>
+
+    <!-- Floating Glassmorphic Toast with optional Undo -->
+    <div id="toast" class="toast-hidden fixed md:absolute bottom-24 left-1/2 z-50 bg-cardElevated/95 backdrop-blur-xl border border-brandViolet/40 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-brandCyan shrink-0"></span>
+      <span id="toast-text">Updated</span>
+      <button id="toast-undo-btn" onclick="handleUndo()" class="hidden text-brandCyan hover:text-white font-extrabold underline underline-offset-2 ml-1">Undo</button>
+    </div>
+
+    <!-- Floating Bottom Navigation Bar with Sliding Pill -->
+    <div class="fixed md:absolute bottom-3 inset-x-3 z-30">
+      <nav class="relative bg-cardDark/90 backdrop-blur-xl border border-white/15 rounded-2xl p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
+        <div id="nav-pill" class="sliding-pill absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-brandViolet/25 border border-brandViolet/40 pointer-events-none"></div>
+        <div class="relative grid grid-cols-5">
+          <button onclick="switchTab('home')" data-tab="home" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span class="text-[10px] font-semibold">Home</span>
+          </button>
+
+          <button onclick="switchTab('recovery')" data-tab="recovery" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl relative">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span class="text-[10px] font-semibold">Recovery</span>
+            <span id="recovery-badge" class="absolute top-1.5 right-3.5 w-2 h-2 rounded-full bg-rose-500"></span>
+          </button>
+
+          <button onclick="switchTab('attendance')" data-tab="attendance" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span class="text-[10px] font-semibold">Attendance</span>
+          </button>
+
+          <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span class="text-[10px] font-semibold">Exam Hub</span>
+          </button>
+
+          <button onclick="switchTab('cgpa')" data-tab="cgpa" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+            <span class="text-[10px] font-semibold">CGPA</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS (PROFILE, PWA INFO, ADD CLASS, ADD/EDIT SUBJECT, AI IMPORT)    -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Profile & Cloud Account Modal -->
+    <div id="profile-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white">Profile & Cloud Sync</h3>
+          <button onclick="closeModal('profile-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+        </div>
+
+        <form onsubmit="saveProfile(event)" class="space-y-3">
+          <div>
+            <label class="text-[11px] font-semibold text-slate-400 block mb-1">Student Name</label>
+            <input id="prof-name" type="text" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Section</label>
+              <input id="prof-section" type="text" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Group</label>
+              <input id="prof-group" type="text" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-400 block mb-1">Attendance Threshold (%)</label>
+            <input id="prof-threshold" type="number" min="50" max="95" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+          </div>
+
+          <div class="p-3 rounded-xl bg-bgDark border border-white/10 space-y-1">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-brandCyan">Cloud Account ID</p>
+            <p id="prof-uid" class="text-[10px] font-mono text-slate-400 break-all">Connecting...</p>
+          </div>
+
+          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold shadow-lg shadow-brandViolet/30">
+            Save Profile to Cloud
+          </button>
+        </form>
+
+        <div class="pt-2 border-t border-white/10">
+          <button onclick="resetToDemoData()" class="pressable w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold">
+            Reset Workspace to Kash (K4P25ZX) Demo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. PWA Install & Offline Info Modal -->
+    <div id="pwa-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white">Install ACADEMIC360 PWA</h3>
+          <button onclick="closeModal('pwa-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+          <p>Run <strong>ACADEMIC360</strong> like a native app right from your phone's home screen with instant cloud sync:</p>
+          <div class="p-3 rounded-xl bg-bgDark border border-white/10 space-y-1.5">
+            <p class="font-bold text-brandCyan">Android (Chrome)</p>
+            <p class="text-[11px] text-slate-400">Tap the <strong>⋮ Menu</strong> → <strong>Add to Home screen</strong> → <strong>Install</strong>.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-bgDark border border-white/10 space-y-1.5">
+            <p class="font-bold text-brandViolet">iOS (Safari)</p>
+            <p class="text-[11px] text-slate-400">Tap the <strong>Share</strong> icon → scroll down → <strong>Add to Home Screen</strong>.</p>
+          </div>
+        </div>
+        <button onclick="closeModal('pwa-modal')" class="pressable w-full py-2.5 rounded-xl bg-brandViolet text-white text-xs font-bold">Got it</button>
+      </div>
+    </div>
+
+    <!-- 3. Add Timetable Class Modal -->
+    <div id="add-class-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white">Add Timetable Class</h3>
+          <button onclick="closeModal('add-class-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+        </div>
+        <form onsubmit="handleAddClass(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Day</label>
+              <select id="cls-day" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="Mon">Monday</option>
+                <option value="Tue">Tuesday</option>
+                <option value="Wed">Wednesday</option>
+                <option value="Thu">Thursday</option>
+                <option value="Fri">Friday</option>
+                <option value="Sat">Saturday</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Course Code</label>
+              <input id="cls-code" type="text" required placeholder="e.g. CSE202" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white uppercase outline-none focus:border-brandViolet" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Time Range</label>
+              <input id="cls-time" type="text" required placeholder="09:20-10:10 AM" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Room</label>
+              <input id="cls-room" type="text" required placeholder="26-106" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+            </div>
+          </div>
+          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold">
+            Add to Timetable
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 4. Add / Edit Subject Modal -->
+    <div id="subject-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 id="sub-modal-title" class="text-base font-extrabold text-white">Add Subject</h3>
+          <button onclick="closeModal('subject-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+        </div>
+        <form onsubmit="handleSaveSubject(event)" class="space-y-3">
+          <input id="sub-edit-orig" type="hidden" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Course Code</label>
+              <input id="sub-code" type="text" required placeholder="e.g. CSE202" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white uppercase outline-none focus:border-brandViolet" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Room</label>
+              <input id="sub-room" type="text" required placeholder="26-106" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Attended</label>
+              <input id="sub-att" type="number" min="0" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Total</label>
+              <input id="sub-tot" type="number" min="0" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Exam (Days)</label>
+              <input id="sub-days" type="number" min="1" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+          </div>
+          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold">
+            Save Subject
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 5. AI Timetable Screenshot Import Modal -->
+    <div id="ai-import-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-brandCyan/30 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[82vh] flex flex-col">
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-brandCyan/20 text-brandCyan">AI Vision</span>
+            <h3 class="text-sm font-extrabold text-white">Timetable Screenshot Import</h3>
+          </div>
+          <button onclick="closeModal('ai-import-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+        </div>
+
+        <div id="ai-import-body" class="overflow-y-auto space-y-3 flex-1 pr-1">
+          <!-- Upload or Loading or Preview state rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden File Input for Timetable Screenshot -->
+    <input id="timetable-file-input" type="file" accept="image/*" class="hidden" onchange="handleTimetableImageSelected(event)" />
+  </div>
+
+  <!-- Firebase + App Logic Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // GLOBAL RADIAL RIPPLE ON .pressable
+    // =========================================================================
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target.closest('.pressable');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple-effect';
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      target.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+
+    // =========================================================================
+    // CONSTANTS & INITIAL SEED DATA (KASH • SECTION K4P25ZX)
+    // =========================================================================
+    const TAB_ORDER = ['home', 'recovery', 'attendance', 'exam', 'cgpa'];
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const DAY_FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+
+    function getSeedWorkspace() {
+      return {
+        profile: {
+          name: 'Kash',
+          section: 'K4P25ZX',
+          group: 'All',
+          threshold: 80
+        },
+        subjects: [
+          {
+            code: 'CSE202',
+            room: '26-106',
+            attended: 17,
+            total: 23, // 74%
+            examDays: 12,
+            topics: [
+              { id: 'c202_1', title: 'Unit 1: OOP Fundamentals & Classes', done: true },
+              { id: 'c202_2', title: 'Unit 2: Inheritance & Polymorphism', done: true },
+              { id: 'c202_3', title: 'Unit 3: Operator Overloading & Templates', done: false },
+              { id: 'c202_4', title: 'Unit 4: Exception Handling & File Streams', done: false },
+              { id: 'c202_5', title: 'Unit 5: STL Containers & Iterators', done: false }
+            ]
+          },
+          {
+            code: 'CSE306',
+            room: '26-106',
+            attended: 16,
+            total: 20, // 80%
+            examDays: 15,
+            topics: [
+              { id: 'c306_1', title: 'Unit 1: OSI & TCP/IP Reference Models', done: true },
+              { id: 'c306_2', title: 'Unit 2: Data Link Layer & Framing', done: true },
+              { id: 'c306_3', title: 'Unit 3: IPv4 Subnetting & Routing', done: true },
+              { id: 'c306_4', title: 'Unit 4: Transport Layer (TCP/UDP)', done: false }
+            ]
+          },
+          {
+            code: 'MTH401',
+            room: '25-503',
+            attended: 16,
+            total: 21, // 76%
+            examDays: 14,
+            topics: [
+              { id: 'm401_1', title: 'Unit 1: Propositional & Predicate Logic', done: true },
+              { id: 'm401_2', title: 'Unit 2: Relations, Posets & Lattices', done: true },
+              { id: 'm401_3', title: 'Unit 3: Recurrence Relations', done: false },
+              { id: 'm401_4', title: 'Unit 4: Graph Theory & Trees', done: false }
+            ]
+          },
+          {
+            code: 'INT335',
+            room: '25-503',
+            attended: 22,
+            total: 25, // 88%
+            examDays: 18,
+            topics: [
+              { id: 'i335_1', title: 'Unit 1: Web Architecture & Modern JS', done: true },
+              { id: 'i335_2', title: 'Unit 2: REST APIs & Async Data Flows', done: true },
+              { id: 'i335_3', title: 'Unit 3: State Management & Security', done: true },
+              { id: 'i335_4', title: 'Unit 4: Deployment & Performance', done: false }
+            ]
+          },
+          {
+            code: 'CSE423',
+            room: '25-503',
+            attended: 20,
+            total: 22, // 91%
+            examDays: 21,
+            topics: [
+              { id: 'c423_1', title: 'Unit 1: Virtualization & Cloud Models', done: true },
+              { id: 'c423_2', title: 'Unit 2: Containers & Orchestration', done: true },
+              { id: 'c423_3', title: 'Unit 3: Serverless & Cloud Security', done: true }
+            ]
+          }
+        ],
+        timetable: {
+          Mon: [
+            { id: 'mon1', time: '09:20-10:10 AM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'mon2', time: '10:10-11:00 AM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'mon3', time: '12:40-01:30 PM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'mon4', time: '02:20-03:10 PM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: false }
+          ],
+          Tue: [
+            { id: 'tue1', time: '09:20-10:10 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'tue2', time: '10:10-11:00 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'tue3', time: '11:00-11:50 AM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'tue4', time: '12:40-01:30 PM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'tue5', time: '02:20-03:10 PM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: false },
+            { id: 'tue6', time: '03:10-04:00 PM', code: 'CSE423', room: '25-503', type: 'Lecture', alarm: false }
+          ],
+          Wed: [
+            { id: 'wed1', time: '09:20-10:10 AM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'wed2', time: '11:00-11:50 AM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'wed3', time: '02:20-03:10 PM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true }
+          ],
+          Thu: [
+            { id: 'thu1', time: '10:10-11:00 AM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'thu2', time: '11:00-11:50 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'thu3', time: '03:10-04:00 PM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true }
+          ],
+          Fri: [
+            { id: 'fri1', time: '09:20-10:10 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'fri2', time: '11:00-11:50 AM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'fri3', time: '02:20-03:10 PM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: false }
+          ],
+          Sat: []
+        },
+        recoveryTasks: [
+          {
+            id: 'r1',
+            title: 'Attend Tuesday double CSE202 lectures (09:20 & 10:10 AM)',
+            impact: 'Boosts CSE202 from 74% toward 80% threshold',
+            tag: 'CSE202 • Attendance',
+            priority: 'Critical',
+            done: false
+          },
+          {
+            id: 'r2',
+            title: 'Attend next 4 MTH401 classes in Room 25-503',
+            impact: 'Recovers MTH401 from 76% → 80% safe zone',
+            tag: 'MTH401 • Attendance',
+            priority: 'Critical',
+            done: false
+          },
+          {
+            id: 'r3',
+            title: 'Finish CSE202 Unit 3 (Templates & Overloading)',
+            impact: 'High-weightage mid-sem topic (12 days left)',
+            tag: 'CSE202 • Syllabus',
+            priority: 'High',
+            done: false
+          },
+          {
+            id: 'r4',
+            title: 'Solve MTH401 Graph Theory PYQ set',
+            impact: 'Protects 8.5 CGPA target before exams',
+            tag: 'MTH401 • Exam Prep',
+            priority: 'High',
+            done: false
+          }
+        ],
+        cgpa: {
+          semesters: [
+            { label: 'Sem 1', sgpa: 7.4 },
+            { label: 'Sem 2', sgpa: 7.7 },
+            { label: 'Sem 3', sgpa: 8.1 },
+            { label: 'Sem 4', sgpa: 8.2 }
+          ],
+          targetCgpa: 8.5,
+          remainingSems: 2
+        },
+        dailyCheckins: {} // { "Tue_tue1": "present" | "absent" | "cancelled" }
+      };
+    }
+
+    // Local UI State
+    let workspace = getSeedWorkspace();
+    let ui = {
+      activeTab: 'home',
+      slideDir: 'right',
+      selectedDay: 'Tue',
+      openAccordions: { CSE202: true },
+      aiGeneratingRecovery: false,
+      parsedClassesPreview: null,
+      lastUndoAction: null
+    };
+
+    // =========================================================================
+    // FIREBASE CLOUD SYNC SETUP (MANDATORY RULES 1, 2, 3)
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeDoc = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'academic360-pwa';
+
+    function setSyncUI(status, colorClass) {
+      const dot = document.getElementById('sync-dot');
+      const txt = document.getElementById('sync-status');
+      if (!dot || !txt) return;
+      dot.className = `w-1.5 h-1.5 rounded-full ${colorClass}`;
+      txt.textContent = status;
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setSyncUI('Local Preview Mode', 'bg-amber-400');
+          document.getElementById('prof-uid').textContent = 'Local Session (No Cloud Config)';
+          render(true);
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        setSyncUI('Connecting...', 'bg-amber-400');
+
+        // RULE 3: Auth FIRST before any Firestore operation
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (!user) return;
+          document.getElementById('prof-uid').textContent = user.uid;
+
+          // RULE 1: Strict private user path
+          const docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'workspace', 'main');
+
+          if (unsubscribeDoc) unsubscribeDoc();
+          unsubscribeDoc = onSnapshot(docRef, async (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              // Merge safely with defaults
+              workspace = {
+                ...getSeedWorkspace(),
+                ...data,
+                profile: { ...getSeedWorkspace().profile, ...(data.profile || {}) },
+                timetable: { ...getSeedWorkspace().timetable, ...(data.timetable || {}) },
+                cgpa: { ...getSeedWorkspace().cgpa, ...(data.cgpa || {}) },
+                dailyCheckins: data.dailyCheckins || {}
+              };
+              setSyncUI('Cloud Synced', 'bg-emerald-400');
+              render(false);
+            } else {
+              // First load for brand-new account -> pre-seed Kash workspace
+              setSyncUI('Seeding Cloud...', 'bg-brandCyan');
+              await setDoc(docRef, workspace);
+              setSyncUI('Cloud Synced', 'bg-emerald-400');
+              render(true);
+            }
+          }, (err) => {
+            console.error('Firestore listener error:', err);
+            setSyncUI('Offline Mode', 'bg-rose-400');
+          });
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setSyncUI('Local Mode', 'bg-amber-400');
+        render(true);
+      }
+    }
+
+    async function persistWorkspace() {
+      render(false);
+      if (!db || !currentUser) return;
+      try {
+        setSyncUI('Syncing...', 'bg-brandCyan');
+        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'workspace', 'main');
+        await setDoc(docRef, workspace);
+        setSyncUI('Cloud Synced', 'bg-emerald-400');
+      } catch (err) {
+        console.error('Save error:', err);
+        setSyncUI('Sync Error', 'bg-rose-400');
+      }
+    }
+
+    // =========================================================================
+    // GEMINI API HELPER (EXPONENTIAL BACKOFF)
+    // =========================================================================
+    async function callGeminiWithBackoff(payload, retries = 3) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      let delay = 1000;
+      for (let i = 0; i < retries; i++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          if (i === retries - 1) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // =========================================================================
+    // ACADEMIC MATH HELPERS
+    // =========================================================================
+    const getThreshold = () => (workspace.profile.threshold || 80) / 100;
+    const getSubject = (code) => workspace.subjects.find(s => s.code.toUpperCase() === code.toUpperCase());
+    const getSubjectPct = (sub) => (!sub || sub.total === 0) ? 100 : Math.round((sub.attended / sub.total) * 100);
+
+    function getClassesToRecover(sub) {
+      const th = getThreshold();
+      if (!sub || sub.total === 0 || sub.attended / sub.total >= th) return 0;
+      return Math.ceil((th * sub.total - sub.attended) / (1 - th));
+    }
+
+    function getSafeMissCount(sub) {
+      const th = getThreshold();
+      if (!sub || sub.total === 0 || sub.attended / sub.total < th) return 0;
+      return Math.max(0, Math.floor(sub.attended / th - sub.total));
+    }
+
+    function getOverallAttendance() {
+      const att = workspace.subjects.reduce((a, s) => a + s.attended, 0);
+      const tot = workspace.subjects.reduce((a, s) => a + s.total, 0);
+      return tot ? Math.round((att / tot) * 100) : 100;
+    }
+
+    function getSubjectSyllabusPct(sub) {
+      if (!sub.topics || !sub.topics.length) return 0;
+      return Math.round((sub.topics.filter(t => t.done).length / sub.topics.length) * 100);
+    }
+
+    function getOverallSyllabusPct() {
+      let d = 0, t = 0;
+      workspace.subjects.forEach(s => {
+        t += (s.topics || []).length;
+        d += (s.topics || []).filter(x => x.done).length;
+      });
+      return t ? Math.round((d / t) * 100) : 0;
+    }
+
+    function getCurrentCgpa() {
+      const sems = workspace.cgpa.semesters || [];
+      if (!sems.length) return 0;
+      return +(sems.reduce((a, s) => a + Number(s.sgpa), 0) / sems.length).toFixed(2);
+    }
+
+    function getRequiredSgpa() {
+      const done = workspace.cgpa.semesters.length;
+      const rem = workspace.cgpa.remainingSems;
+      const cur = getCurrentCgpa();
+      return +(((workspace.cgpa.targetCgpa * (done + rem)) - (cur * done)) / rem).toFixed(2);
+    }
+
+    // =========================================================================
+    // TOAST & MODALS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg, undoFn = null) {
+      const toast = document.getElementById('toast');
+      const undoBtn = document.getElementById('toast-undo-btn');
+      document.getElementById('toast-text').textContent = msg;
+      ui.lastUndoAction = undoFn;
+      undoBtn.classList.toggle('hidden', !undoFn);
+
+      toast.classList.remove('toast-hidden');
+      toast.classList.add('toast-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-visible');
+        toast.classList.add('toast-hidden');
+        ui.lastUndoAction = null;
+      }, undoFn ? 4200 : 2400);
+    }
+
+    window.handleUndo = function () {
+      if (ui.lastUndoAction) {
+        ui.lastUndoAction();
+        ui.lastUndoAction = null;
+        document.getElementById('toast').classList.add('toast-hidden');
+        document.getElementById('toast').classList.remove('toast-visible');
+      }
+    };
+
+    window.openModal = function (id) {
+      if (id === 'profile-modal') {
+        document.getElementById('prof-name').value = workspace.profile.name;
+        document.getElementById('prof-section').value = workspace.profile.section;
+        document.getElementById('prof-group').value = workspace.profile.group;
+        document.getElementById('prof-threshold').value = workspace.profile.threshold;
+      } else if (id === 'add-class-modal') {
+        document.getElementById('cls-day').value = ui.selectedDay;
+      }
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('closed');
+        el.classList.add('open');
+      }
+    };
+
+    window.closeModal = function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('open');
+        el.classList.add('closed');
+      }
+    };
+
+    // =========================================================================
+    // NAVIGATION & SLIDING PILLS
+    // =========================================================================
+    function updateNavPill() {
+      const pill = document.getElementById('nav-pill');
+      const idx = TAB_ORDER.indexOf(ui.activeTab);
+      const btns = document.querySelectorAll('.nav-btn');
+      if (!pill || !btns.length) return;
+      const activeBtn = btns[idx];
+      pill.style.width = activeBtn.offsetWidth + 'px';
+      pill.style.transform = `translateX(${activeBtn.offsetLeft - 6}px)`;
+      btns.forEach((btn, i) => {
+        btn.classList.toggle('text-white', i === idx);
+        btn.classList.toggle('text-slate-400', i !== idx);
+      });
+    }
+
+    function positionSlidingPill(containerId, pillId, activeIndex) {
+      const container = document.getElementById(containerId);
+      const pill = document.getElementById(pillId);
+      if (!container || !pill) return;
+      const items = container.querySelectorAll('[data-pill-item]');
+      const activeItem = items[activeIndex];
+      if (!activeItem) return;
+      pill.style.width = activeItem.offsetWidth + 'px';
+      pill.style.transform = `translateX(${activeItem.offsetLeft - 4}px)`;
+    }
+
+    window.switchTab = function (tab) {
+      const newIdx = TAB_ORDER.indexOf(tab);
+      const oldIdx = TAB_ORDER.indexOf(ui.activeTab);
+      ui.slideDir = newIdx >= oldIdx ? 'right' : 'left';
+      ui.activeTab = tab;
+      render(true);
+      document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // =========================================================================
+    // PROFILE & WORKSPACE ACTIONS
+    // =========================================================================
+    window.saveProfile = function (e) {
+      e.preventDefault();
+      workspace.profile.name = document.getElementById('prof-name').value.trim() || 'Kash';
+      workspace.profile.section = document.getElementById('prof-section').value.trim() || 'K4P25ZX';
+      workspace.profile.group = document.getElementById('prof-group').value.trim() || 'All';
+      workspace.profile.threshold = Math.min(95, Math.max(50, parseInt(document.getElementById('prof-threshold').value, 10) || 80));
+      closeModal('profile-modal');
+      persistWorkspace();
+      showToast('Profile saved to cloud');
+    };
+
+    window.resetToDemoData = function () {
+      workspace = getSeedWorkspace();
+      closeModal('profile-modal');
+      persistWorkspace();
+      showToast('Workspace reset to Kash (K4P25ZX)');
+    };
+
+    // =========================================================================
+    // TIMETABLE & ONE-TAP DAILY CHECK-IN ACTIONS
+    // =========================================================================
+    window.selectDay = function (day) {
+      ui.selectedDay = day;
+      render(false);
+    };
+
+    window.toggleClassAlarm = function (day, slotId) {
+      const slot = (workspace.timetable[day] || []).find(c => c.id === slotId);
+      if (!slot) return;
+      slot.alarm = !slot.alarm;
+      persistWorkspace();
+      showToast(`${slot.code} alarm ${slot.alarm ? 'ON' : 'OFF'}`);
+    };
+
+    window.deleteTimetableSlot = function (day, slotId) {
+      workspace.timetable[day] = (workspace.timetable[day] || []).filter(c => c.id !== slotId);
+      persistWorkspace();
+      showToast('Class removed from timetable');
+    };
+
+    window.handleAddClass = function (e) {
+      e.preventDefault();
+      const day = document.getElementById('cls-day').value;
+      const code = document.getElementById('cls-code').value.trim().toUpperCase();
+      const time = document.getElementById('cls-time').value.trim();
+      const room = document.getElementById('cls-room').value.trim();
+
+      if (!workspace.timetable[day]) workspace.timetable[day] = [];
+      workspace.timetable[day].push({
+        id: 'cls_' + Date.now(),
+        time, code, room, type: 'Lecture', alarm: true
+      });
+
+      // Auto-create subject if it doesn't exist yet
+      if (!getSubject(code)) {
+        workspace.subjects.push({
+          code, room, attended: 0, total: 0, examDays: 20,
+          topics: [{ id: 't_' + Date.now(), title: 'Unit 1: Core Concepts', done: false }]
+        });
+      }
+
+      closeModal('add-class-modal');
+      ui.selectedDay = day;
+      persistWorkspace();
+      showToast(`Added ${code} to ${DAY_FULL[day]}`);
+    };
+
+    window.oneTapCheckIn = function (day, slotId, status) {
+      const slot = (workspace.timetable[day] || []).find(c => c.id === slotId);
+      if (!slot) return;
+      const key = `${day}_${slotId}`;
+      const prevStatus = workspace.dailyCheckins[key] || null;
+      if (prevStatus === status) return;
+
+      const sub = getSubject(slot.code);
+      const prevAtt = sub ? sub.attended : 0;
+      const prevTot = sub ? sub.total : 0;
+
+      // Revert previous check-in effect if changing status
+      if (sub && prevStatus === 'present') { sub.attended = Math.max(0, sub.attended - 1); sub.total = Math.max(0, sub.total - 1); }
+      if (sub && prevStatus === 'absent')  { sub.total = Math.max(0, sub.total - 1); }
+
+      // Apply new check-in effect
+      if (sub && status === 'present') { sub.attended += 1; sub.total += 1; }
+      if (sub && status === 'absent')  { sub.total += 1; }
+
+      workspace.dailyCheckins[key] = status;
+      persistWorkspace();
+
+      const label = status === 'present' ? 'Present' : status === 'absent' ? 'Absent' : 'Cancelled';
+      showToast(`${slot.code} marked ${label}`, () => {
+        if (sub) { sub.attended = prevAtt; sub.total = prevTot; }
+        if (prevStatus) workspace.dailyCheckins[key] = prevStatus;
+        else delete workspace.dailyCheckins[key];
+        persistWorkspace();
+      });
+    };
+
+    // =========================================================================
+    // AI FEATURE 1: GEMINI TIMETABLE SCREENSHOT IMPORT
+    // =========================================================================
+    window.triggerTimetableUpload = function () {
+      document.getElementById('timetable-file-input').value = '';
+      document.getElementById('timetable-file-input').click();
+    };
+
+    window.handleTimetableImageSelected = async function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      openModal('ai-import-modal');
+      const body = document.getElementById('ai-import-body');
+      body.innerHTML = `
+        <div class="py-10 flex flex-col items-center justify-center text-center space-y-3">
+          <div class="w-10 h-10 rounded-full border-2 border-brandCyan border-t-transparent spinner"></div>
+          <p class="text-xs font-bold text-white">Analyzing Timetable with Gemini Vision...</p>
+          <p class="text-[11px] text-slate-400">Extracting days, timings, course codes & room numbers.</p>
+        </div>
+      `;
+
+      try {
+        const base64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(',')[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: "Extract all college timetable classes from this screenshot. Return a JSON array of objects with fields: day (one of Mon, Tue, Wed, Thu, Fri, Sat), time (e.g. '09:20-10:10 AM'), code (course code like 'CSE202'), room (like '26-106'), section (like 'K4P25ZX' or empty string), type (e.g. 'Lecture' or 'Lab')." },
+              { inlineData: { mimeType: file.type || 'image/png', data: base64 } }
+            ]
+          }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  day: { type: "STRING" },
+                  time: { type: "STRING" },
+                  code: { type: "STRING" },
+                  room: { type: "STRING" },
+                  section: { type: "STRING" },
+                  type: { type: "STRING" }
+                },
+                required: ["day", "time", "code", "room"]
+              }
+            }
+          }
+        };
+
+        const result = await callGeminiWithBackoff(payload);
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(text || '[]');
+        ui.parsedClassesPreview = parsed;
+
+        if (!parsed.length) {
+          body.innerHTML = `<p class="text-xs text-rose-300 text-center py-6">No timetable classes detected. Try a clearer screenshot.</p>`;
+          return;
+        }
+
+        body.innerHTML = `
+          <p class="text-xs text-slate-300">Found <strong class="text-brandCyan">${parsed.length} classes</strong>. Review & import into your cloud timetable:</p>
+          <div class="space-y-2">
+            ${parsed.map(c => `
+              <div class="p-3 rounded-xl bg-bgDark border border-white/10 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-extrabold text-white">${c.code} <span class="text-brandCyan font-semibold">• ${c.day}</span></p>
+                  <p class="text-[11px] text-slate-400">${c.time} • R: ${c.room || 'TBA'}</p>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-brandViolet/20 text-indigo-300">${c.type || 'Lecture'}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal('ai-import-modal')" class="pressable flex-1 py-2.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Cancel</button>
+            <button onclick="confirmAIImport()" class="pressable flex-1 py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-brandCyan text-white text-xs font-bold shadow-lg">Import to Cloud</button>
+          </div>
+        `;
+      } catch (err) {
+        console.error('AI Import Error:', err);
+        body.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-center space-y-2">
+            <p class="text-xs font-bold text-rose-300">Could not parse screenshot</p>
+            <p class="text-[11px] text-slate-400">Please check your connection and try again.</p>
+          </div>
+        `;
+      }
+    };
+
+    window.confirmAIImport = function () {
+      const list = ui.parsedClassesPreview || [];
+      list.forEach((item, idx) => {
+        const day = DAYS.includes(item.day) ? item.day : ui.selectedDay;
+        const code = (item.code || 'COURSE').toUpperCase();
+        const room = item.room || 'TBA';
+        if (!workspace.timetable[day]) workspace.timetable[day] = [];
+        workspace.timetable[day].push({
+          id: 'ai_' + Date.now() + '_' + idx,
+          time: item.time || '09:00-10:00 AM',
+          code,
+          room,
+          type: item.type || 'Lecture',
+          alarm: true
+        });
+        if (!getSubject(code)) {
+          workspace.subjects.push({
+            code, room, attended: 0, total: 0, examDays: 20,
+            topics: [{ id: 't_' + Date.now() + '_' + idx, title: 'Unit 1: Syllabus Overview', done: false }]
+          });
+        }
+      });
+      if (list[0] && DAYS.includes(list[0].day)) ui.selectedDay = list[0].day;
+      closeModal('ai-import-modal');
+      persistWorkspace();
+      showToast(`Imported ${list.length} classes to cloud!`);
+    };
+
+    // =========================================================================
+    // AI FEATURE 2: GEMINI RECOVERY PLAN GENERATOR
+    // =========================================================================
+    window.generateAIRecoveryPlan = async function () {
+      if (ui.aiGeneratingRecovery) return;
+      ui.aiGeneratingRecovery = true;
+      render(false);
+
+      try {
+        const summary = {
+          student: workspace.profile.name,
+          thresholdPct: workspace.profile.threshold,
+          currentCgpa: getCurrentCgpa(),
+          targetCgpa: workspace.cgpa.targetCgpa,
+          requiredSgpa: getRequiredSgpa(),
+          subjects: workspace.subjects.map(s => ({
+            code: s.code,
+            attendancePct: getSubjectPct(s),
+            classesNeededToRecover: getClassesToRecover(s),
+            syllabusPct: getSubjectSyllabusPct(s),
+            examInDays: s.examDays
+          }))
+        };
+
+        const payload = {
+          systemInstruction: {
+            parts: [{ text: "You are ACADEMIC360's Academic Recovery Engine. Analyze the student's live attendance, syllabus completion, exam countdowns, and CGPA goal. Generate 4 concise, high-impact, prioritized recovery tasks for this week." }]
+          },
+          contents: [{
+            parts: [{ text: `Student Academic Snapshot: ${JSON.stringify(summary)}` }]
+          }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  title: { type: "STRING" },
+                  impact: { type: "STRING" },
+                  tag: { type: "STRING" },
+                  priority: { type: "STRING", enum: ["Critical", "High", "Medium"] }
+                },
+                required: ["title", "impact", "tag", "priority"]
+              }
+            }
+          }
+        };
+
+        const result = await callGeminiWithBackoff(payload);
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const tasks = JSON.parse(text || '[]');
+
+        if (tasks.length) {
+          const formatted = tasks.map((t, i) => ({
+            id: 'ai_rec_' + Date.now() + '_' + i,
+            title: t.title,
+            impact: t.impact,
+            tag: t.tag,
+            priority: t.priority || 'High',
+            done: false
+          }));
+          workspace.recoveryTasks = [...formatted, ...workspace.recoveryTasks.filter(t => t.done)];
+          await persistWorkspace();
+          showToast('AI Recovery Plan generated & synced!');
+        }
+      } catch (err) {
+        console.error('AI Recovery Error:', err);
+        showToast('AI Recovery failed — try again');
+      } finally {
+        ui.aiGeneratingRecovery = false;
+        render(false);
+      }
+    };
+
+    window.toggleRecoveryTask = function (id) {
+      const t = workspace.recoveryTasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      persistWorkspace();
+      showToast(t.done ? 'Recovery step completed!' : 'Marked pending');
+    };
+
+    window.deleteRecoveryTask = function (id) {
+      workspace.recoveryTasks = workspace.recoveryTasks.filter(x => x.id !== id);
+      persistWorkspace();
+    };
+
+    // =========================================================================
+    // ATTENDANCE GUARDIAN CRUD & LOGGING
+    // =========================================================================
+    window.logAttendance = function (code, type) {
+      const sub = getSubject(code);
+      if (!sub) return;
+      const prevAtt = sub.attended;
+      const prevTot = sub.total;
+
+      if (type === 'present' || type === 'duty') {
+        sub.attended += 1;
+        sub.total += 1;
+      } else if (type === 'absent') {
+        sub.total += 1;
+      } else if (type === 'cancelled') {
+        showToast(`${code} marked Cancelled (no change)`);
+        return;
+      }
+
+      persistWorkspace();
+      const label = type === 'present' ? 'Present' : type === 'duty' ? 'Duty Leave' : 'Absent';
+      showToast(`${code}: ${label} → ${getSubjectPct(sub)}%`, () => {
+        sub.attended = prevAtt;
+        sub.total = prevTot;
+        persistWorkspace();
+      });
+    };
+
+    window.openSubjectModal = function (editCode = null) {
+      const sub = editCode ? getSubject(editCode) : null;
+      document.getElementById('sub-modal-title').textContent = sub ? `Edit ${sub.code}` : 'Add Subject';
+      document.getElementById('sub-edit-orig').value = sub ? sub.code : '';
+      document.getElementById('sub-code').value = sub ? sub.code : '';
+      document.getElementById('sub-room').value = sub ? sub.room : '';
+      document.getElementById('sub-att').value = sub ? sub.attended : 0;
+      document.getElementById('sub-tot').value = sub ? sub.total : 0;
+      document.getElementById('sub-days').value = sub ? sub.examDays : 15;
+      openModal('subject-modal');
+    };
+
+    window.handleSaveSubject = function (e) {
+      e.preventDefault();
+      const orig = document.getElementById('sub-edit-orig').value;
+      const code = document.getElementById('sub-code').value.trim().toUpperCase();
+      const room = document.getElementById('sub-room').value.trim();
+      const attended = parseInt(document.getElementById('sub-att').value, 10) || 0;
+      const total = Math.max(attended, parseInt(document.getElementById('sub-tot').value, 10) || 0);
+      const examDays = parseInt(document.getElementById('sub-days').value, 10) || 15;
+
+      if (orig) {
+        const sub = getSubject(orig);
+        if (sub) {
+          sub.code = code; sub.room = room; sub.attended = attended; sub.total = total; sub.examDays = examDays;
+        }
+      } else {
+        workspace.subjects.push({
+          code, room, attended, total, examDays,
+          topics: [{ id: 't_' + Date.now(), title: 'Unit 1: Core Concepts', done: false }]
+        });
+      }
+      closeModal('subject-modal');
+      persistWorkspace();
+      showToast(`${code} saved to cloud`);
+    };
+
+    window.deleteSubject = function (code) {
+      workspace.subjects = workspace.subjects.filter(s => s.code !== code);
+      persistWorkspace();
+      showToast(`${code} removed`);
+    };
+
+    // =========================================================================
+    // EXAM HUB ACTIONS
+    // =========================================================================
+    window.toggleAccordion = function (code) {
+      ui.openAccordions[code] = !ui.openAccordions[code];
+      const body = document.getElementById(`acc-body-${code}`);
+      const chev = document.getElementById(`acc-chev-${code}`);
+      if (body && chev) {
+        body.classList.toggle('open', ui.openAccordions[code]);
+        chev.classList.toggle('open', ui.openAccordions[code]);
+      }
+    };
+
+    window.toggleTopic = function (code, topicId) {
+      const sub = getSubject(code);
+      if (!sub) return;
+      const t = sub.topics.find(x => x.id === topicId);
+      if (!t) return;
+      t.done = !t.done;
+      persistWorkspace();
+    };
+
+    window.addTopic = function (e, code) {
+      e.preventDefault();
+      const input = document.getElementById(`new-topic-${code}`);
+      const title = input.value.trim();
+      if (!title) return;
+      const sub = getSubject(code);
+      if (!sub) return;
+      sub.topics.push({ id: 't_' + Date.now(), title, done: false });
+      input.value = '';
+      persistWorkspace();
+      showToast(`Topic added to ${code}`);
+    };
+
+    window.updateExamDays = function (code, delta) {
+      const sub = getSubject(code);
+      if (!sub) return;
+      sub.examDays = Math.max(1, (sub.examDays || 10) + delta);
+      persistWorkspace();
+    };
+
+    // =========================================================================
+    // CGPA TRACKER ACTIONS
+    // =========================================================================
+    window.updateTargetCgpa = function (val) {
+      workspace.cgpa.targetCgpa = parseFloat(val);
+      persistWorkspace();
+    };
+
+    window.updateRemainingSems = function (n) {
+      workspace.cgpa.remainingSems = n;
+      persistWorkspace();
+    };
+
+    window.updateSemesterSgpa = function (idx, val) {
+      const num = Math.min(10, Math.max(0, parseFloat(val) || 0));
+      workspace.cgpa.semesters[idx].sgpa = num;
+      persistWorkspace();
+    };
+
+    window.addSemester = function () {
+      const next = workspace.cgpa.semesters.length + 1;
+      workspace.cgpa.semesters.push({ label: `Sem ${next}`, sgpa: 8.0 });
+      persistWorkspace();
+    };
+
+    // =========================================================================
+    // VIEW 1: HOME DASHBOARD
+    // =========================================================================
+    function renderHome() {
+      const thPct = workspace.profile.threshold;
+      const lowSubs = workspace.subjects.filter(s => getSubjectPct(s) < thPct);
+      const atRisk = lowSubs.length > 0;
+      const slots = workspace.timetable[ui.selectedDay] || [];
+      const minExam = workspace.subjects.length ? Math.min(...workspace.subjects.map(s => s.examDays)) : 0;
+
+      return `
+        <div class="space-y-5">
+          <!-- Glowing Academic Recovery Engine Hero Card -->
+          <div class="relative overflow-hidden rounded-2xl p-4 border ${atRisk ? 'bg-gradient-to-br from-rose-500/15 via-cardDark to-brandViolet/20 border-rose-500/35 glow-alert' : 'bg-gradient-to-br from-emerald-500/15 via-cardDark to-brandCyan/15 border-emerald-500/35 glow-safe'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ${atRisk ? 'text-rose-300' : 'text-emerald-300'}">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Academic Recovery Engine
+              </span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${atRisk ? 'bg-rose-500/20 text-rose-200' : 'bg-emerald-500/20 text-emerald-200'}">
+                ${atRisk ? `${lowSubs.length} Below ${thPct}%` : 'All Safe'}
+              </span>
+            </div>
+
+            <h2 class="text-sm font-extrabold text-white mb-1">
+              ${atRisk ? `Attention: ${lowSubs.map(s => `${s.code} (${getSubjectPct(s)}%)`).join(', ')}` : 'All Courses Above Safe Threshold'}
+            </h2>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3.5">
+              Syllabus <span class="text-amber-300 font-semibold">${getOverallSyllabusPct()}% done</span> •
+              Next exam in <span class="text-white font-semibold">${minExam} days</span> •
+              Goal <span class="text-brandCyan font-semibold">${workspace.cgpa.targetCgpa.toFixed(1)} CGPA</span>.
+            </p>
+
+            <button onclick="switchTab('recovery')" class="pressable w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-brandViolet/30">
+              <span>Open Recovery Plan</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- One-Tap Daily Check-In Strip -->
+          ${slots.length ? `
+            <section class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-brandCyan">One-Tap Daily Check-In</h3>
+                <span class="text-[10px] text-slate-400 font-medium">${DAY_FULL[ui.selectedDay]}</span>
+              </div>
+              <div class="flex gap-2.5 overflow-x-auto pb-1">
+                ${slots.map(slot => {
+                  const status = workspace.dailyCheckins[`${ui.selectedDay}_${slot.id}`];
+                  return `
+                    <div class="shrink-0 w-44 p-3 rounded-2xl bg-cardDark border ${status === 'present' ? 'border-emerald-500/40' : status === 'absent' ? 'border-rose-500/40' : 'border-white/10'} space-y-2">
+                      <div>
+                        <p class="text-xs font-extrabold text-white">${slot.code}</p>
+                        <p class="text-[10px] text-slate-400">${slot.time}</p>
+                      </div>
+                      <div class="grid grid-cols-3 gap-1">
+                        <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'present')" class="pressable py-1.5 rounded-lg text-[10px] font-bold border ${status === 'present' ? 'bg-emerald-500 text-white border-emerald-400' : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'}">P</button>
+                        <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'absent')" class="pressable py-1.5 rounded-lg text-[10px] font-bold border ${status === 'absent' ? 'bg-rose-500 text-white border-rose-400' : 'bg-rose-500/10 text-rose-300 border-rose-500/20'}">A</button>
+                        <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'cancelled')" class="pressable py-1.5 rounded-lg text-[10px] font-bold border ${status === 'cancelled' ? 'bg-slate-600 text-white border-slate-500' : 'bg-white/5 text-slate-400 border-white/10'}">Off</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Timetable Section with Mon-Sat Selector + AI Import + Add Class -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-white">${DAY_FULL[ui.selectedDay]} Timetable</h3>
+              <div class="flex items-center gap-1.5">
+                <button onclick="triggerTimetableUpload()" class="pressable px-2.5 py-1.5 rounded-xl bg-brandCyan/15 hover:bg-brandCyan/25 border border-brandCyan/30 text-brandCyan text-[10px] font-bold flex items-center gap-1">
+                  <span>✨ Import</span>
+                </button>
+                <button onclick="openModal('add-class-modal')" class="pressable px-2.5 py-1.5 rounded-xl bg-brandViolet/20 hover:bg-brandViolet/30 border border-brandViolet/35 text-indigo-200 text-[10px] font-bold">
+                  + Class
+                </button>
+              </div>
+            </div>
+
+            <!-- Mon-Sat Sliding Pill Day Switcher -->
+            <div id="day-switcher" class="relative grid grid-cols-6 p-1 rounded-2xl bg-cardDark border border-white/10">
+              <div id="day-pill" class="sliding-pill absolute top-1 bottom-1 left-1 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 shadow-md shadow-brandViolet/30 pointer-events-none"></div>
+              ${DAYS.map(d => `
+                <button onclick="selectDay('${d}')" data-pill-item class="pressable relative z-10 py-1.5 rounded-xl text-[11px] font-bold transition-colors ${ui.selectedDay === d ? 'text-white' : 'text-slate-400 hover:text-slate-200'}">
+                  ${d}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Lecture Cards -->
+            <div class="space-y-2.5 anim-fade-up">
+              ${slots.length ? slots.map(slot => {
+                const sub = getSubject(slot.code);
+                const pct = getSubjectPct(sub);
+                const isLow = pct < thPct;
+                return `
+                  <div class="p-3.5 rounded-2xl bg-cardDark border ${isLow ? 'border-rose-500/25' : 'border-white/10'} flex items-center justify-between gap-3">
+                    <div class="min-w-0 space-y-1">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-brandViolet/15 text-indigo-300 border border-brandViolet/25">${slot.time}</span>
+                        <span class="text-xs font-extrabold text-white">C:${slot.code}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${isLow ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${pct}%</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 font-medium">
+                        ${slot.type} / G:${workspace.profile.group} • R: ${slot.room} • S:${workspace.profile.section}
+                      </p>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button onclick="toggleClassAlarm('${ui.selectedDay}', '${slot.id}')" aria-label="Toggle alarm" class="pressable w-11 h-6 rounded-full p-0.5 transition-colors duration-300 ${slot.alarm ? 'bg-brandViolet' : 'bg-slate-700'}">
+                        <div class="w-5 h-5 rounded-full bg-white shadow-md transition-transform duration-300" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); transform: translateX(${slot.alarm ? '20px' : '0px'});"></div>
+                      </button>
+                      <button onclick="deleteTimetableSlot('${ui.selectedDay}', '${slot.id}')" title="Remove class" class="pressable p-1.5 rounded-lg text-slate-500 hover:text-rose-400">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `
+                <div class="p-6 rounded-2xl bg-cardDark border border-white/10 text-center space-y-2">
+                  <p class="text-xs font-bold text-slate-300">No classes scheduled for ${DAY_FULL[ui.selectedDay]}</p>
+                  <p class="text-[11px] text-slate-500">Tap "+ Class" or "✨ Import" to add lectures.</p>
+                </div>
+              `}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 2: RECOVERY ENGINE (WITH GEMINI AI GENERATOR)
+    // =========================================================================
+    function renderRecovery() {
+      const doneCount = workspace.recoveryTasks.filter(t => t.done).length;
+      const total = workspace.recoveryTasks.length || 1;
+      const pct = Math.round((doneCount / total) * 100);
+      const lowSubs = workspace.subjects.filter(s => getSubjectPct(s) < workspace.profile.threshold);
+
+      const stages = [
+        { num: '01', label: 'Notice', active: true },
+        { num: '02', label: 'Understand', active: true },
+        { num: '03', label: 'Plan', active: workspace.recoveryTasks.length > 0 },
+        { num: '04', label: 'Connect', active: doneCount >= 1 },
+        { num: '05', label: 'Adapt', active: doneCount >= 3 }
+      ];
+
+      return `
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-brandCyan">Core Innovation</span>
+              <h2 class="text-xl font-extrabold text-white">Recovery Engine</h2>
+            </div>
+            <button onclick="generateAIRecoveryPlan()" ${ui.aiGeneratingRecovery ? 'disabled' : ''} class="pressable px-3 py-2 rounded-xl bg-gradient-to-r from-brandViolet to-brandCyan text-white text-[11px] font-bold flex items-center gap-1.5 shadow-lg shadow-brandViolet/30 disabled:opacity-60">
+              ${ui.aiGeneratingRecovery ? '<span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full spinner"></span><span>Thinking...</span>' : '<span>✨ AI Plan</span>'}
+            </button>
+          </div>
+
+          <!-- 5-Stage Dynamic Pipeline -->
+          <div class="p-3.5 rounded-2xl bg-cardDark border border-white/10">
+            <div class="grid grid-cols-5 gap-1 text-center">
+              ${stages.map(st => `
+                <div class="flex flex-col items-center">
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-extrabold mb-1 transition-all duration-300 ${st.active ? 'bg-gradient-to-br from-brandViolet to-brandCyan text-white shadow-lg shadow-brandViolet/35 scale-105' : 'bg-white/5 text-slate-500 border border-white/10'}">
+                    ${st.num}
+                  </div>
+                  <span class="text-[9px] font-bold ${st.active ? 'text-white' : 'text-slate-500'}">${st.label}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Connected Risk Breakdown -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-3 rounded-2xl bg-cardDark border border-white/10">
+              <p class="text-[10px] text-slate-400">At-Risk Courses</p>
+              <p class="text-base font-extrabold ${lowSubs.length ? 'text-rose-400' : 'text-emerald-400'} mt-0.5">${lowSubs.length}</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-cardDark border border-white/10">
+              <p class="text-[10px] text-slate-400">Syllabus Done</p>
+              <p class="text-base font-extrabold text-amber-300 mt-0.5">${getOverallSyllabusPct()}%</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-cardDark border border-white/10">
+              <p class="text-[10px] text-slate-400">Req. SGPA</p>
+              <p class="text-base font-extrabold text-brandCyan mt-0.5">${getRequiredSgpa().toFixed(2)}</p>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-cardDark to-cardElevated border border-brandViolet/30 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-white">Recovery Progress</span>
+              <span class="font-extrabold text-brandCyan">${doneCount}/${workspace.recoveryTasks.length} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+              <div class="smooth-bar h-full bg-gradient-to-r from-brandViolet via-indigo-400 to-brandCyan rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+
+          <!-- Checklist -->
+          <section class="space-y-2.5">
+            ${workspace.recoveryTasks.map(task => {
+              const prioClass = task.priority === 'Critical'
+                ? 'bg-rose-500/20 text-rose-300'
+                : task.priority === 'High'
+                ? 'bg-amber-500/20 text-amber-300'
+                : 'bg-brandViolet/20 text-indigo-300';
+              return `
+                <div class="p-3.5 rounded-2xl border flex items-start gap-3 ${task.done ? 'bg-emerald-500/5 border-emerald-500/25 opacity-75' : 'bg-cardDark border-white/10'}">
+                  <button onclick="toggleRecoveryTask('${task.id}')" class="pressable mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${task.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-500'}">
+                    ${task.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                  </button>
+                  <div onclick="toggleRecoveryTask('${task.id}')" class="flex-1 min-w-0 cursor-pointer">
+                    <div class="flex items-center gap-2 mb-1 flex-wrap">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${prioClass}">${task.priority}</span>
+                      <span class="text-[10px] font-semibold text-slate-400">${task.tag}</span>
+                    </div>
+                    <p class="text-xs font-bold ${task.done ? 'line-through text-slate-400' : 'text-white'}">${task.title}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">${task.impact}</p>
+                  </div>
+                  <button onclick="deleteRecoveryTask('${task.id}')" class="pressable p-1 text-slate-500 hover:text-rose-400">✕</button>
+                </div>
+              `;
+            }).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 3: ATTENDANCE GUARDIAN
+    // =========================================================================
+    function renderAttendance() {
+      const overall = getOverallAttendance();
+      const thPct = workspace.profile.threshold;
+      const radius = 38;
+      const circumference = 2 * Math.PI * radius;
+      const offset = circumference - (overall / 100) * circumference;
+
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-extrabold text-white">Attendance Guardian</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Threshold: <strong class="text-brandCyan">${thPct}%</strong></p>
+            </div>
+            <button onclick="openSubjectModal()" class="pressable px-3 py-2 rounded-xl bg-brandViolet text-white text-xs font-bold shadow-lg shadow-brandViolet/30">
+              + Subject
+            </button>
+          </div>
+
+          <!-- Overall SVG Ring -->
+          <div class="p-4 rounded-2xl bg-cardDark border border-white/10 flex items-center gap-4">
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
+                <circle cx="48" cy="48" r="${radius}" stroke="rgba(255,255,255,0.08)" stroke-width="8" fill="none" />
+                <circle cx="48" cy="48" r="${radius}" stroke="${overall >= thPct ? '#10b981' : '#f43f5e'}" stroke-width="8" fill="none"
+                  stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" class="smooth-ring" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-lg font-extrabold text-white">${overall}%</span>
+                <span class="text-[9px] text-slate-400 uppercase font-bold">Overall</span>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs font-bold text-white">${workspace.profile.name} • ${workspace.profile.section}</p>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Log Present, Absent, Duty Leave, or Cancelled with instant recovery math & Undo.</p>
+            </div>
+          </div>
+
+          <!-- Subject Cards -->
+          <div class="space-y-3">
+            ${workspace.subjects.map(sub => {
+              const pct = getSubjectPct(sub);
+              const needed = getClassesToRecover(sub);
+              const safeMiss = getSafeMissCount(sub);
+              const isBelow = pct < thPct;
+              const isBorder = pct === thPct;
+              const barColor = isBelow ? 'bg-rose-500' : isBorder ? 'bg-amber-500' : 'bg-emerald-500';
+
+              return `
+                <div class="p-4 rounded-2xl bg-cardDark border ${isBelow ? 'border-rose-500/30' : isBorder ? 'border-amber-500/30' : 'border-white/10'} space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h3 class="text-sm font-extrabold text-white">${sub.code}</h3>
+                        <button onclick="openSubjectModal('${sub.code}')" class="text-[10px] text-slate-400 hover:text-brandCyan font-semibold">Edit</button>
+                        <button onclick="deleteSubject('${sub.code}')" class="text-[10px] text-slate-500 hover:text-rose-400 font-semibold">Del</button>
+                      </div>
+                      <p class="text-[11px] text-slate-400 mt-0.5">R: ${sub.room} • ${sub.attended}/${sub.total} classes</p>
+                    </div>
+                    <span class="text-lg font-extrabold ${isBelow ? 'text-rose-400' : isBorder ? 'text-amber-400' : 'text-emerald-400'}">${pct}%</span>
+                  </div>
+
+                  <div class="relative w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div class="smooth-bar h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+                    <div class="absolute top-0 bottom-0 w-0.5 bg-white/75" style="left: ${thPct}%"></div>
+                  </div>
+
+                  <div class="text-[11px] font-medium px-3 py-2 rounded-xl ${isBelow ? 'bg-rose-500/10 text-rose-300 border border-rose-500/20' : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'}">
+                    ${isBelow
+                      ? `⚠️ Attend next <strong>${needed}</strong> class${needed > 1 ? 'es' : ''} to reach ${thPct}%.`
+                      : `✅ Safe to miss <strong>${safeMiss}</strong> class${safeMiss === 1 ? '' : 'es'} and stay ≥ ${thPct}%.`}
+                  </div>
+
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <button onclick="logAttendance('${sub.code}', 'present')" class="pressable py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">Present</button>
+                    <button onclick="logAttendance('${sub.code}', 'absent')" class="pressable py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-bold">Absent</button>
+                    <button onclick="logAttendance('${sub.code}', 'duty')" class="pressable py-2 rounded-xl bg-brandCyan/15 border border-brandCyan/30 text-brandCyan text-[10px] font-bold">Duty L.</button>
+                    <button onclick="logAttendance('${sub.code}', 'cancelled')" class="pressable py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold">Cancel</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 4: EXAM HUB
+    // =========================================================================
+    function renderExamHub() {
+      return `
+        <div class="space-y-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">Exam Hub</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Syllabus tracker & exam countdowns synced with Recovery Engine.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${workspace.subjects.map(sub => {
+              const pct = getSubjectSyllabusPct(sub);
+              const isOpen = !!ui.openAccordions[sub.code];
+              return `
+                <div class="rounded-2xl bg-cardDark border border-white/10 overflow-hidden">
+                  <button onclick="toggleAccordion('${sub.code}')" class="pressable w-full p-4 text-left flex items-center justify-between gap-3">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-extrabold text-white">${sub.code}</span>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${sub.examDays}d left</span>
+                        </div>
+                        <span class="text-xs font-bold text-brandCyan">${pct}%</span>
+                      </div>
+                      <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <div class="smooth-bar h-full bg-gradient-to-r from-brandViolet to-brandCyan rounded-full" style="width: ${pct}%"></div>
+                      </div>
+                    </div>
+                    <svg id="acc-chev-${sub.code}" class="accordion-chevron w-4 h-4 text-slate-400 shrink-0 ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+
+                  <div id="acc-body-${sub.code}" class="accordion-body ${isOpen ? 'open' : ''}">
+                    <div class="accordion-inner px-4 pb-4 space-y-2.5 border-t border-white/5 pt-3">
+                      <div class="flex items-center justify-between text-[11px] bg-bgDark px-3 py-2 rounded-xl border border-white/5">
+                        <span class="text-slate-400">Exam Countdown</span>
+                        <div class="flex items-center gap-2">
+                          <button onclick="updateExamDays('${sub.code}', -1)" class="pressable w-6 h-6 rounded-lg bg-white/5 text-white font-bold">-</button>
+                          <span class="font-bold text-amber-300">${sub.examDays} days</span>
+                          <button onclick="updateExamDays('${sub.code}', 1)" class="pressable w-6 h-6 rounded-lg bg-white/5 text-white font-bold">+</button>
+                        </div>
+                      </div>
+
+                      <div class="space-y-1.5">
+                        ${(sub.topics || []).map(t => `
+                          <div onclick="toggleTopic('${sub.code}', '${t.id}')" class="pressable cursor-pointer p-2.5 rounded-xl bg-bgDark hover:bg-cardElevated border border-white/5 flex items-center gap-2.5">
+                            <div class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-500'}">
+                              ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                            </div>
+                            <span class="text-xs font-medium ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.title}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+
+                      <form onsubmit="addTopic(event, '${sub.code}')" class="flex gap-2 pt-1">
+                        <input id="new-topic-${sub.code}" type="text" placeholder="Add syllabus topic..." class="flex-1 bg-bgDark border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-brandViolet" />
+                        <button type="submit" class="pressable px-3 py-1.5 rounded-xl bg-brandViolet text-white text-xs font-bold">Add</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 5: CGPA GROWTH TRACKER
+    // =========================================================================
+    function renderCgpa() {
+      const current = getCurrentCgpa();
+      const req = getRequiredSgpa();
+      const feas = req <= 8.8
+        ? { label: 'Achievable', cls: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30', note: 'Consistent performance keeps your target comfortably within reach.' }
+        : req <= 9.6
+        ? { label: 'Stretch Goal', cls: 'text-amber-300 bg-amber-500/15 border-amber-500/30', note: 'Requires A/O grades in high-credit core subjects.' }
+        : { label: 'Very Tough', cls: 'text-rose-300 bg-rose-500/15 border-rose-500/30', note: req > 10 ? 'Exceeds 10.0 scale — adjust target or remaining semesters.' : 'Requires near-perfect scores in every course.' };
+
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-extrabold text-white">CGPA Growth Tracker</h2>
+              <p class="text-xs text-slate-400 mt-0.5">My Academic Future roadmap.</p>
+            </div>
+            <button onclick="addSemester()" class="pressable px-3 py-1.5 rounded-xl bg-cardDark border border-white/10 text-xs font-bold text-brandCyan">+ Sem</button>
+          </div>
+
+          <!-- Current CGPA + Editable Semester Bars -->
+          <div class="p-4 rounded-2xl bg-cardDark border border-white/10 space-y-4">
+            <div class="flex items-end justify-between">
+              <div>
+                <span class="text-[11px] text-slate-400 font-medium">Current CGPA</span>
+                <p class="text-3xl font-extrabold text-white mt-0.5">${current.toFixed(2)} <span class="text-xs font-semibold text-slate-400">/ 10.0</span></p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">${workspace.cgpa.semesters.length} Sems Done</span>
+            </div>
+
+            <div class="flex gap-2.5 overflow-x-auto pb-1 items-end">
+              ${workspace.cgpa.semesters.map((s, idx) => {
+                const hPct = Math.max(20, Math.round((s.sgpa / 10) * 100));
+                return `
+                  <div class="shrink-0 w-16 flex flex-col items-center gap-1.5">
+                    <input type="number" step="0.1" min="0" max="10" value="${s.sgpa}" onchange="updateSemesterSgpa(${idx}, this.value)"
+                      class="w-12 text-center bg-bgDark border border-white/10 rounded-lg py-0.5 text-[11px] font-bold text-brandCyan outline-none focus:border-brandViolet" />
+                    <div class="w-full bg-white/5 rounded-xl h-20 flex items-end overflow-hidden p-1">
+                      <div class="smooth-bar w-full rounded-lg bg-gradient-to-t from-brandViolet to-brandCyan" style="height: ${hPct}%"></div>
+                    </div>
+                    <span class="text-[10px] font-medium text-slate-400">${s.label}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Interactive Target Calculator -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-cardDark to-cardElevated border border-brandViolet/35 space-y-4 glow-brand">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-white">Target Simulator</h3>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${feas.cls}">${feas.label}</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300 font-medium">Target CGPA</span>
+                <span class="font-extrabold text-brandCyan">${workspace.cgpa.targetCgpa.toFixed(2)}</span>
+              </div>
+              <input type="range" min="6.5" max="9.8" step="0.05" value="${workspace.cgpa.targetCgpa}" oninput="updateTargetCgpa(this.value)" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300 font-medium">Remaining Semesters</span>
+                <span class="font-extrabold text-white">${workspace.cgpa.remainingSems} Sems</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                ${[1, 2, 3, 4].map(n => `
+                  <button onclick="updateRemainingSems(${n})" class="pressable py-2 rounded-xl text-xs font-bold border ${workspace.cgpa.remainingSems === n ? 'bg-brandViolet border-brandViolet text-white shadow-md shadow-brandViolet/30' : 'bg-bgDark border-white/10 text-slate-400'}">
+                    ${n} Sem
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-bgDark/80 border border-white/10 text-center space-y-1">
+              <p class="text-[11px] text-slate-400">Required Avg SGPA in Next ${workspace.cgpa.remainingSems} Sem${workspace.cgpa.remainingSems > 1 ? 's' : ''}</p>
+              <p class="text-2xl font-extrabold ${req > 10 ? 'text-rose-400' : 'text-white'}">
+                ${req > 10 ? '> 10.00' : req.toFixed(2)} <span class="text-xs font-medium text-slate-400">SGPA</span>
+              </p>
+              <p class="text-[11px] text-slate-400 pt-0.5">${feas.note}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MASTER RENDER
+    // =========================================================================
+    function render(animateScreen = false) {
+      // Update Header
+      document.getElementById('header-avatar').textContent = (workspace.profile.name || 'K')[0].toUpperCase();
+      document.getElementById('header-greeting').textContent = `Hi, ${workspace.profile.name}`;
+      document.getElementById('header-section').textContent = workspace.profile.section;
+
+      const main = document.getElementById('main-content');
+      let content = '';
+      if (ui.activeTab === 'home') content = renderHome();
+      else if (ui.activeTab === 'recovery') content = renderRecovery();
+      else if (ui.activeTab === 'attendance') content = renderAttendance();
+      else if (ui.activeTab === 'exam') content = renderExamHub();
+      else if (ui.activeTab === 'cgpa') content = renderCgpa();
+
+      const animClass = animateScreen ? (ui.slideDir === 'right' ? 'anim-slide-right' : 'anim-slide-left') : '';
+      main.innerHTML = `<div class="${animClass}">${content}</div>`;
+
+      requestAnimationFrame(() => {
+        updateNavPill();
+        if (ui.activeTab === 'home') {
+          positionSlidingPill('day-switcher', 'day-pill', DAYS.indexOf(ui.selectedDay));
+        }
+      });
+
+      const allDone = workspace.recoveryTasks.length > 0 && workspace.recoveryTasks.every(t => t.done);
+      document.getElementById('recovery-badge').classList.toggle('hidden', allDone);
+    }
+
+    window.addEventListener('resize', () => {
+      updateNavPill();
+      if (ui.activeTab === 'home') positionSlidingPill('day-switcher', 'day-pill', DAYS.indexOf(ui.selectedDay));
+    });
+
+    window.onload = function () {
+      initCloudSync();
+    };
+  </script>
+</body>
+</html>
