@@ -3,28 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0d17" />
+  <meta id="meta-theme-color" name="theme-color" content="#121214" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ACADEMIC360" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-family='Inter,sans-serif' font-size='44' font-weight='800' fill='white' text-anchor='middle'%3EA3%3C/text%3E%3C/svg%3E" />
-  <title>ACADEMIC360 • Standalone PWA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%235ade8a'/%3E%3Cstop offset='100%25' stop-color='%2322a858'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23111815'/%3E%3Crect x='6' y='6' width='88' height='88' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-family='Inter,sans-serif' font-size='42' font-weight='800' fill='%230b1912' text-anchor='middle'%3EA3%3C/text%3E%3C/svg%3E" />
+  <title>ACADEMIC360 • Green Mist PWA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
+    // Apply saved theme immediately to avoid flash
+    (function initThemeEarly() {
+      const saved = localStorage.getItem('academic360_theme') || 'dark';
+      document.documentElement.classList.toggle('dark', saved === 'dark');
+    })();
+
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            bgDark: '#0b0d17',
-            cardDark: '#141829',
-            cardElevated: '#1c2238',
-            brandViolet: '#7c5cff',
-            brandCyan: '#38bdf8',
+            outer: 'rgb(var(--bg-outer) / <alpha-value>)',
+            app: 'rgb(var(--bg-app) / <alpha-value>)',
+            card: 'rgb(var(--bg-card) / <alpha-value>)',
+            elevated: 'rgb(var(--bg-elevated) / <alpha-value>)',
+            ink: 'rgb(var(--text-main) / <alpha-value>)',
+            sub: 'rgb(var(--text-sub) / <alpha-value>)',
+            muted: 'rgb(var(--text-muted) / <alpha-value>)',
+            line: 'rgb(var(--border-base) / <alpha-value>)',
+            mist: 'rgb(var(--accent) / <alpha-value>)',
+            mistSoft: 'rgb(var(--accent-light) / <alpha-value>)',
+            mistInk: 'rgb(var(--accent-fg) / <alpha-value>)',
           }
         }
       }
@@ -34,6 +46,42 @@
     :root {
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Pale Mist (Day Mode) */
+      --bg-outer: 218 231 224;       /* #dae7e0 */
+      --bg-app: 238 245 241;         /* #eef5f1 */
+      --bg-card: 255 255 255;        /* #ffffff */
+      --bg-elevated: 226 238 231;    /* #e2eee7 */
+      --text-main: 19 35 27;         /* #13231b */
+      --text-sub: 72 99 86;          /* #486356 */
+      --text-muted: 112 138 125;     /* #708a7d */
+      --border-base: 22 48 35;
+      --accent: 31 157 85;           /* #1f9d55 */
+      --accent-light: 90 222 138;    /* #5ade8a */
+      --accent-fg: 255 255 255;
+      --card-shadow: 0 4px 18px -6px rgba(19, 35, 27, 0.08);
+      --slider-track: rgba(22, 48, 35, 0.14);
+      --ring-track: rgba(22, 48, 35, 0.10);
+      --ripple-color: rgba(31, 157, 85, 0.22);
+    }
+
+    html.dark {
+      /* Graphite Dark (Grey-Black Mode + Green Mist Accent) */
+      --bg-outer: 9 9 11;            /* #09090b */
+      --bg-app: 18 18 20;            /* #121214 */
+      --bg-card: 28 28 31;           /* #1c1c1f */
+      --bg-elevated: 39 39 42;       /* #27272a */
+      --text-main: 244 244 245;      /* #f4f4f5 */
+      --text-sub: 161 161 170;       /* #a1a1aa */
+      --text-muted: 113 113 122;     /* #71717a */
+      --border-base: 255 255 255;
+      --accent: 90 222 138;          /* #5ade8a */
+      --accent-light: 147 242 181;   /* #93f2b5 */
+      --accent-fg: 9 9 11;           /* #09090b */
+      --card-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.65);
+      --slider-track: rgba(255, 255, 255, 0.14);
+      --ring-track: rgba(255, 255, 255, 0.10);
+      --ripple-color: rgba(90, 222, 138, 0.24);
     }
 
     * {
@@ -41,15 +89,21 @@
     }
 
     body {
-      background-color: #06080f;
-      color: #f8fafc;
+      background-color: rgb(var(--bg-outer));
+      color: rgb(var(--text-main));
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.35s var(--ease-spring), color 0.35s var(--ease-spring);
+    }
+
+    .theme-card {
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.3s var(--ease-spring), border-color 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
     }
 
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(124, 92, 255, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgb(var(--accent) / 0.35); border-radius: 9999px; }
 
     /* Tactile pressable button with radial ripple */
     .pressable {
@@ -66,7 +120,7 @@
       position: absolute;
       border-radius: 50%;
       transform: scale(0);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, rgba(124, 92, 255, 0.14) 60%, transparent 100%);
+      background: radial-gradient(circle, var(--ripple-color) 0%, transparent 70%);
       animation: rippleAnim 0.52s var(--ease-spring) forwards;
       pointer-events: none;
     }
@@ -83,13 +137,8 @@
       from { opacity: 0; transform: translateX(-18px); }
       to { opacity: 1; transform: translateX(0); }
     }
-    @keyframes fadeUpSoft {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
     .anim-slide-right { animation: slideInRight 0.34s var(--ease-spring) forwards; }
     .anim-slide-left  { animation: slideInLeft  0.34s var(--ease-spring) forwards; }
-    .anim-fade-up     { animation: fadeUpSoft   0.28s var(--ease-spring) forwards; }
 
     /* Sliding pill indicator */
     .sliding-pill {
@@ -150,7 +199,7 @@
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--slider-track);
       height: 6px;
       border-radius: 9999px;
       outline: none;
@@ -161,25 +210,25 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #7c5cff, #38bdf8);
-      border: 2.5px solid #ffffff;
+      background: rgb(var(--accent));
+      border: 2.5px solid rgb(var(--bg-card));
       cursor: pointer;
-      box-shadow: 0 0 14px rgba(124, 92, 255, 0.65);
+      box-shadow: 0 0 12px rgb(var(--accent) / 0.5);
       transition: transform 0.2s var(--ease-pop);
     }
     input[type="range"]::-webkit-slider-thumb:active {
       transform: scale(1.18);
     }
 
-    /* Glow cards */
+    /* Soft Glow Cards */
     .glow-alert {
-      box-shadow: 0 0 36px -10px rgba(244, 63, 94, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px -10px rgba(244, 63, 94, 0.28);
     }
     .glow-safe {
-      box-shadow: 0 0 36px -10px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px -10px rgb(var(--accent) / 0.28);
     }
     .glow-brand {
-      box-shadow: 0 0 32px -10px rgba(124, 92, 255, 0.45);
+      box-shadow: 0 8px 28px -10px rgb(var(--accent) / 0.24);
     }
 
     /* Toast */
@@ -202,45 +251,57 @@
     .spinner { animation: spin 0.8s linear infinite; }
   </style>
 </head>
-<body class="min-h-screen flex justify-center items-start md:py-5 md:px-4 selection:bg-brandViolet/30">
+<body class="min-h-screen flex justify-center items-start md:py-5 md:px-4 selection:bg-mist/30">
 
-  <!-- Ambient Desktop Glow -->
+  <!-- Ambient Desktop Mist Glow -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden hidden md:block">
-    <div class="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-brandViolet/15 rounded-full blur-[120px]"></div>
-    <div class="absolute bottom-0 right-1/4 w-[440px] h-[440px] bg-brandCyan/10 rounded-full blur-[120px]"></div>
+    <div class="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-mist/15 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 right-1/4 w-[440px] h-[440px] bg-mistSoft/15 rounded-full blur-[120px]"></div>
   </div>
 
   <!-- Centered Mobile PWA Shell -->
-  <div id="app-shell" class="relative w-full md:max-w-[440px] min-h-screen md:min-h-[860px] md:h-[870px] bg-bgDark md:rounded-[36px] md:border md:border-white/10 md:shadow-[0_24px_80px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden">
+  <div id="app-shell" class="relative w-full md:max-w-[440px] min-h-screen md:min-h-[860px] md:h-[870px] bg-app md:rounded-[36px] md:border md:border-line/15 md:shadow-[0_24px_80px_rgba(0,0,0,0.35)] dark:md:shadow-[0_24px_80px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden transition-colors duration-300">
 
     <!-- Sticky Glass Top Header -->
-    <header class="sticky top-0 z-30 bg-bgDark/85 backdrop-blur-xl border-b border-white/10 px-4 pt-3.5 pb-3 flex items-center justify-between gap-2">
+    <header class="sticky top-0 z-30 bg-app/85 backdrop-blur-xl border-b border-line/10 px-4 pt-3.5 pb-3 flex items-center justify-between gap-2 transition-colors duration-300">
       <button onclick="openModal('profile-modal')" class="pressable flex items-center gap-2.5 text-left rounded-2xl pr-2 py-0.5">
-        <div id="header-avatar" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brandViolet via-indigo-500 to-brandCyan flex items-center justify-center shadow-lg shadow-brandViolet/30 font-extrabold text-sm text-white select-none shrink-0">
+        <div id="header-avatar" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-mist to-emerald-600 flex items-center justify-center shadow-md shadow-mist/25 font-extrabold text-sm text-mistInk select-none shrink-0">
           K
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 id="header-greeting" class="text-sm font-extrabold tracking-tight text-white truncate">Hi, Kash</h1>
-            <span id="header-section" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brandViolet/20 text-indigo-300 border border-brandViolet/30">K4P25ZX</span>
+            <h1 id="header-greeting" class="text-sm font-extrabold tracking-tight text-ink truncate">Hi, Kash</h1>
+            <span id="header-section" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mist/15 text-mist border border-mist/30">K4P25ZX</span>
           </div>
           <div class="flex items-center gap-1.5 mt-0.5">
-            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <p id="sync-status" class="text-[10px] text-slate-400 font-medium">Saved Locally</p>
+            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-mist"></span>
+            <p id="sync-status" class="text-[10px] text-sub font-medium">Saved Locally</p>
           </div>
         </div>
       </button>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- PWA Install / Offline Info Button -->
-        <button onclick="openModal('pwa-modal')" title="Install PWA & Offline Info" class="pressable p-2 rounded-xl bg-cardDark hover:bg-cardElevated border border-white/10 text-brandCyan">
+        <!-- Day / Dark Mode Toggle -->
+        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Switch Day / Dark Mode" class="pressable p-2 rounded-xl bg-card hover:bg-elevated border border-line/12 text-mist theme-card">
+          <!-- Sun icon (shown in Dark Mode to switch to Day) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in Day Mode to switch to Dark) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- PWA Install Info Button -->
+        <button onclick="openModal('pwa-modal')" title="Install PWA" class="pressable p-2 rounded-xl bg-card hover:bg-elevated border border-line/12 text-sub hover:text-ink theme-card">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
         </button>
 
-        <!-- Profile / Settings Button -->
-        <button onclick="openModal('profile-modal')" title="Profile & Cloud Account" class="pressable p-2 rounded-xl bg-cardDark hover:bg-cardElevated border border-white/10 text-slate-300 hover:text-white">
+        <!-- Settings Button -->
+        <button onclick="openModal('profile-modal')" title="Profile & Settings" class="pressable p-2 rounded-xl bg-card hover:bg-elevated border border-line/12 text-sub hover:text-ink theme-card">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -255,16 +316,16 @@
     </main>
 
     <!-- Floating Glassmorphic Toast with optional Undo -->
-    <div id="toast" class="toast-hidden fixed md:absolute bottom-24 left-1/2 z-50 bg-cardElevated/95 backdrop-blur-xl border border-brandViolet/40 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap flex items-center gap-2.5">
-      <span class="w-2 h-2 rounded-full bg-brandCyan shrink-0"></span>
+    <div id="toast" class="toast-hidden fixed md:absolute bottom-24 left-1/2 z-50 bg-card/95 backdrop-blur-xl border border-mist/40 text-ink text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-mist shrink-0"></span>
       <span id="toast-text">Updated</span>
-      <button id="toast-undo-btn" onclick="handleUndo()" class="hidden text-brandCyan hover:text-white font-extrabold underline underline-offset-2 ml-1">Undo</button>
+      <button id="toast-undo-btn" onclick="handleUndo()" class="hidden text-mist hover:opacity-80 font-extrabold underline underline-offset-2 ml-1">Undo</button>
     </div>
 
     <!-- Floating Bottom Navigation Bar with Sliding Pill -->
     <div class="fixed md:absolute bottom-3 inset-x-3 z-30">
-      <nav class="relative bg-cardDark/90 backdrop-blur-xl border border-white/15 rounded-2xl p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
-        <div id="nav-pill" class="sliding-pill absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-brandViolet/25 border border-brandViolet/40 pointer-events-none"></div>
+      <nav class="relative bg-card/92 backdrop-blur-xl border border-line/15 rounded-2xl p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.16)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)]">
+        <div id="nav-pill" class="sliding-pill absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-mist/18 border border-mist/35 pointer-events-none"></div>
         <div class="relative grid grid-cols-5">
           <button onclick="switchTab('home')" data-tab="home" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -274,7 +335,7 @@
           </button>
 
           <button onclick="switchTab('recovery')" data-tab="recovery" class="nav-btn pressable relative flex flex-col items-center justify-center py-1.5 rounded-xl">
-            <span id="recovery-badge" class="absolute top-1.5 right-3.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-cardDark"></span>
+            <span id="recovery-badge" class="absolute top-1.5 right-3.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-card"></span>
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -305,41 +366,57 @@
       </nav>
     </div>
 
-    <!-- 1. Settings, Profile, Gemini AI Key & Backup Modal -->
-    <div id="profile-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+    <!-- 1. Settings, Appearance, Profile, Gemini AI Key & Backup Modal -->
+    <div id="profile-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Settings & Profile</h3>
-          <button onclick="closeModal('profile-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+          <h3 class="text-base font-extrabold text-ink">Settings & Profile</h3>
+          <button onclick="closeModal('profile-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
+        </div>
+
+        <!-- Green Mist Appearance Switcher -->
+        <div class="p-3.5 rounded-2xl bg-app border border-line/12 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-ink">Green Mist Theme</span>
+            <span id="theme-mode-label" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mist/15 text-mist">Graphite Dark</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setTheme('dark')" id="btn-theme-dark" class="pressable py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5">
+              🌙 Graphite Dark
+            </button>
+            <button type="button" onclick="setTheme('light')" id="btn-theme-light" class="pressable py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5">
+              ☀️ Pale Mist
+            </button>
+          </div>
         </div>
 
         <!-- Private Gemini API Key Section -->
-        <div class="p-3.5 rounded-2xl bg-bgDark border border-brandCyan/30 space-y-3">
+        <div class="p-3.5 rounded-2xl bg-app border border-mist/30 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-brandCyan flex items-center gap-1.5">✨ Gemini AI Key</span>
-            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-indigo-300 hover:text-white underline underline-offset-2">Get Free Key ↗</a>
+            <span class="text-xs font-extrabold text-mist flex items-center gap-1.5">✨ Gemini AI Key</span>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-sub hover:text-ink underline underline-offset-2">Get Free Key ↗</a>
           </div>
-          <p class="text-[10px] text-slate-400 leading-relaxed">Stored privately in your device's localStorage. Never uploaded or shared.</p>
+          <p class="text-[10px] text-sub leading-relaxed">Stored privately in your device's localStorage. Never uploaded or shared.</p>
 
           <div class="relative flex items-center">
-            <input id="gemini-key-input" type="password" placeholder="Paste Gemini API Key (AIza...)" class="w-full bg-cardDark border border-white/10 rounded-xl pl-3 pr-14 py-2 text-xs text-white outline-none focus:border-brandCyan" />
-            <button type="button" onclick="toggleKeyVisibility()" id="toggle-key-btn" class="absolute right-2 text-[10px] font-bold text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-white/5">Show</button>
+            <input id="gemini-key-input" type="password" placeholder="Paste Gemini API Key (AIza...)" class="w-full bg-card border border-line/15 rounded-xl pl-3 pr-14 py-2 text-xs text-ink outline-none focus:border-mist" />
+            <button type="button" onclick="toggleKeyVisibility()" id="toggle-key-btn" class="absolute right-2 text-[10px] font-bold text-sub hover:text-ink px-2 py-1 rounded-lg bg-elevated">Show</button>
           </div>
 
           <div>
-            <label class="text-[10px] font-semibold text-slate-400 block mb-1">Gemini Model</label>
-            <select id="gemini-model-select" class="w-full bg-cardDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandCyan">
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Default • Fast)</option>
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <label class="text-[10px] font-semibold text-sub block mb-1">Gemini Model</label>
+            <select id="gemini-model-select" class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash (Fast)</option>
+              <option value="gemini-1.5-flash">gemini-1.5-flash</option>
             </select>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="saveGeminiSettings()" class="pressable py-2 rounded-xl bg-brandCyan/20 hover:bg-brandCyan/30 border border-brandCyan/40 text-brandCyan text-xs font-bold">
+            <button type="button" onclick="saveGeminiSettings()" class="pressable py-2 rounded-xl bg-mist/15 hover:bg-mist/25 border border-mist/35 text-mist text-xs font-bold">
               Save Key
             </button>
-            <button type="button" onclick="testGeminiConnection()" id="test-ai-btn" class="pressable py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold">
+            <button type="button" onclick="testGeminiConnection()" id="test-ai-btn" class="pressable py-2 rounded-xl bg-card hover:bg-elevated border border-line/15 text-ink text-xs font-bold">
               Test Connection
             </button>
           </div>
@@ -348,42 +425,42 @@
 
         <!-- Student Profile Form -->
         <form onsubmit="saveProfile(event)" class="space-y-3">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Student Profile</p>
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Student Profile</p>
           <div>
-            <label class="text-[11px] font-semibold text-slate-400 block mb-1">Student Name</label>
-            <input id="prof-name" type="text" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+            <label class="text-[11px] font-semibold text-sub block mb-1">Student Name</label>
+            <input id="prof-name" type="text" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Section</label>
-              <input id="prof-section" type="text" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Section</label>
+              <input id="prof-section" type="text" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Group</label>
-              <input id="prof-group" type="text" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Group</label>
+              <input id="prof-group" type="text" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
             </div>
           </div>
           <div>
-            <label class="text-[11px] font-semibold text-slate-400 block mb-1">Attendance Threshold (%)</label>
-            <input id="prof-threshold" type="number" min="50" max="95" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+            <label class="text-[11px] font-semibold text-sub block mb-1">Attendance Threshold (%)</label>
+            <input id="prof-threshold" type="number" min="50" max="95" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
           </div>
-          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold shadow-lg shadow-brandViolet/30">
+          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md shadow-mist/25">
             Save Profile
           </button>
         </form>
 
         <!-- Backup & Restore Section -->
-        <div class="pt-3 border-t border-white/10 space-y-2">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Data Backup & Reset</p>
+        <div class="pt-3 border-t border-line/12 space-y-2">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Data Backup & Reset</p>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="exportBackup()" class="pressable py-2 rounded-xl bg-cardElevated border border-white/10 text-slate-200 text-xs font-bold">
+            <button type="button" onclick="exportBackup()" class="pressable py-2 rounded-xl bg-elevated border border-line/12 text-ink text-xs font-bold">
               Export JSON
             </button>
-            <button type="button" onclick="triggerBackupImport()" class="pressable py-2 rounded-xl bg-cardElevated border border-white/10 text-slate-200 text-xs font-bold">
+            <button type="button" onclick="triggerBackupImport()" class="pressable py-2 rounded-xl bg-elevated border border-line/12 text-ink text-xs font-bold">
               Import JSON
             </button>
           </div>
-          <button type="button" onclick="resetToDemoData()" class="pressable w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold">
+          <button type="button" onclick="resetToDemoData()" class="pressable w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs font-bold">
             Reset Workspace to Kash (K4P25ZX) Demo
           </button>
         </div>
@@ -391,39 +468,39 @@
     </div>
 
     <!-- 2. PWA Install & Offline Info Modal -->
-    <div id="pwa-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+    <div id="pwa-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Install ACADEMIC360 PWA</h3>
-          <button onclick="closeModal('pwa-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+          <h3 class="text-base font-extrabold text-ink">Install ACADEMIC360 PWA</h3>
+          <button onclick="closeModal('pwa-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
         </div>
-        <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
-          <p>Run <strong>ACADEMIC360</strong> like a native app right from your phone's home screen with instant cloud sync:</p>
-          <div class="p-3 rounded-xl bg-bgDark border border-white/10 space-y-1.5">
-            <p class="font-bold text-brandCyan">Android (Chrome)</p>
-            <p class="text-[11px] text-slate-400">Tap the <strong>⋮ Menu</strong> → <strong>Add to Home screen</strong> → <strong>Install</strong>.</p>
+        <div class="space-y-2.5 text-xs text-sub leading-relaxed">
+          <p>Run <strong class="text-ink">ACADEMIC360</strong> like a native app right from your phone's home screen:</p>
+          <div class="p-3 rounded-xl bg-app border border-line/12 space-y-1">
+            <p class="font-bold text-mist">Android (Chrome)</p>
+            <p class="text-[11px] text-sub">Tap the <strong class="text-ink">⋮ Menu</strong> → <strong class="text-ink">Add to Home screen</strong> → <strong class="text-ink">Install</strong>.</p>
           </div>
-          <div class="p-3 rounded-xl bg-bgDark border border-white/10 space-y-1.5">
-            <p class="font-bold text-brandViolet">iOS (Safari)</p>
-            <p class="text-[11px] text-slate-400">Tap the <strong>Share</strong> icon → scroll down → <strong>Add to Home Screen</strong>.</p>
+          <div class="p-3 rounded-xl bg-app border border-line/12 space-y-1">
+            <p class="font-bold text-mist">iOS (Safari)</p>
+            <p class="text-[11px] text-sub">Tap the <strong class="text-ink">Share</strong> icon → scroll down → <strong class="text-ink">Add to Home Screen</strong>.</p>
           </div>
         </div>
-        <button onclick="closeModal('pwa-modal')" class="pressable w-full py-2.5 rounded-xl bg-brandViolet text-white text-xs font-bold">Got it</button>
+        <button onclick="closeModal('pwa-modal')" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Got it</button>
       </div>
     </div>
 
     <!-- 3. Add Timetable Class Modal -->
-    <div id="add-class-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+    <div id="add-class-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Add Timetable Class</h3>
-          <button onclick="closeModal('add-class-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+          <h3 class="text-base font-extrabold text-ink">Add Timetable Class</h3>
+          <button onclick="closeModal('add-class-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
         </div>
         <form onsubmit="handleAddClass(event)" class="space-y-3">
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Day</label>
-              <select id="cls-day" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none">
+              <label class="text-[11px] font-semibold text-sub block mb-1">Day</label>
+              <select id="cls-day" class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none">
                 <option value="Mon">Monday</option>
                 <option value="Tue">Tuesday</option>
                 <option value="Wed">Wednesday</option>
@@ -433,21 +510,21 @@
               </select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Course Code</label>
-              <input id="cls-code" type="text" required placeholder="e.g. CSE202" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white uppercase outline-none focus:border-brandViolet" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Course Code</label>
+              <input id="cls-code" type="text" required placeholder="e.g. CSE202" class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink uppercase outline-none focus:border-mist" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Time Range</label>
-              <input id="cls-time" type="text" required placeholder="09:20-10:10 AM" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Time Range</label>
+              <input id="cls-time" type="text" required placeholder="09:20-10:10 AM" class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Room</label>
-              <input id="cls-room" type="text" required placeholder="26-106" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Room</label>
+              <input id="cls-room" type="text" required placeholder="26-106" class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
             </div>
           </div>
-          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold">
+          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">
             Add to Timetable
           </button>
         </form>
@@ -455,39 +532,39 @@
     </div>
 
     <!-- 4. Add / Edit Subject Modal -->
-    <div id="subject-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+    <div id="subject-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 id="sub-modal-title" class="text-base font-extrabold text-white">Add Subject</h3>
-          <button onclick="closeModal('subject-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+          <h3 id="sub-modal-title" class="text-base font-extrabold text-ink">Add Subject</h3>
+          <button onclick="closeModal('subject-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
         </div>
         <form onsubmit="handleSaveSubject(event)" class="space-y-3">
           <input id="sub-edit-orig" type="hidden" />
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Course Code</label>
-              <input id="sub-code" type="text" required placeholder="e.g. CSE202" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white uppercase outline-none focus:border-brandViolet" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Course Code</label>
+              <input id="sub-code" type="text" required placeholder="e.g. CSE202" class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink uppercase outline-none focus:border-mist" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Room</label>
-              <input id="sub-room" type="text" required placeholder="26-106" class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Room</label>
+              <input id="sub-room" type="text" required placeholder="26-106" class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Attended</label>
-              <input id="sub-att" type="number" min="0" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Attended</label>
+              <input id="sub-att" type="number" min="0" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Total</label>
-              <input id="sub-tot" type="number" min="0" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Total</label>
+              <input id="sub-tot" type="number" min="0" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-slate-400 block mb-1">Exam (Days)</label>
-              <input id="sub-days" type="number" min="1" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              <label class="text-[11px] font-semibold text-sub block mb-1">Exam (Days)</label>
+              <input id="sub-days" type="number" min="1" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none" />
             </div>
           </div>
-          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold">
+          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">
             Save Subject
           </button>
         </form>
@@ -495,11 +572,11 @@
     </div>
 
     <!-- 5. AI Timetable Import & Key Prompt Modal -->
-    <div id="ai-import-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[82vh] overflow-y-auto">
+    <div id="ai-import-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[82vh] overflow-y-auto">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white flex items-center gap-1.5">✨ AI Timetable Import</h3>
-          <button onclick="closeModal('ai-import-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
+          <h3 class="text-base font-extrabold text-ink flex items-center gap-1.5">✨ AI Timetable Import</h3>
+          <button onclick="closeModal('ai-import-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
         </div>
         <div id="ai-import-body" class="space-y-3"></div>
       </div>
@@ -513,6 +590,41 @@
   <!-- Standalone App Logic (100% LocalStorage + Direct Gemini REST API) -->
   <script>
     // =========================================================================
+    // THEME MANAGEMENT (MISTY SLATE DARK / PALE MIST DAY)
+    // =========================================================================
+    const THEME_KEY = 'academic360_theme';
+
+    function getCurrentTheme() {
+      return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    }
+
+    function syncThemeUI() {
+      const isDark = getCurrentTheme() === 'dark';
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#121214' : '#eef5f1');
+
+      const label = document.getElementById('theme-mode-label');
+      const btnDark = document.getElementById('btn-theme-dark');
+      const btnLight = document.getElementById('btn-theme-light');
+      if (label) label.textContent = isDark ? 'Graphite Dark' : 'Pale Mist';
+      if (btnDark && btnLight) {
+        btnDark.className = `pressable py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 ${isDark ? 'bg-mist text-mistInk border-mist' : 'bg-card text-sub border-line/15'}`;
+        btnLight.className = `pressable py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 ${!isDark ? 'bg-mist text-mistInk border-mist' : 'bg-card text-sub border-line/15'}`;
+      }
+    }
+
+    window.setTheme = function (mode) {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      localStorage.setItem(THEME_KEY, mode);
+      syncThemeUI();
+      showToast(mode === 'dark' ? 'Graphite Dark active' : 'Pale Mist (Day) active');
+    };
+
+    window.toggleTheme = function () {
+      setTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
+    };
+
+    // =========================================================================
     // DYNAMIC PWA MANIFEST FOR FULL-SCREEN INSTALL
     // =========================================================================
     (function attachDynamicManifest() {
@@ -521,10 +633,10 @@
         short_name: "ACADEMIC360",
         start_url: ".",
         display: "standalone",
-        background_color: "#0b0d17",
-        theme_color: "#0b0d17",
+        background_color: "#121214",
+        theme_color: "#121214",
         icons: [{
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='256' y='320' font-family='Inter,sans-serif' font-size='210' font-weight='800' fill='white' text-anchor='middle'%3EA3%3C/text%3E%3C/svg%3E",
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%235ade8a'/%3E%3Cstop offset='100%25' stop-color='%231f9d55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23111815'/%3E%3Crect x='28' y='28' width='456' height='456' rx='92' fill='url(%23g)'/%3E%3Ctext x='256' y='320' font-family='Inter,sans-serif' font-size='200' font-weight='800' fill='%230b1912' text-anchor='middle'%3EA3%3C/text%3E%3C/svg%3E",
           sizes: "512x512",
           type: "image/svg+xml",
           purpose: "any maskable"
@@ -574,7 +686,7 @@
             code: 'CSE202',
             room: '26-106',
             attended: 18,
-            total: 23, // 78% (Below 80% threshold)
+            total: 23,
             examDays: 12,
             topics: [
               { id: 'c202_1', title: 'Unit 1: OOP Fundamentals & Classes', done: true },
@@ -588,7 +700,7 @@
             code: 'CSE306',
             room: '26-106',
             attended: 16,
-            total: 20, // 80%
+            total: 20,
             examDays: 15,
             topics: [
               { id: 'c306_1', title: 'Unit 1: OSI & TCP/IP Reference Models', done: true },
@@ -601,7 +713,7 @@
             code: 'MTH401',
             room: '25-503',
             attended: 16,
-            total: 21, // 76%
+            total: 21,
             examDays: 14,
             topics: [
               { id: 'm401_1', title: 'Unit 1: Propositional & Predicate Logic', done: true },
@@ -614,7 +726,7 @@
             code: 'INT335',
             room: '25-503',
             attended: 22,
-            total: 25, // 88%
+            total: 25,
             examDays: 18,
             topics: [
               { id: 'i335_1', title: 'Unit 1: Web Architecture & Modern JS', done: true },
@@ -627,7 +739,7 @@
             code: 'CSE423',
             room: '25-503',
             attended: 20,
-            total: 22, // 91%
+            total: 22,
             examDays: 21,
             topics: [
               { id: 'c423_1', title: 'Unit 1: Virtualization & Cloud Models', done: true },
@@ -728,7 +840,7 @@
           targetCgpa: 8.5,
           remainingSems: 2
         },
-        dailyCheckins: {} // { "Tue_tue1": "present" | "absent" | "cancelled" }
+        dailyCheckins: {}
       };
     }
 
@@ -738,7 +850,7 @@
       activeTab: 'home',
       slideDir: 'right',
       selectedDay: 'Tue',
-      examSubTab: 'syllabus', // 'syllabus' | 'connect'
+      examSubTab: 'syllabus',
       openAccordions: { CSE202: true },
       aiGeneratingRecovery: false,
       parsedClassesPreview: null,
@@ -824,7 +936,7 @@
     }
 
     function getGeminiModel() {
-      return localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-3.5-flash-lite';
+      return localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash';
     }
 
     window.toggleKeyVisibility = function () {
@@ -856,7 +968,7 @@
 
       if (!key) {
         statusEl.textContent = '⚠️ Paste an API key first.';
-        statusEl.className = 'text-[10px] font-semibold text-amber-300 block';
+        statusEl.className = 'text-[10px] font-semibold text-amber-600 dark:text-amber-300 block';
         return;
       }
 
@@ -872,10 +984,10 @@
         localStorage.setItem(GEMINI_KEY_STORAGE, key);
         localStorage.setItem(GEMINI_MODEL_STORAGE, model);
         statusEl.textContent = `✅ Connected to ${model}!`;
-        statusEl.className = 'text-[10px] font-semibold text-emerald-400 block';
+        statusEl.className = 'text-[10px] font-semibold text-mist block';
       } catch (err) {
         statusEl.textContent = `❌ Connection failed (${err.message}). Check key or model.`;
-        statusEl.className = 'text-[10px] font-semibold text-rose-400 block';
+        statusEl.className = 'text-[10px] font-semibold text-rose-600 dark:text-rose-400 block';
       } finally {
         btn.textContent = 'Test Connection';
         btn.disabled = false;
@@ -887,12 +999,12 @@
       const body = document.getElementById('ai-import-body');
       body.innerHTML = `
         <div class="py-4 text-center space-y-3">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-brandCyan/15 border border-brandCyan/30 flex items-center justify-center text-xl">🔑</div>
-          <h4 class="text-sm font-extrabold text-white">Gemini API Key Required</h4>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            To use <strong>${featureName}</strong> on GitHub Pages, paste your free Gemini API key in Settings. It stays 100% private on your device.
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-mist/15 border border-mist/30 flex items-center justify-center text-xl">🔑</div>
+          <h4 class="text-sm font-extrabold text-ink">Gemini API Key Required</h4>
+          <p class="text-xs text-sub leading-relaxed">
+            To use <strong class="text-ink">${featureName}</strong>, paste your free Gemini API key in Settings. It stays 100% private on your device.
           </p>
-          <button onclick="closeModal('ai-import-modal'); openModal('profile-modal');" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-brandCyan text-white text-xs font-bold shadow-lg">
+          <button onclick="closeModal('ai-import-modal'); openModal('profile-modal');" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md">
             Open Settings & Add Key
           </button>
         </div>
@@ -1013,6 +1125,7 @@
         document.getElementById('gemini-key-input').value = getGeminiKey();
         document.getElementById('gemini-model-select').value = getGeminiModel();
         document.getElementById('ai-test-status').classList.add('hidden');
+        syncThemeUI();
       } else if (id === 'add-class-modal') {
         document.getElementById('cls-day').value = ui.selectedDay;
       }
@@ -1043,8 +1156,8 @@
       pill.style.width = activeBtn.offsetWidth + 'px';
       pill.style.transform = `translateX(${activeBtn.offsetLeft - 6}px)`;
       btns.forEach((btn, i) => {
-        btn.classList.toggle('text-white', i === idx);
-        btn.classList.toggle('text-slate-400', i !== idx);
+        btn.classList.toggle('text-mist', i === idx);
+        btn.classList.toggle('text-muted', i !== idx);
       });
     }
 
@@ -1079,7 +1192,7 @@
       workspace.profile.threshold = Math.min(95, Math.max(50, parseInt(document.getElementById('prof-threshold').value, 10) || 80));
       closeModal('profile-modal');
       persistWorkspace();
-      showToast('Profile saved to cloud');
+      showToast('Profile saved');
     };
 
     window.resetToDemoData = function () {
@@ -1124,7 +1237,6 @@
         time, code, room, type: 'Lecture', alarm: true
       });
 
-      // Auto-create subject if it doesn't exist yet
       if (!getSubject(code)) {
         workspace.subjects.push({
           code, room, attended: 0, total: 0, examDays: 20,
@@ -1149,11 +1261,9 @@
       const prevAtt = sub ? sub.attended : 0;
       const prevTot = sub ? sub.total : 0;
 
-      // Revert previous check-in effect if changing status
       if (sub && prevStatus === 'present') { sub.attended = Math.max(0, sub.attended - 1); sub.total = Math.max(0, sub.total - 1); }
       if (sub && prevStatus === 'absent')  { sub.total = Math.max(0, sub.total - 1); }
 
-      // Apply new check-in effect
       if (sub && status === 'present') { sub.attended += 1; sub.total += 1; }
       if (sub && status === 'absent')  { sub.total += 1; }
 
@@ -1189,9 +1299,9 @@
       const body = document.getElementById('ai-import-body');
       body.innerHTML = `
         <div class="py-10 flex flex-col items-center justify-center text-center space-y-3">
-          <div class="w-10 h-10 rounded-full border-2 border-brandCyan border-t-transparent spinner"></div>
-          <p class="text-xs font-bold text-white">Analyzing Timetable with Gemini Vision...</p>
-          <p class="text-[11px] text-slate-400">Extracting days, timings, course codes & room numbers.</p>
+          <div class="w-10 h-10 rounded-full border-2 border-mist border-t-transparent spinner"></div>
+          <p class="text-xs font-bold text-ink">Analyzing Timetable with Gemini Vision...</p>
+          <p class="text-[11px] text-sub">Extracting days, timings, course codes & room numbers.</p>
         </div>
       `;
 
@@ -1237,34 +1347,34 @@
         ui.parsedClassesPreview = parsed;
 
         if (!parsed.length) {
-          body.innerHTML = `<p class="text-xs text-rose-300 text-center py-6">No timetable classes detected. Try a clearer screenshot.</p>`;
+          body.innerHTML = `<p class="text-xs text-rose-600 dark:text-rose-300 text-center py-6">No timetable classes detected. Try a clearer screenshot.</p>`;
           return;
         }
 
         body.innerHTML = `
-          <p class="text-xs text-slate-300">Found <strong class="text-brandCyan">${parsed.length} classes</strong>. Review & import into your cloud timetable:</p>
+          <p class="text-xs text-sub">Found <strong class="text-mist">${parsed.length} classes</strong>. Review & import into your timetable:</p>
           <div class="space-y-2">
             ${parsed.map(c => `
-              <div class="p-3 rounded-xl bg-bgDark border border-white/10 flex items-center justify-between">
+              <div class="p-3 rounded-xl bg-app border border-line/12 flex items-center justify-between">
                 <div>
-                  <p class="text-xs font-extrabold text-white">${c.code} <span class="text-brandCyan font-semibold">• ${c.day}</span></p>
-                  <p class="text-[11px] text-slate-400">${c.time} • R: ${c.room || 'TBA'}</p>
+                  <p class="text-xs font-extrabold text-ink">${c.code} <span class="text-mist font-semibold">• ${c.day}</span></p>
+                  <p class="text-[11px] text-sub">${c.time} • R: ${c.room || 'TBA'}</p>
                 </div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-brandViolet/20 text-indigo-300">${c.type || 'Lecture'}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-mist/15 text-mist">${c.type || 'Lecture'}</span>
               </div>
             `).join('')}
           </div>
           <div class="flex gap-2 pt-2">
-            <button onclick="closeModal('ai-import-modal')" class="pressable flex-1 py-2.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Cancel</button>
-            <button onclick="confirmAIImport()" class="pressable flex-1 py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-brandCyan text-white text-xs font-bold shadow-lg">Import to Cloud</button>
+            <button onclick="closeModal('ai-import-modal')" class="pressable flex-1 py-2.5 rounded-xl bg-elevated text-sub text-xs font-bold">Cancel</button>
+            <button onclick="confirmAIImport()" class="pressable flex-1 py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md">Import</button>
           </div>
         `;
       } catch (err) {
         console.error('AI Import Error:', err);
         body.innerHTML = `
           <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-center space-y-2">
-            <p class="text-xs font-bold text-rose-300">Could not parse screenshot</p>
-            <p class="text-[11px] text-slate-400">Please check your connection and try again.</p>
+            <p class="text-xs font-bold text-rose-600 dark:text-rose-300">Could not parse screenshot</p>
+            <p class="text-[11px] text-sub">Please check your API key or connection and try again.</p>
           </div>
         `;
       }
@@ -1295,7 +1405,7 @@
       if (list[0] && DAYS.includes(list[0].day)) ui.selectedDay = list[0].day;
       closeModal('ai-import-modal');
       persistWorkspace();
-      showToast(`Imported ${list.length} classes to cloud!`);
+      showToast(`Imported ${list.length} classes!`);
     };
 
     // =========================================================================
@@ -1365,12 +1475,12 @@
             done: false
           }));
           workspace.recoveryTasks = [...formatted, ...workspace.recoveryTasks.filter(t => t.done)];
-          await persistWorkspace();
-          showToast('AI Recovery Plan generated & synced!');
+          persistWorkspace();
+          showToast('AI Recovery Plan generated!');
         }
       } catch (err) {
         console.error('AI Recovery Error:', err);
-        showToast('AI Recovery failed — try again');
+        showToast('AI Recovery failed — check key');
       } finally {
         ui.aiGeneratingRecovery = false;
         render(false);
@@ -1452,7 +1562,7 @@
       }
       closeModal('subject-modal');
       persistWorkspace();
-      showToast(`${code} saved to cloud`);
+      showToast(`${code} saved`);
     };
 
     window.deleteSubject = function (code) {
@@ -1462,7 +1572,7 @@
     };
 
     // =========================================================================
-    // EXAM HUB ACTIONS
+    // EXAM HUB & CGPA ACTIONS
     // =========================================================================
     window.toggleAccordion = function (code) {
       ui.openAccordions[code] = !ui.openAccordions[code];
@@ -1572,42 +1682,42 @@
       return `
         <div class="space-y-5">
           <!-- Academic Recovery Hero Card -->
-          <div onclick="switchTab('recovery')" class="pressable cursor-pointer p-4 rounded-3xl border ${hasRisk ? 'bg-gradient-to-br from-rose-500/15 via-cardDark to-brandViolet/15 border-rose-500/35 glow-alert' : 'bg-gradient-to-br from-emerald-500/15 via-cardDark to-brandCyan/10 border-emerald-500/35 glow-safe'} space-y-3">
+          <div onclick="switchTab('recovery')" class="pressable theme-card cursor-pointer p-4 rounded-3xl border ${hasRisk ? 'bg-gradient-to-br from-rose-500/10 via-card to-mist/10 border-rose-500/30 glow-alert' : 'bg-gradient-to-br from-mist/15 via-card to-emerald-500/10 border-mist/35 glow-safe'} space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${hasRisk ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${hasRisk ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300' : 'bg-mist/20 text-mist'}">
                   ${hasRisk ? 'Action Needed' : 'All Clear'}
                 </span>
-                <span class="text-[10px] font-bold text-slate-400">Recovery Engine</span>
+                <span class="text-[10px] font-bold text-sub">Recovery Engine</span>
               </div>
-              <span class="text-xs font-bold text-brandCyan">Open →</span>
+              <span class="text-xs font-extrabold text-mist">Open →</span>
             </div>
 
             <div>
-              <h2 class="text-base font-extrabold text-white">
+              <h2 class="text-base font-extrabold text-ink">
                 ${lowSubs.length
                   ? `${lowSubs.map(s => s.code).join(' & ')} below ${thPct}%`
                   : 'Attendance is in the safe zone!'}
               </h2>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                ${pendingTasks} recovery step${pendingTasks === 1 ? '' : 's'} active • Overall syllabus at <strong class="text-brandCyan">${getOverallSyllabusPct()}%</strong> • Target CGPA <strong class="text-white">${workspace.cgpa.targetCgpa.toFixed(2)}</strong>.
+              <p class="text-xs text-sub mt-1 leading-relaxed">
+                ${pendingTasks} recovery step${pendingTasks === 1 ? '' : 's'} active • Overall syllabus at <strong class="text-mist">${getOverallSyllabusPct()}%</strong> • Target CGPA <strong class="text-ink">${workspace.cgpa.targetCgpa.toFixed(2)}</strong>.
               </p>
             </div>
           </div>
 
           <!-- Quick Stats Row -->
           <div class="grid grid-cols-3 gap-2.5">
-            <button onclick="switchTab('attendance')" class="pressable p-3 rounded-2xl bg-cardDark border border-white/10 text-left">
-              <p class="text-[10px] font-semibold text-slate-400">Attendance</p>
-              <p class="text-lg font-extrabold ${getOverallAttendance() >= thPct ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${getOverallAttendance()}%</p>
+            <button onclick="switchTab('attendance')" class="pressable theme-card p-3 rounded-2xl bg-card border border-line/12 text-left">
+              <p class="text-[10px] font-semibold text-sub">Attendance</p>
+              <p class="text-lg font-extrabold ${getOverallAttendance() >= thPct ? 'text-mist' : 'text-rose-500 dark:text-rose-400'} mt-0.5">${getOverallAttendance()}%</p>
             </button>
-            <button onclick="switchTab('exam')" class="pressable p-3 rounded-2xl bg-cardDark border border-white/10 text-left">
-              <p class="text-[10px] font-semibold text-slate-400">Syllabus</p>
-              <p class="text-lg font-extrabold text-brandCyan mt-0.5">${getOverallSyllabusPct()}%</p>
+            <button onclick="switchTab('exam')" class="pressable theme-card p-3 rounded-2xl bg-card border border-line/12 text-left">
+              <p class="text-[10px] font-semibold text-sub">Syllabus</p>
+              <p class="text-lg font-extrabold text-mist mt-0.5">${getOverallSyllabusPct()}%</p>
             </button>
-            <button onclick="switchTab('cgpa')" class="pressable p-3 rounded-2xl bg-cardDark border border-white/10 text-left">
-              <p class="text-[10px] font-semibold text-slate-400">CGPA</p>
-              <p class="text-lg font-extrabold text-indigo-300 mt-0.5">${getCurrentCgpa().toFixed(2)}</p>
+            <button onclick="switchTab('cgpa')" class="pressable theme-card p-3 rounded-2xl bg-card border border-line/12 text-left">
+              <p class="text-[10px] font-semibold text-sub">CGPA</p>
+              <p class="text-lg font-extrabold text-ink mt-0.5">${getCurrentCgpa().toFixed(2)}</p>
             </button>
           </div>
 
@@ -1615,24 +1725,24 @@
           <section class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-extrabold text-white">${DAY_FULL[ui.selectedDay]} Schedule</h3>
-                <p class="text-[11px] text-slate-400">Section ${workspace.profile.section} • G:${workspace.profile.group}</p>
+                <h3 class="text-sm font-extrabold text-ink">${DAY_FULL[ui.selectedDay]} Schedule</h3>
+                <p class="text-[11px] text-sub">Section ${workspace.profile.section} • G:${workspace.profile.group}</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="triggerTimetableUpload()" class="pressable px-2.5 py-1.5 rounded-xl bg-brandCyan/15 border border-brandCyan/35 text-brandCyan text-[11px] font-bold">
+                <button onclick="triggerTimetableUpload()" class="pressable px-2.5 py-1.5 rounded-xl bg-mist/15 border border-mist/35 text-mist text-[11px] font-bold">
                   ✨ Import
                 </button>
-                <button onclick="openModal('add-class-modal')" class="pressable px-2.5 py-1.5 rounded-xl bg-brandViolet text-white text-[11px] font-bold">
+                <button onclick="openModal('add-class-modal')" class="pressable px-2.5 py-1.5 rounded-xl bg-mist text-mistInk text-[11px] font-extrabold">
                   + Class
                 </button>
               </div>
             </div>
 
             <!-- Sliding Day Switcher -->
-            <div id="day-switcher" class="relative grid grid-cols-6 p-1 rounded-2xl bg-cardDark border border-white/10">
-              <div id="day-pill" class="sliding-pill absolute top-1 bottom-1 left-1 rounded-xl bg-brandViolet pointer-events-none"></div>
+            <div id="day-switcher" class="theme-card relative grid grid-cols-6 p-1 rounded-2xl bg-card border border-line/12">
+              <div id="day-pill" class="sliding-pill absolute top-1 bottom-1 left-1 rounded-xl bg-mist pointer-events-none"></div>
               ${DAYS.map(d => `
-                <button data-pill-item onclick="selectDay('${d}')" class="relative z-10 py-1.5 text-[11px] font-bold rounded-xl transition-colors ${ui.selectedDay === d ? 'text-white' : 'text-slate-400'}">
+                <button data-pill-item onclick="selectDay('${d}')" class="relative z-10 py-1.5 text-[11px] font-bold rounded-xl transition-colors ${ui.selectedDay === d ? 'text-mistInk' : 'text-sub'}">
                   ${d}
                 </button>
               `).join('')}
@@ -1647,158 +1757,45 @@
                 const checkStatus = workspace.dailyCheckins[`${ui.selectedDay}_${slot.id}`];
 
                 return `
-                  <div class="p-3.5 rounded-2xl bg-cardDark border ${isLow ? 'border-rose-500/30' : 'border-white/10'} space-y-2.5">
+                  <div class="theme-card p-3.5 rounded-2xl bg-card border ${isLow ? 'border-rose-500/35' : 'border-line/12'} space-y-2.5">
                     <div class="flex items-start justify-between gap-2">
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                          <span class="text-xs font-extrabold text-white">${slot.code}</span>
-                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isLow ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${pct}%</span>
+                          <span class="text-xs font-extrabold text-ink">${slot.code}</span>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isLow ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300' : 'bg-mist/15 text-mist'}">${pct}%</span>
                         </div>
-                        <p class="text-[11px] text-slate-400 mt-0.5">${slot.time} • R: ${slot.room}</p>
+                        <p class="text-[11px] text-sub mt-0.5">${slot.time} • R: ${slot.room}</p>
                       </div>
                       <div class="flex items-center gap-1.5">
-                        <button onclick="toggleClassAlarm('${ui.selectedDay}', '${slot.id}')" title="Toggle Smart Alarm" class="pressable px-2 py-1 rounded-lg text-[10px] font-bold border ${slot.alarm ? 'bg-brandViolet/20 border-brandViolet/40 text-indigo-300' : 'bg-white/5 border-white/10 text-slate-500'}">
+                        <button onclick="toggleClassAlarm('${ui.selectedDay}', '${slot.id}')" title="Toggle Smart Alarm" class="pressable px-2 py-1 rounded-lg text-[10px] font-bold border ${slot.alarm ? 'bg-mist/15 border-mist/35 text-mist' : 'bg-elevated border-line/12 text-muted'}">
                           ${slot.alarm ? '🔔 ON' : '🔕 OFF'}
                         </button>
-                        <button onclick="deleteTimetableSlot('${ui.selectedDay}', '${slot.id}')" title="Delete slot" class="pressable p-1 rounded-lg text-slate-500 hover:text-rose-400 text-xs">✕</button>
+                        <button onclick="deleteTimetableSlot('${ui.selectedDay}', '${slot.id}')" title="Delete slot" class="pressable p-1 rounded-lg text-muted hover:text-rose-500 text-xs">✕</button>
                       </div>
                     </div>
 
                     <!-- One-Tap Check-In Row -->
-                    <div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-white/5">
-                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'present')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'present' ? 'bg-emerald-500 border-emerald-400 text-white shadow-md' : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'}">
+                    <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-line/10">
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'present')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'present' ? 'bg-mist border-mist text-mistInk shadow-sm' : 'bg-mist/10 border-mist/25 text-mist'}">
                         P • Present
                       </button>
-                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'absent')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'absent' ? 'bg-rose-500 border-rose-400 text-white shadow-md' : 'bg-rose-500/10 border-rose-500/25 text-rose-300'}">
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'absent')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'absent' ? 'bg-rose-500 border-rose-500 text-white shadow-sm' : 'bg-rose-500/10 border-rose-500/25 text-rose-600 dark:text-rose-300'}">
                         A • Absent
                       </button>
-                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'cancelled')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'cancelled' ? 'bg-slate-600 border-slate-400 text-white' : 'bg-white/5 border-white/10 text-slate-400'}">
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'cancelled')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'cancelled' ? 'bg-sub border-sub text-app' : 'bg-elevated border-line/12 text-sub'}">
                         Off • Cancel
                       </button>
                     </div>
                   </div>
                 `;
               }).join('') : `
-                <div class="p-6 rounded-2xl bg-cardDark border border-dashed border-white/10 text-center space-y-2">
-                  <p class="text-xs font-bold text-slate-300">No classes scheduled for ${DAY_FULL[ui.selectedDay]}</p>
-                  <p class="text-[11px] text-slate-500">Tap <strong>+ Class</strong> or <strong>✨ Import</strong> to add your timetable.</p>
+                <div class="theme-card p-6 rounded-2xl bg-card border border-dashed border-line/20 text-center space-y-2">
+                  <p class="text-xs font-bold text-ink">No classes scheduled for ${DAY_FULL[ui.selectedDay]}</p>
+                  <p class="text-[11px] text-sub">Tap <strong class="text-ink">+ Class</strong> or <strong class="text-mist">✨ Import</strong> to add your timetable.</p>
                 </div>
               `}
             </div>
           </section>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // VIEW 4: EXAM HUB & ACADEMIC CONNECT
-    // =========================================================================
-    function renderExamHub() {
-      return `
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-xl font-extrabold text-white">Exam Hub & Connect</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Syllabus tracker & peer/mentor Q&A.</p>
-            </div>
-          </div>
-
-          <!-- Sub-tab Switcher -->
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-cardDark border border-white/10">
-            <button onclick="setExamSubTab('syllabus')" class="pressable py-2 rounded-xl text-xs font-bold ${ui.examSubTab === 'syllabus' ? 'bg-brandViolet text-white shadow-md' : 'text-slate-400'}">
-              Syllabus Tracker
-            </button>
-            <button onclick="setExamSubTab('connect')" class="pressable py-2 rounded-xl text-xs font-bold ${ui.examSubTab === 'connect' ? 'bg-brandViolet text-white shadow-md' : 'text-slate-400'}">
-              Academic Connect
-            </button>
-          </div>
-
-          ${ui.examSubTab === 'syllabus' ? `
-            <div class="space-y-2.5">
-              ${workspace.subjects.map(sub => {
-                const pct = getSubjectSyllabusPct(sub);
-                const isOpen = !!ui.openAccordions[sub.code];
-                return `
-                  <div class="rounded-2xl bg-cardDark border border-white/10 overflow-hidden">
-                    <button onclick="toggleAccordion('${sub.code}')" class="pressable w-full p-4 text-left flex items-center justify-between gap-3">
-                      <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between mb-1.5">
-                          <div class="flex items-center gap-2">
-                            <span class="text-sm font-extrabold text-white">${sub.code}</span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${sub.examDays}d left</span>
-                          </div>
-                          <span class="text-xs font-bold text-brandCyan">${pct}%</span>
-                        </div>
-                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                          <div class="smooth-bar h-full bg-gradient-to-r from-brandViolet to-brandCyan rounded-full" style="width: ${pct}%"></div>
-                        </div>
-                      </div>
-                      <svg id="acc-chev-${sub.code}" class="accordion-chevron w-4 h-4 text-slate-400 shrink-0 ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-
-                    <div id="acc-body-${sub.code}" class="accordion-body ${isOpen ? 'open' : ''}">
-                      <div class="accordion-inner px-4 pb-4 space-y-2.5 border-t border-white/5 pt-3">
-                        <div class="flex items-center justify-between text-[11px] bg-bgDark px-3 py-2 rounded-xl border border-white/5">
-                          <span class="text-slate-400">Exam Countdown</span>
-                          <div class="flex items-center gap-2">
-                            <button onclick="updateExamDays('${sub.code}', -1)" class="pressable w-6 h-6 rounded-lg bg-white/5 text-white font-bold">-</button>
-                            <span class="font-bold text-amber-300">${sub.examDays} days</span>
-                            <button onclick="updateExamDays('${sub.code}', 1)" class="pressable w-6 h-6 rounded-lg bg-white/5 text-white font-bold">+</button>
-                          </div>
-                        </div>
-
-                        <div class="space-y-1.5">
-                          ${(sub.topics || []).map(t => `
-                            <div onclick="toggleTopic('${sub.code}', '${t.id}')" class="pressable cursor-pointer p-2.5 rounded-xl bg-bgDark hover:bg-cardElevated border border-white/5 flex items-center gap-2.5">
-                              <div class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-500'}">
-                                ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                              </div>
-                              <span class="text-xs font-medium ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.title}</span>
-                            </div>
-                          `).join('')}
-                        </div>
-
-                        <form onsubmit="addTopic(event, '${sub.code}')" class="flex gap-2 pt-1">
-                          <input id="new-topic-${sub.code}" type="text" placeholder="Add syllabus topic..." class="flex-1 bg-bgDark border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-brandViolet" />
-                          <button type="submit" class="pressable px-3 py-1.5 rounded-xl bg-brandViolet text-white text-xs font-bold">Add</button>
-                        </form>
-                      </div>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          ` : `
-            <div class="space-y-3">
-              <form onsubmit="addConnectPost(event)" class="p-3.5 rounded-2xl bg-cardDark border border-white/10 space-y-2.5">
-                <div class="flex items-center gap-2">
-                  <select id="connect-course" class="bg-bgDark border border-white/10 rounded-xl px-2.5 py-1.5 text-xs font-bold text-brandCyan outline-none">
-                    ${workspace.subjects.map(s => `<option value="${s.code}">${s.code}</option>`).join('')}
-                  </select>
-                  <span class="text-[11px] text-slate-400">Ask teachers, seniors, or peers</span>
-                </div>
-                <textarea id="connect-question" rows="2" placeholder="Ask a doubt or share a revision tip..." class="w-full bg-bgDark border border-white/10 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-brandViolet resize-none"></textarea>
-                <button type="submit" class="pressable w-full py-2 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold">Post Question</button>
-              </form>
-
-              <div class="space-y-2.5">
-                ${(workspace.connectPosts || []).map(post => `
-                  <div class="p-3.5 rounded-2xl bg-cardDark border border-white/10 space-y-1.5">
-                    <div class="flex items-center justify-between">
-                      <div class="flex items-center gap-2">
-                        <span class="text-xs font-extrabold text-white">${post.author}</span>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brandViolet/20 text-indigo-300">${post.course}</span>
-                      </div>
-                      <span class="text-[10px] text-slate-500">${post.time}</span>
-                    </div>
-                    <p class="text-xs text-slate-300 leading-relaxed">${post.question}</p>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          `}
         </div>
       `;
     }
@@ -1824,23 +1821,23 @@
         <div class="space-y-5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-brandCyan">Core Innovation</span>
-              <h2 class="text-xl font-extrabold text-white">Recovery Engine</h2>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-mist">Core Innovation</span>
+              <h2 class="text-xl font-extrabold text-ink">Recovery Engine</h2>
             </div>
-            <button onclick="generateAIRecoveryPlan()" ${ui.aiGeneratingRecovery ? 'disabled' : ''} class="pressable px-3 py-2 rounded-xl bg-gradient-to-r from-brandViolet to-brandCyan text-white text-[11px] font-bold flex items-center gap-1.5 shadow-lg shadow-brandViolet/30 disabled:opacity-60">
-              ${ui.aiGeneratingRecovery ? '<span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full spinner"></span><span>Thinking...</span>' : '<span>✨ AI Plan</span>'}
+            <button onclick="generateAIRecoveryPlan()" ${ui.aiGeneratingRecovery ? 'disabled' : ''} class="pressable px-3 py-2 rounded-xl bg-mist text-mistInk text-[11px] font-extrabold flex items-center gap-1.5 shadow-md shadow-mist/25 disabled:opacity-60">
+              ${ui.aiGeneratingRecovery ? '<span class="w-3.5 h-3.5 border-2 border-mistInk border-t-transparent rounded-full spinner"></span><span>Thinking...</span>' : '<span>✨ AI Plan</span>'}
             </button>
           </div>
 
           <!-- 5-Stage Dynamic Pipeline -->
-          <div class="p-3.5 rounded-2xl bg-cardDark border border-white/10">
+          <div class="theme-card p-3.5 rounded-2xl bg-card border border-line/12">
             <div class="grid grid-cols-5 gap-1 text-center">
               ${stages.map(st => `
                 <div class="flex flex-col items-center">
-                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-extrabold mb-1 transition-all duration-300 ${st.active ? 'bg-gradient-to-br from-brandViolet to-brandCyan text-white shadow-lg shadow-brandViolet/35 scale-105' : 'bg-white/5 text-slate-500 border border-white/10'}">
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-extrabold mb-1 transition-all duration-300 ${st.active ? 'bg-mist text-mistInk shadow-md shadow-mist/30 scale-105' : 'bg-elevated text-muted border border-line/12'}">
                     ${st.num}
                   </div>
-                  <span class="text-[9px] font-bold ${st.active ? 'text-white' : 'text-slate-500'}">${st.label}</span>
+                  <span class="text-[9px] font-bold ${st.active ? 'text-ink' : 'text-muted'}">${st.label}</span>
                 </div>
               `).join('')}
             </div>
@@ -1848,28 +1845,28 @@
 
           <!-- Connected Risk Breakdown -->
           <div class="grid grid-cols-3 gap-2">
-            <div class="p-3 rounded-2xl bg-cardDark border border-white/10">
-              <p class="text-[10px] text-slate-400">At-Risk Courses</p>
-              <p class="text-base font-extrabold ${lowSubs.length ? 'text-rose-400' : 'text-emerald-400'} mt-0.5">${lowSubs.length}</p>
+            <div class="theme-card p-3 rounded-2xl bg-card border border-line/12">
+              <p class="text-[10px] text-sub">At-Risk Courses</p>
+              <p class="text-base font-extrabold ${lowSubs.length ? 'text-rose-500 dark:text-rose-400' : 'text-mist'} mt-0.5">${lowSubs.length}</p>
             </div>
-            <div class="p-3 rounded-2xl bg-cardDark border border-white/10">
-              <p class="text-[10px] text-slate-400">Syllabus Done</p>
-              <p class="text-base font-extrabold text-amber-300 mt-0.5">${getOverallSyllabusPct()}%</p>
+            <div class="theme-card p-3 rounded-2xl bg-card border border-line/12">
+              <p class="text-[10px] text-sub">Syllabus Done</p>
+              <p class="text-base font-extrabold text-amber-600 dark:text-amber-300 mt-0.5">${getOverallSyllabusPct()}%</p>
             </div>
-            <div class="p-3 rounded-2xl bg-cardDark border border-white/10">
-              <p class="text-[10px] text-slate-400">Req. SGPA</p>
-              <p class="text-base font-extrabold text-brandCyan mt-0.5">${getRequiredSgpa().toFixed(2)}</p>
+            <div class="theme-card p-3 rounded-2xl bg-card border border-line/12">
+              <p class="text-[10px] text-sub">Req. SGPA</p>
+              <p class="text-base font-extrabold text-mist mt-0.5">${getRequiredSgpa().toFixed(2)}</p>
             </div>
           </div>
 
           <!-- Progress Bar -->
-          <div class="p-4 rounded-2xl bg-gradient-to-br from-cardDark to-cardElevated border border-brandViolet/30 space-y-2">
+          <div class="theme-card p-4 rounded-2xl bg-gradient-to-br from-card to-elevated border border-mist/30 space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-white">Recovery Progress</span>
-              <span class="font-extrabold text-brandCyan">${doneCount}/${workspace.recoveryTasks.length} (${pct}%)</span>
+              <span class="font-bold text-ink">Recovery Progress</span>
+              <span class="font-extrabold text-mist">${doneCount}/${workspace.recoveryTasks.length} (${pct}%)</span>
             </div>
-            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
-              <div class="smooth-bar h-full bg-gradient-to-r from-brandViolet via-indigo-400 to-brandCyan rounded-full" style="width: ${pct}%"></div>
+            <div class="w-full h-2.5 bg-line/12 rounded-full overflow-hidden">
+              <div class="smooth-bar h-full bg-gradient-to-r from-emerald-500 to-mist rounded-full" style="width: ${pct}%"></div>
             </div>
           </div>
 
@@ -1877,24 +1874,24 @@
           <section class="space-y-2.5">
             ${workspace.recoveryTasks.map(task => {
               const prioClass = task.priority === 'Critical'
-                ? 'bg-rose-500/20 text-rose-300'
+                ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
                 : task.priority === 'High'
-                ? 'bg-amber-500/20 text-amber-300'
-                : 'bg-brandViolet/20 text-indigo-300';
+                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                : 'bg-mist/15 text-mist';
               return `
-                <div class="p-3.5 rounded-2xl border flex items-start gap-3 ${task.done ? 'bg-emerald-500/5 border-emerald-500/25 opacity-75' : 'bg-cardDark border-white/10'}">
-                  <button onclick="toggleRecoveryTask('${task.id}')" class="pressable mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${task.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-500'}">
+                <div class="theme-card p-3.5 rounded-2xl border flex items-start gap-3 ${task.done ? 'bg-mist/8 border-mist/30 opacity-75' : 'bg-card border-line/12'}">
+                  <button onclick="toggleRecoveryTask('${task.id}')" class="pressable mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${task.done ? 'bg-mist border-mist text-mistInk' : 'border-muted'}">
                     ${task.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
                   </button>
                   <div onclick="toggleRecoveryTask('${task.id}')" class="flex-1 min-w-0 cursor-pointer">
                     <div class="flex items-center gap-2 mb-1 flex-wrap">
                       <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${prioClass}">${task.priority}</span>
-                      <span class="text-[10px] font-semibold text-slate-400">${task.tag}</span>
+                      <span class="text-[10px] font-semibold text-sub">${task.tag}</span>
                     </div>
-                    <p class="text-xs font-bold ${task.done ? 'line-through text-slate-400' : 'text-white'}">${task.title}</p>
-                    <p class="text-[11px] text-slate-400 mt-0.5">${task.impact}</p>
+                    <p class="text-xs font-bold ${task.done ? 'line-through text-muted' : 'text-ink'}">${task.title}</p>
+                    <p class="text-[11px] text-sub mt-0.5">${task.impact}</p>
                   </div>
-                  <button onclick="deleteRecoveryTask('${task.id}')" class="pressable p-1 text-slate-500 hover:text-rose-400">✕</button>
+                  <button onclick="deleteRecoveryTask('${task.id}')" class="pressable p-1 text-muted hover:text-rose-500">✕</button>
                 </div>
               `;
             }).join('')}
@@ -1917,30 +1914,30 @@
         <div class="space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-xl font-extrabold text-white">Attendance Guardian</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Threshold: <strong class="text-brandCyan">${thPct}%</strong></p>
+              <h2 class="text-xl font-extrabold text-ink">Attendance Guardian</h2>
+              <p class="text-xs text-sub mt-0.5">Threshold: <strong class="text-mist">${thPct}%</strong></p>
             </div>
-            <button onclick="openSubjectModal()" class="pressable px-3 py-2 rounded-xl bg-brandViolet text-white text-xs font-bold shadow-lg shadow-brandViolet/30">
+            <button onclick="openSubjectModal()" class="pressable px-3 py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md shadow-mist/25">
               + Subject
             </button>
           </div>
 
           <!-- Overall SVG Ring -->
-          <div class="p-4 rounded-2xl bg-cardDark border border-white/10 flex items-center gap-4">
+          <div class="theme-card p-4 rounded-2xl bg-card border border-line/12 flex items-center gap-4">
             <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
               <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
-                <circle cx="48" cy="48" r="${radius}" stroke="rgba(255,255,255,0.08)" stroke-width="8" fill="none" />
-                <circle cx="48" cy="48" r="${radius}" stroke="${overall >= thPct ? '#10b981' : '#f43f5e'}" stroke-width="8" fill="none"
+                <circle cx="48" cy="48" r="${radius}" stroke="var(--ring-track)" stroke-width="8" fill="none" />
+                <circle cx="48" cy="48" r="${radius}" stroke="${overall >= thPct ? 'rgb(var(--accent))' : '#f43f5e'}" stroke-width="8" fill="none"
                   stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" class="smooth-ring" />
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span class="text-lg font-extrabold text-white">${overall}%</span>
-                <span class="text-[9px] text-slate-400 uppercase font-bold">Overall</span>
+                <span class="text-lg font-extrabold text-ink">${overall}%</span>
+                <span class="text-[9px] text-sub uppercase font-bold">Overall</span>
               </div>
             </div>
             <div class="space-y-1">
-              <p class="text-xs font-bold text-white">${workspace.profile.name} • ${workspace.profile.section}</p>
-              <p class="text-[11px] text-slate-400 leading-relaxed">Log Present, Absent, Duty Leave, or Cancelled with instant recovery math & Undo.</p>
+              <p class="text-xs font-bold text-ink">${workspace.profile.name} • ${workspace.profile.section}</p>
+              <p class="text-[11px] text-sub leading-relaxed">Log Present, Absent, Duty Leave, or Cancelled with instant recovery math & Undo.</p>
             </div>
           </div>
 
@@ -1952,43 +1949,156 @@
               const safeMiss = getSafeMissCount(sub);
               const isBelow = pct < thPct;
               const isBorder = pct === thPct;
-              const barColor = isBelow ? 'bg-rose-500' : isBorder ? 'bg-amber-500' : 'bg-emerald-500';
+              const barColor = isBelow ? 'bg-rose-500' : isBorder ? 'bg-amber-500' : 'bg-mist';
 
               return `
-                <div class="p-4 rounded-2xl bg-cardDark border ${isBelow ? 'border-rose-500/30' : isBorder ? 'border-amber-500/30' : 'border-white/10'} space-y-3">
+                <div class="theme-card p-4 rounded-2xl bg-card border ${isBelow ? 'border-rose-500/35' : isBorder ? 'border-amber-500/35' : 'border-line/12'} space-y-3">
                   <div class="flex items-start justify-between gap-2">
                     <div>
                       <div class="flex items-center gap-2">
-                        <h3 class="text-sm font-extrabold text-white">${sub.code}</h3>
-                        <button onclick="openSubjectModal('${sub.code}')" class="text-[10px] text-slate-400 hover:text-brandCyan font-semibold">Edit</button>
-                        <button onclick="deleteSubject('${sub.code}')" class="text-[10px] text-slate-500 hover:text-rose-400 font-semibold">Del</button>
+                        <h3 class="text-sm font-extrabold text-ink">${sub.code}</h3>
+                        <button onclick="openSubjectModal('${sub.code}')" class="text-[10px] text-sub hover:text-mist font-semibold">Edit</button>
+                        <button onclick="deleteSubject('${sub.code}')" class="text-[10px] text-muted hover:text-rose-500 font-semibold">Del</button>
                       </div>
-                      <p class="text-[11px] text-slate-400 mt-0.5">R: ${sub.room} • ${sub.attended}/${sub.total} classes</p>
+                      <p class="text-[11px] text-sub mt-0.5">R: ${sub.room} • ${sub.attended}/${sub.total} classes</p>
                     </div>
-                    <span class="text-lg font-extrabold ${isBelow ? 'text-rose-400' : isBorder ? 'text-amber-400' : 'text-emerald-400'}">${pct}%</span>
+                    <span class="text-lg font-extrabold ${isBelow ? 'text-rose-500 dark:text-rose-400' : isBorder ? 'text-amber-600 dark:text-amber-400' : 'text-mist'}">${pct}%</span>
                   </div>
 
-                  <div class="relative w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div class="relative w-full h-2 bg-line/12 rounded-full overflow-hidden">
                     <div class="smooth-bar h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
-                    <div class="absolute top-0 bottom-0 w-0.5 bg-white/75" style="left: ${thPct}%"></div>
+                    <div class="absolute top-0 bottom-0 w-0.5 bg-ink/50" style="left: ${thPct}%"></div>
                   </div>
 
-                  <div class="text-[11px] font-medium px-3 py-2 rounded-xl ${isBelow ? 'bg-rose-500/10 text-rose-300 border border-rose-500/20' : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'}">
+                  <div class="text-[11px] font-medium px-3 py-2 rounded-xl ${isBelow ? 'bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/20' : 'bg-mist/12 text-mist border border-mist/25'}">
                     ${isBelow
                       ? `⚠️ Attend next <strong>${needed}</strong> class${needed > 1 ? 'es' : ''} to reach ${thPct}%.`
                       : `✅ Safe to miss <strong>${safeMiss}</strong> class${safeMiss === 1 ? '' : 'es'} and stay ≥ ${thPct}%.`}
                   </div>
 
                   <div class="grid grid-cols-4 gap-1.5">
-                    <button onclick="logAttendance('${sub.code}', 'present')" class="pressable py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">Present</button>
-                    <button onclick="logAttendance('${sub.code}', 'absent')" class="pressable py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-bold">Absent</button>
-                    <button onclick="logAttendance('${sub.code}', 'duty')" class="pressable py-2 rounded-xl bg-brandCyan/15 border border-brandCyan/30 text-brandCyan text-[10px] font-bold">Duty L.</button>
-                    <button onclick="logAttendance('${sub.code}', 'cancelled')" class="pressable py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold">Cancel</button>
+                    <button onclick="logAttendance('${sub.code}', 'present')" class="pressable py-2 rounded-xl bg-mist/15 border border-mist/30 text-mist text-[10px] font-bold">Present</button>
+                    <button onclick="logAttendance('${sub.code}', 'absent')" class="pressable py-2 rounded-xl bg-rose-500/12 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold">Absent</button>
+                    <button onclick="logAttendance('${sub.code}', 'duty')" class="pressable py-2 rounded-xl bg-teal-500/12 border border-teal-500/30 text-teal-700 dark:text-teal-300 text-[10px] font-bold">Duty L.</button>
+                    <button onclick="logAttendance('${sub.code}', 'cancelled')" class="pressable py-2 rounded-xl bg-elevated border border-line/12 text-sub text-[10px] font-bold">Cancel</button>
                   </div>
                 </div>
               `;
             }).join('')}
           </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 4: EXAM HUB & ACADEMIC CONNECT
+    // =========================================================================
+    function renderExamHub() {
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-extrabold text-ink">Exam Hub & Connect</h2>
+              <p class="text-xs text-sub mt-0.5">Syllabus tracker & peer/mentor Q&A.</p>
+            </div>
+          </div>
+
+          <!-- Sub-tab Switcher -->
+          <div class="theme-card grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-card border border-line/12">
+            <button onclick="setExamSubTab('syllabus')" class="pressable py-2 rounded-xl text-xs font-extrabold ${ui.examSubTab === 'syllabus' ? 'bg-mist text-mistInk shadow-sm' : 'text-sub'}">
+              Syllabus Tracker
+            </button>
+            <button onclick="setExamSubTab('connect')" class="pressable py-2 rounded-xl text-xs font-extrabold ${ui.examSubTab === 'connect' ? 'bg-mist text-mistInk shadow-sm' : 'text-sub'}">
+              Academic Connect
+            </button>
+          </div>
+
+          ${ui.examSubTab === 'syllabus' ? `
+            <div class="space-y-2.5">
+              ${workspace.subjects.map(sub => {
+                const pct = getSubjectSyllabusPct(sub);
+                const isOpen = !!ui.openAccordions[sub.code];
+                return `
+                  <div class="theme-card rounded-2xl bg-card border border-line/12 overflow-hidden">
+                    <button onclick="toggleAccordion('${sub.code}')" class="pressable w-full p-4 text-left flex items-center justify-between gap-3">
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1.5">
+                          <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-ink">${sub.code}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">${sub.examDays}d left</span>
+                          </div>
+                          <span class="text-xs font-extrabold text-mist">${pct}%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-line/12 rounded-full overflow-hidden">
+                          <div class="smooth-bar h-full bg-mist rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                      </div>
+                      <svg id="acc-chev-${sub.code}" class="accordion-chevron w-4 h-4 text-sub shrink-0 ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+
+                    <div id="acc-body-${sub.code}" class="accordion-body ${isOpen ? 'open' : ''}">
+                      <div class="accordion-inner px-4 pb-4 space-y-2.5 border-t border-line/10 pt-3">
+                        <div class="flex items-center justify-between text-[11px] bg-app px-3 py-2 rounded-xl border border-line/10">
+                          <span class="text-sub">Exam Countdown</span>
+                          <div class="flex items-center gap-2">
+                            <button onclick="updateExamDays('${sub.code}', -1)" class="pressable w-6 h-6 rounded-lg bg-card border border-line/12 text-ink font-bold">-</button>
+                            <span class="font-bold text-amber-700 dark:text-amber-300">${sub.examDays} days</span>
+                            <button onclick="updateExamDays('${sub.code}', 1)" class="pressable w-6 h-6 rounded-lg bg-card border border-line/12 text-ink font-bold">+</button>
+                          </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                          ${(sub.topics || []).map(t => `
+                            <div onclick="toggleTopic('${sub.code}', '${t.id}')" class="pressable cursor-pointer p-2.5 rounded-xl bg-app hover:bg-elevated border border-line/10 flex items-center gap-2.5">
+                              <div class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${t.done ? 'bg-mist border-mist text-mistInk' : 'border-muted'}">
+                                ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                              </div>
+                              <span class="text-xs font-medium ${t.done ? 'line-through text-muted' : 'text-ink'}">${t.title}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+
+                        <form onsubmit="addTopic(event, '${sub.code}')" class="flex gap-2 pt-1">
+                          <input id="new-topic-${sub.code}" type="text" placeholder="Add syllabus topic..." class="flex-1 bg-app border border-line/15 rounded-xl px-3 py-1.5 text-xs text-ink placeholder-muted outline-none focus:border-mist" />
+                          <button type="submit" class="pressable px-3 py-1.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Add</button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="space-y-3">
+              <form onsubmit="addConnectPost(event)" class="theme-card p-3.5 rounded-2xl bg-card border border-line/12 space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <select id="connect-course" class="bg-app border border-line/15 rounded-xl px-2.5 py-1.5 text-xs font-bold text-mist outline-none">
+                    ${workspace.subjects.map(s => `<option value="${s.code}">${s.code}</option>`).join('')}
+                  </select>
+                  <span class="text-[11px] text-sub">Ask teachers, seniors, or peers</span>
+                </div>
+                <textarea id="connect-question" rows="2" placeholder="Ask a doubt or share a revision tip..." class="w-full bg-app border border-line/15 rounded-xl p-2.5 text-xs text-ink placeholder-muted outline-none focus:border-mist resize-none"></textarea>
+                <button type="submit" class="pressable w-full py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Post Question</button>
+              </form>
+
+              <div class="space-y-2.5">
+                ${(workspace.connectPosts || []).map(post => `
+                  <div class="theme-card p-3.5 rounded-2xl bg-card border border-line/12 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold text-ink">${post.author}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mist/15 text-mist">${post.course}</span>
+                      </div>
+                      <span class="text-[10px] text-muted">${post.time}</span>
+                    </div>
+                    <p class="text-xs text-sub leading-relaxed">${post.question}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `}
         </div>
       `;
     }
@@ -2000,34 +2110,34 @@
       const current = getCurrentCgpa();
       const req = getRequiredSgpa();
       const feas = req <= 8.8
-        ? { label: 'Achievable', cls: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30', note: 'Consistent performance keeps your target comfortably within reach.' }
+        ? { label: 'Achievable', cls: 'text-mist bg-mist/15 border-mist/30', note: 'Consistent performance keeps your target comfortably within reach.' }
         : req <= 9.6
-        ? { label: 'Stretch Goal', cls: 'text-amber-300 bg-amber-500/15 border-amber-500/30', note: 'Requires A/O grades in high-credit core subjects.' }
-        : { label: 'Very Tough', cls: 'text-rose-300 bg-rose-500/15 border-rose-500/30', note: req > 10 ? 'Exceeds 10.0 scale — adjust target or remaining semesters.' : 'Requires near-perfect scores in every course.' };
+        ? { label: 'Stretch Goal', cls: 'text-amber-700 dark:text-amber-300 bg-amber-500/15 border-amber-500/30', note: 'Requires A/O grades in high-credit core subjects.' }
+        : { label: 'Very Tough', cls: 'text-rose-600 dark:text-rose-300 bg-rose-500/15 border-rose-500/30', note: req > 10 ? 'Exceeds 10.0 scale — adjust target or remaining semesters.' : 'Requires near-perfect scores in every course.' };
 
       return `
         <div class="space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-xl font-extrabold text-white">CGPA Growth Tracker</h2>
-              <p class="text-xs text-slate-400 mt-0.5">My Academic Future roadmap.</p>
+              <h2 class="text-xl font-extrabold text-ink">CGPA Growth Tracker</h2>
+              <p class="text-xs text-sub mt-0.5">My Academic Future roadmap.</p>
             </div>
             <div class="flex items-center gap-1.5">
               ${workspace.cgpa.semesters.length > 0 ? `
-                <button onclick="removeSemester()" class="pressable px-2.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-bold text-rose-300">- Sem</button>
+                <button onclick="removeSemester()" class="pressable px-2.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-bold text-rose-600 dark:text-rose-300">- Sem</button>
               ` : ''}
-              <button onclick="addSemester()" class="pressable px-3 py-1.5 rounded-xl bg-cardDark border border-white/10 text-xs font-bold text-brandCyan">+ Sem</button>
+              <button onclick="addSemester()" class="pressable px-3 py-1.5 rounded-xl bg-card border border-line/15 text-xs font-bold text-mist theme-card">+ Sem</button>
             </div>
           </div>
 
           <!-- Current CGPA + Editable Semester Bars -->
-          <div class="p-4 rounded-2xl bg-cardDark border border-white/10 space-y-4">
+          <div class="theme-card p-4 rounded-2xl bg-card border border-line/12 space-y-4">
             <div class="flex items-end justify-between">
               <div>
-                <span class="text-[11px] text-slate-400 font-medium">Current CGPA</span>
-                <p class="text-3xl font-extrabold text-white mt-0.5">${current.toFixed(2)} <span class="text-xs font-semibold text-slate-400">/ 10.0</span></p>
+                <span class="text-[11px] text-sub font-medium">Current CGPA</span>
+                <p class="text-3xl font-extrabold text-ink mt-0.5">${current.toFixed(2)} <span class="text-xs font-semibold text-sub">/ 10.0</span></p>
               </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">${workspace.cgpa.semesters.length} Sems Done</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-mist/15 text-mist">${workspace.cgpa.semesters.length} Sems Done</span>
             </div>
 
             <div class="flex gap-2.5 overflow-x-auto pb-1 items-end">
@@ -2036,54 +2146,54 @@
                 return `
                   <div class="shrink-0 w-16 flex flex-col items-center gap-1.5">
                     <input type="number" step="0.1" min="0" max="10" value="${s.sgpa}" onchange="updateSemesterSgpa(${idx}, this.value)"
-                      class="w-12 text-center bg-bgDark border border-white/10 rounded-lg py-0.5 text-[11px] font-bold text-brandCyan outline-none focus:border-brandViolet" />
-                    <div class="w-full bg-white/5 rounded-xl h-20 flex items-end overflow-hidden p-1">
-                      <div class="smooth-bar w-full rounded-lg bg-gradient-to-t from-brandViolet to-brandCyan" style="height: ${hPct}%"></div>
+                      class="w-12 text-center bg-app border border-line/15 rounded-lg py-0.5 text-[11px] font-bold text-mist outline-none focus:border-mist" />
+                    <div class="w-full bg-line/10 rounded-xl h-20 flex items-end overflow-hidden p-1">
+                      <div class="smooth-bar w-full rounded-lg bg-gradient-to-t from-emerald-600 to-mist" style="height: ${hPct}%"></div>
                     </div>
-                    <span class="text-[10px] font-medium text-slate-400">${s.label}</span>
+                    <span class="text-[10px] font-medium text-sub">${s.label}</span>
                   </div>
                 `;
               }).join('') : `
-                <p class="text-xs text-slate-400 py-3 w-full text-center">No completed semesters yet. Tap <strong class="text-brandCyan">+ Sem</strong> to add past SGPAs.</p>
+                <p class="text-xs text-sub py-3 w-full text-center">No completed semesters yet. Tap <strong class="text-mist">+ Sem</strong> to add past SGPAs.</p>
               `}
             </div>
           </div>
 
           <!-- Interactive Target Calculator -->
-          <div class="p-4 rounded-2xl bg-gradient-to-br from-cardDark to-cardElevated border border-brandViolet/35 space-y-4 glow-brand">
+          <div class="theme-card p-4 rounded-2xl bg-gradient-to-br from-card to-elevated border border-mist/35 space-y-4 glow-brand">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-white">Target Simulator</h3>
+              <h3 class="text-sm font-extrabold text-ink">Target Simulator</h3>
               <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${feas.cls}">${feas.label}</span>
             </div>
 
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs">
-                <span class="text-slate-300 font-medium">Target CGPA</span>
-                <span class="font-extrabold text-brandCyan">${workspace.cgpa.targetCgpa.toFixed(2)}</span>
+                <span class="text-sub font-medium">Target CGPA</span>
+                <span class="font-extrabold text-mist">${workspace.cgpa.targetCgpa.toFixed(2)}</span>
               </div>
               <input type="range" min="6.5" max="9.8" step="0.05" value="${workspace.cgpa.targetCgpa}" oninput="updateTargetCgpa(this.value)" class="w-full" />
             </div>
 
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs">
-                <span class="text-slate-300 font-medium">Remaining Semesters</span>
-                <span class="font-extrabold text-white">${workspace.cgpa.remainingSems} Sem${workspace.cgpa.remainingSems > 1 ? 's' : ''}</span>
+                <span class="text-sub font-medium">Remaining Semesters</span>
+                <span class="font-extrabold text-ink">${workspace.cgpa.remainingSems} Sem${workspace.cgpa.remainingSems > 1 ? 's' : ''}</span>
               </div>
               <div class="grid grid-cols-4 gap-2">
                 ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `
-                  <button onclick="updateRemainingSems(${n})" class="pressable py-2 rounded-xl text-xs font-bold border ${workspace.cgpa.remainingSems === n ? 'bg-brandViolet border-brandViolet text-white shadow-md shadow-brandViolet/30' : 'bg-bgDark border-white/10 text-slate-400'}">
+                  <button onclick="updateRemainingSems(${n})" class="pressable py-2 rounded-xl text-xs font-bold border ${workspace.cgpa.remainingSems === n ? 'bg-mist border-mist text-mistInk shadow-sm' : 'bg-card border-line/12 text-sub'}">
                     ${n} Sem${n > 1 ? 's' : ''}
                   </button>
                 `).join('')}
               </div>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-bgDark/80 border border-white/10 text-center space-y-1">
-              <p class="text-[11px] text-slate-400">Required Avg SGPA in Next ${workspace.cgpa.remainingSems} Sem${workspace.cgpa.remainingSems > 1 ? 's' : ''}</p>
-              <p class="text-2xl font-extrabold ${req > 10 ? 'text-rose-400' : 'text-white'}">
-                ${req > 10 ? '> 10.00' : req.toFixed(2)} <span class="text-xs font-medium text-slate-400">SGPA</span>
+            <div class="p-3.5 rounded-xl bg-app border border-line/12 text-center space-y-1">
+              <p class="text-[11px] text-sub">Required Avg SGPA in Next ${workspace.cgpa.remainingSems} Sem${workspace.cgpa.remainingSems > 1 ? 's' : ''}</p>
+              <p class="text-2xl font-extrabold ${req > 10 ? 'text-rose-500 dark:text-rose-400' : 'text-ink'}">
+                ${req > 10 ? '> 10.00' : req.toFixed(2)} <span class="text-xs font-medium text-sub">SGPA</span>
               </p>
-              <p class="text-[11px] text-slate-400 pt-0.5">${feas.note}</p>
+              <p class="text-[11px] text-sub pt-0.5">${feas.note}</p>
             </div>
           </div>
         </div>
@@ -2094,7 +2204,6 @@
     // MASTER RENDER
     // =========================================================================
     function render(animateScreen = false) {
-      // Update Header
       document.getElementById('header-avatar').textContent = (workspace.profile.name || 'K')[0].toUpperCase();
       document.getElementById('header-greeting').textContent = `Hi, ${workspace.profile.name}`;
       document.getElementById('header-section').textContent = workspace.profile.section;
@@ -2128,6 +2237,7 @@
     });
 
     window.onload = function () {
+      syncThemeUI();
       render(true);
     };
   </script>
