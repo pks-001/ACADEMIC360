@@ -7,7 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ACADEMIC360" />
-  <title>ACADEMIC360 • Cloud-Synced Academic Companion</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-family='Inter,sans-serif' font-size='44' font-weight='800' fill='white' text-anchor='middle'%3EA3%3C/text%3E%3C/svg%3E" />
+  <title>ACADEMIC360 • Standalone PWA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -225,7 +226,7 @@
           </div>
           <div class="flex items-center gap-1.5 mt-0.5">
             <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <p id="sync-status" class="text-[10px] text-slate-400 font-medium">Cloud Synced</p>
+            <p id="sync-status" class="text-[10px] text-slate-400 font-medium">Saved Locally</p>
           </div>
         </div>
       </button>
@@ -269,54 +270,85 @@
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
-            <span class="text-[10px] font-semibold">Home</span>
+            <span class="text-[10px] font-bold">Home</span>
           </button>
 
-          <button onclick="switchTab('recovery')" data-tab="recovery" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl relative">
+          <button onclick="switchTab('recovery')" data-tab="recovery" class="nav-btn pressable relative flex flex-col items-center justify-center py-1.5 rounded-xl">
+            <span id="recovery-badge" class="absolute top-1.5 right-3.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-cardDark"></span>
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
-            <span class="text-[10px] font-semibold">Recovery</span>
-            <span id="recovery-badge" class="absolute top-1.5 right-3.5 w-2 h-2 rounded-full bg-rose-500"></span>
+            <span class="text-[10px] font-bold">Recovery</span>
           </button>
 
           <button onclick="switchTab('attendance')" data-tab="attendance" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span class="text-[10px] font-semibold">Attendance</span>
+            <span class="text-[10px] font-bold">Attend</span>
           </button>
 
           <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
-            <span class="text-[10px] font-semibold">Exam Hub</span>
+            <span class="text-[10px] font-bold">Exam</span>
           </button>
 
           <button onclick="switchTab('cgpa')" data-tab="cgpa" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
             </svg>
-            <span class="text-[10px] font-semibold">CGPA</span>
+            <span class="text-[10px] font-bold">CGPA</span>
           </button>
         </div>
       </nav>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODALS (PROFILE, PWA INFO, ADD CLASS, ADD/EDIT SUBJECT, AI IMPORT)    -->
-    <!-- ===================================================================== -->
-
-    <!-- 1. Profile & Cloud Account Modal -->
-    <div id="profile-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+    <!-- 1. Settings, Profile, Gemini AI Key & Backup Modal -->
+    <div id="profile-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Profile & Cloud Sync</h3>
+          <h3 class="text-base font-extrabold text-white">Settings & Profile</h3>
           <button onclick="closeModal('profile-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
         </div>
 
+        <!-- Private Gemini API Key Section -->
+        <div class="p-3.5 rounded-2xl bg-bgDark border border-brandCyan/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-brandCyan flex items-center gap-1.5">✨ Gemini AI Key</span>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-indigo-300 hover:text-white underline underline-offset-2">Get Free Key ↗</a>
+          </div>
+          <p class="text-[10px] text-slate-400 leading-relaxed">Stored privately in your device's localStorage. Never uploaded or shared.</p>
+
+          <div class="relative flex items-center">
+            <input id="gemini-key-input" type="password" placeholder="Paste Gemini API Key (AIza...)" class="w-full bg-cardDark border border-white/10 rounded-xl pl-3 pr-14 py-2 text-xs text-white outline-none focus:border-brandCyan" />
+            <button type="button" onclick="toggleKeyVisibility()" id="toggle-key-btn" class="absolute right-2 text-[10px] font-bold text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-white/5">Show</button>
+          </div>
+
+          <div>
+            <label class="text-[10px] font-semibold text-slate-400 block mb-1">Gemini Model</label>
+            <select id="gemini-model-select" class="w-full bg-cardDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandCyan">
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Default • Fast)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="saveGeminiSettings()" class="pressable py-2 rounded-xl bg-brandCyan/20 hover:bg-brandCyan/30 border border-brandCyan/40 text-brandCyan text-xs font-bold">
+              Save Key
+            </button>
+            <button type="button" onclick="testGeminiConnection()" id="test-ai-btn" class="pressable py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold">
+              Test Connection
+            </button>
+          </div>
+          <p id="ai-test-status" class="text-[10px] font-semibold hidden"></p>
+        </div>
+
+        <!-- Student Profile Form -->
         <form onsubmit="saveProfile(event)" class="space-y-3">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Student Profile</p>
           <div>
             <label class="text-[11px] font-semibold text-slate-400 block mb-1">Student Name</label>
             <input id="prof-name" type="text" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
@@ -335,19 +367,23 @@
             <label class="text-[11px] font-semibold text-slate-400 block mb-1">Attendance Threshold (%)</label>
             <input id="prof-threshold" type="number" min="50" max="95" required class="w-full bg-bgDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-brandViolet" />
           </div>
-
-          <div class="p-3 rounded-xl bg-bgDark border border-white/10 space-y-1">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-brandCyan">Cloud Account ID</p>
-            <p id="prof-uid" class="text-[10px] font-mono text-slate-400 break-all">Connecting...</p>
-          </div>
-
           <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold shadow-lg shadow-brandViolet/30">
-            Save Profile to Cloud
+            Save Profile
           </button>
         </form>
 
-        <div class="pt-2 border-t border-white/10">
-          <button onclick="resetToDemoData()" class="pressable w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold">
+        <!-- Backup & Restore Section -->
+        <div class="pt-3 border-t border-white/10 space-y-2">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Data Backup & Reset</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="exportBackup()" class="pressable py-2 rounded-xl bg-cardElevated border border-white/10 text-slate-200 text-xs font-bold">
+              Export JSON
+            </button>
+            <button type="button" onclick="triggerBackupImport()" class="pressable py-2 rounded-xl bg-cardElevated border border-white/10 text-slate-200 text-xs font-bold">
+              Import JSON
+            </button>
+          </div>
+          <button type="button" onclick="resetToDemoData()" class="pressable w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold">
             Reset Workspace to Kash (K4P25ZX) Demo
           </button>
         </div>
@@ -458,32 +494,48 @@
       </div>
     </div>
 
-    <!-- 5. AI Timetable Screenshot Import Modal -->
+    <!-- 5. AI Timetable Import & Key Prompt Modal -->
     <div id="ai-import-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-brandCyan/30 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[82vh] flex flex-col">
-        <div class="flex items-center justify-between shrink-0">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-brandCyan/20 text-brandCyan">AI Vision</span>
-            <h3 class="text-sm font-extrabold text-white">Timetable Screenshot Import</h3>
-          </div>
+      <div class="modal-sheet w-full max-w-sm bg-cardDark border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[82vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white flex items-center gap-1.5">✨ AI Timetable Import</h3>
           <button onclick="closeModal('ai-import-modal')" class="pressable p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white">✕</button>
         </div>
-
-        <div id="ai-import-body" class="overflow-y-auto space-y-3 flex-1 pr-1">
-          <!-- Upload or Loading or Preview state rendered dynamically -->
-        </div>
+        <div id="ai-import-body" class="space-y-3"></div>
       </div>
     </div>
 
-    <!-- Hidden File Input for Timetable Screenshot -->
+    <!-- Hidden File Inputs -->
     <input id="timetable-file-input" type="file" accept="image/*" class="hidden" onchange="handleTimetableImageSelected(event)" />
+    <input id="backup-file-input" type="file" accept="application/json" class="hidden" onchange="importBackup(event)" />
   </div>
 
-  <!-- Firebase + App Logic Module -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- Standalone App Logic (100% LocalStorage + Direct Gemini REST API) -->
+  <script>
+    // =========================================================================
+    // DYNAMIC PWA MANIFEST FOR FULL-SCREEN INSTALL
+    // =========================================================================
+    (function attachDynamicManifest() {
+      const manifest = {
+        name: "ACADEMIC360 • Team GLITCH",
+        short_name: "ACADEMIC360",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#0b0d17",
+        theme_color: "#0b0d17",
+        icons: [{
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='256' y='320' font-family='Inter,sans-serif' font-size='210' font-weight='800' fill='white' text-anchor='middle'%3EA3%3C/text%3E%3C/svg%3E",
+          sizes: "512x512",
+          type: "image/svg+xml",
+          purpose: "any maskable"
+        }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
 
     // =========================================================================
     // GLOBAL RADIAL RIPPLE ON .pressable
@@ -502,9 +554,9 @@
       ripple.addEventListener('animationend', () => ripple.remove());
     });
 
-    // =========================================================================
-    // CONSTANTS & INITIAL SEED DATA (KASH • SECTION K4P25ZX)
-    // =========================================================================
+    const STORAGE_KEY = 'academic360_kash_v2';
+    const GEMINI_KEY_STORAGE = 'academic360_gemini_key';
+    const GEMINI_MODEL_STORAGE = 'academic360_gemini_model';
     const TAB_ORDER = ['home', 'recovery', 'attendance', 'exam', 'cgpa'];
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const DAY_FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
@@ -521,8 +573,8 @@
           {
             code: 'CSE202',
             room: '26-106',
-            attended: 17,
-            total: 23, // 74%
+            attended: 18,
+            total: 23, // 78% (Below 80% threshold)
             examDays: 12,
             topics: [
               { id: 'c202_1', title: 'Unit 1: OOP Fundamentals & Classes', done: true },
@@ -620,7 +672,7 @@
           {
             id: 'r1',
             title: 'Attend Tuesday double CSE202 lectures (09:20 & 10:10 AM)',
-            impact: 'Boosts CSE202 from 74% toward 80% threshold',
+            impact: 'Boosts CSE202 from 78% → 80% safe zone immediately',
             tag: 'CSE202 • Attendance',
             priority: 'Critical',
             done: false
@@ -650,6 +702,22 @@
             done: false
           }
         ],
+        connectPosts: [
+          {
+            id: 'cp1',
+            author: 'Aarav (Senior)',
+            course: 'CSE202',
+            question: 'Tip: Unit 3 Templates & Operator Overloading always carries 15 marks in mid-sems. Practice vector/array template functions first!',
+            time: '2h ago'
+          },
+          {
+            id: 'cp2',
+            author: 'Kash',
+            course: 'MTH401',
+            question: 'Does anyone have solved PYQs for Recurrence Relations?',
+            time: '5h ago'
+          }
+        ],
         cgpa: {
           semesters: [
             { label: 'Sem 1', sgpa: 7.4 },
@@ -665,11 +733,12 @@
     }
 
     // Local UI State
-    let workspace = getSeedWorkspace();
+    let workspace = loadWorkspace();
     let ui = {
       activeTab: 'home',
       slideDir: 'right',
       selectedDay: 'Tue',
+      examSubTab: 'syllabus', // 'syllabus' | 'connect'
       openAccordions: { CSE202: true },
       aiGeneratingRecovery: false,
       parsedClassesPreview: null,
@@ -677,107 +746,164 @@
     };
 
     // =========================================================================
-    // FIREBASE CLOUD SYNC SETUP (MANDATORY RULES 1, 2, 3)
+    // PERMANENT LOCALSTORAGE PERSISTENCE & BACKUP
     // =========================================================================
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeDoc = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'academic360-pwa';
-
-    function setSyncUI(status, colorClass) {
-      const dot = document.getElementById('sync-dot');
-      const txt = document.getElementById('sync-status');
-      if (!dot || !txt) return;
-      dot.className = `w-1.5 h-1.5 rounded-full ${colorClass}`;
-      txt.textContent = status;
-    }
-
-    async function initCloudSync() {
+    function loadWorkspace() {
       try {
-        if (typeof __firebase_config === 'undefined') {
-          setSyncUI('Local Preview Mode', 'bg-amber-400');
-          document.getElementById('prof-uid').textContent = 'Local Session (No Cloud Config)';
-          render(true);
-          return;
-        }
-
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        setSyncUI('Connecting...', 'bg-amber-400');
-
-        // RULE 3: Auth FIRST before any Firestore operation
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, (user) => {
-          currentUser = user;
-          if (!user) return;
-          document.getElementById('prof-uid').textContent = user.uid;
-
-          // RULE 1: Strict private user path
-          const docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'workspace', 'main');
-
-          if (unsubscribeDoc) unsubscribeDoc();
-          unsubscribeDoc = onSnapshot(docRef, async (snap) => {
-            if (snap.exists()) {
-              const data = snap.data();
-              // Merge safely with defaults
-              workspace = {
-                ...getSeedWorkspace(),
-                ...data,
-                profile: { ...getSeedWorkspace().profile, ...(data.profile || {}) },
-                timetable: { ...getSeedWorkspace().timetable, ...(data.timetable || {}) },
-                cgpa: { ...getSeedWorkspace().cgpa, ...(data.cgpa || {}) },
-                dailyCheckins: data.dailyCheckins || {}
-              };
-              setSyncUI('Cloud Synced', 'bg-emerald-400');
-              render(false);
-            } else {
-              // First load for brand-new account -> pre-seed Kash workspace
-              setSyncUI('Seeding Cloud...', 'bg-brandCyan');
-              await setDoc(docRef, workspace);
-              setSyncUI('Cloud Synced', 'bg-emerald-400');
-              render(true);
-            }
-          }, (err) => {
-            console.error('Firestore listener error:', err);
-            setSyncUI('Offline Mode', 'bg-rose-400');
-          });
-        });
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getSeedWorkspace();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getSeedWorkspace(),
+          ...parsed,
+          profile: { ...getSeedWorkspace().profile, ...(parsed.profile || {}) },
+          timetable: { ...getSeedWorkspace().timetable, ...(parsed.timetable || {}) },
+          cgpa: { ...getSeedWorkspace().cgpa, ...(parsed.cgpa || {}) },
+          connectPosts: parsed.connectPosts || getSeedWorkspace().connectPosts,
+          dailyCheckins: parsed.dailyCheckins || {}
+        };
       } catch (err) {
-        console.error('Firebase init error:', err);
-        setSyncUI('Local Mode', 'bg-amber-400');
-        render(true);
+        console.error('LocalStorage load error:', err);
+        return getSeedWorkspace();
       }
     }
 
-    async function persistWorkspace() {
+    function persistWorkspace() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
+        const txt = document.getElementById('sync-status');
+        if (txt) txt.textContent = 'Saved Locally';
+      } catch (err) {
+        console.error('LocalStorage save error:', err);
+        showToast('Storage full — export a backup');
+      }
       render(false);
-      if (!db || !currentUser) return;
-      try {
-        setSyncUI('Syncing...', 'bg-brandCyan');
-        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'workspace', 'main');
-        await setDoc(docRef, workspace);
-        setSyncUI('Cloud Synced', 'bg-emerald-400');
-      } catch (err) {
-        console.error('Save error:', err);
-        setSyncUI('Sync Error', 'bg-rose-400');
-      }
     }
 
+    window.exportBackup = function () {
+      const dataStr = JSON.stringify(workspace, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `academic360_backup_${workspace.profile.name.toLowerCase()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded');
+    };
+
+    window.triggerBackupImport = function () {
+      document.getElementById('backup-file-input').value = '';
+      document.getElementById('backup-file-input').click();
+    };
+
+    window.importBackup = function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.profile || !parsed.subjects) throw new Error('Invalid backup');
+          workspace = { ...getSeedWorkspace(), ...parsed };
+          closeModal('profile-modal');
+          persistWorkspace();
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast('Invalid backup JSON file');
+        }
+      };
+      reader.readAsText(file);
+    };
+
     // =========================================================================
-    // GEMINI API HELPER (EXPONENTIAL BACKOFF)
+    // PRIVATE GEMINI API KEY & DIRECT REST API HELPER
     // =========================================================================
-    async function callGeminiWithBackoff(payload, retries = 3) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    function getGeminiKey() {
+      return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+    }
+
+    function getGeminiModel() {
+      return localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-3.5-flash-lite';
+    }
+
+    window.toggleKeyVisibility = function () {
+      const input = document.getElementById('gemini-key-input');
+      const btn = document.getElementById('toggle-key-btn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+      }
+    };
+
+    window.saveGeminiSettings = function () {
+      const key = document.getElementById('gemini-key-input').value.trim();
+      const model = document.getElementById('gemini-model-select').value;
+      if (key) localStorage.setItem(GEMINI_KEY_STORAGE, key);
+      else localStorage.removeItem(GEMINI_KEY_STORAGE);
+      localStorage.setItem(GEMINI_MODEL_STORAGE, model);
+      showToast(key ? 'Gemini API Key saved privately' : 'Gemini API Key cleared');
+    };
+
+    window.testGeminiConnection = async function () {
+      const key = document.getElementById('gemini-key-input').value.trim() || getGeminiKey();
+      const model = document.getElementById('gemini-model-select').value;
+      const statusEl = document.getElementById('ai-test-status');
+      const btn = document.getElementById('test-ai-btn');
+
+      if (!key) {
+        statusEl.textContent = '⚠️ Paste an API key first.';
+        statusEl.className = 'text-[10px] font-semibold text-amber-300 block';
+        return;
+      }
+
+      btn.textContent = 'Testing...';
+      btn.disabled = true;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with OK' }] }] })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        localStorage.setItem(GEMINI_KEY_STORAGE, key);
+        localStorage.setItem(GEMINI_MODEL_STORAGE, model);
+        statusEl.textContent = `✅ Connected to ${model}!`;
+        statusEl.className = 'text-[10px] font-semibold text-emerald-400 block';
+      } catch (err) {
+        statusEl.textContent = `❌ Connection failed (${err.message}). Check key or model.`;
+        statusEl.className = 'text-[10px] font-semibold text-rose-400 block';
+      } finally {
+        btn.textContent = 'Test Connection';
+        btn.disabled = false;
+      }
+    };
+
+    function promptForApiKey(featureName) {
+      openModal('ai-import-modal');
+      const body = document.getElementById('ai-import-body');
+      body.innerHTML = `
+        <div class="py-4 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-brandCyan/15 border border-brandCyan/30 flex items-center justify-center text-xl">🔑</div>
+          <h4 class="text-sm font-extrabold text-white">Gemini API Key Required</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            To use <strong>${featureName}</strong> on GitHub Pages, paste your free Gemini API key in Settings. It stays 100% private on your device.
+          </p>
+          <button onclick="closeModal('ai-import-modal'); openModal('profile-modal');" class="pressable w-full py-2.5 rounded-xl bg-gradient-to-r from-brandViolet to-brandCyan text-white text-xs font-bold shadow-lg">
+            Open Settings & Add Key
+          </button>
+        </div>
+      `;
+    }
+
+    async function callGeminiWithBackoff(payload, retries = 2) {
+      const apiKey = getGeminiKey();
+      const model = getGeminiModel();
+      if (!apiKey) throw new Error('NO_API_KEY');
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
       let delay = 1000;
       for (let i = 0; i < retries; i++) {
         try {
@@ -884,6 +1010,9 @@
         document.getElementById('prof-section').value = workspace.profile.section;
         document.getElementById('prof-group').value = workspace.profile.group;
         document.getElementById('prof-threshold').value = workspace.profile.threshold;
+        document.getElementById('gemini-key-input').value = getGeminiKey();
+        document.getElementById('gemini-model-select').value = getGeminiModel();
+        document.getElementById('ai-test-status').classList.add('hidden');
       } else if (id === 'add-class-modal') {
         document.getElementById('cls-day').value = ui.selectedDay;
       }
@@ -1044,6 +1173,10 @@
     // AI FEATURE 1: GEMINI TIMETABLE SCREENSHOT IMPORT
     // =========================================================================
     window.triggerTimetableUpload = function () {
+      if (!getGeminiKey()) {
+        promptForApiKey('AI Timetable Import');
+        return;
+      }
       document.getElementById('timetable-file-input').value = '';
       document.getElementById('timetable-file-input').click();
     };
@@ -1169,6 +1302,10 @@
     // AI FEATURE 2: GEMINI RECOVERY PLAN GENERATOR
     // =========================================================================
     window.generateAIRecoveryPlan = async function () {
+      if (!getGeminiKey()) {
+        promptForApiKey('AI Recovery Plan Generator');
+        return;
+      }
       if (ui.aiGeneratingRecovery) return;
       ui.aiGeneratingRecovery = true;
       render(false);
@@ -1366,16 +1503,36 @@
       persistWorkspace();
     };
 
-    // =========================================================================
-    // CGPA TRACKER ACTIONS
-    // =========================================================================
-    window.updateTargetCgpa = function (val) {
-      workspace.cgpa.targetCgpa = parseFloat(val);
+    window.setExamSubTab = function (tab) {
+      ui.examSubTab = tab;
+      render(false);
+    };
+
+    window.addConnectPost = function (e) {
+      e.preventDefault();
+      const course = document.getElementById('connect-course').value;
+      const qInput = document.getElementById('connect-question');
+      const question = qInput.value.trim();
+      if (!question) return;
+      workspace.connectPosts.unshift({
+        id: 'cp_' + Date.now(),
+        author: workspace.profile.name,
+        course,
+        question,
+        time: 'Just now'
+      });
+      qInput.value = '';
       persistWorkspace();
+      showToast('Posted to Academic Connect!');
     };
 
     window.updateRemainingSems = function (n) {
       workspace.cgpa.remainingSems = n;
+      persistWorkspace();
+    };
+
+    window.updateTargetCgpa = function (val) {
+      workspace.cgpa.targetCgpa = parseFloat(val) || 8.5;
       persistWorkspace();
     };
 
@@ -1392,137 +1549,245 @@
     };
 
     // =========================================================================
-    // VIEW 1: HOME DASHBOARD
+    // VIEW 1: HOME DASHBOARD & TIMETABLE
     // =========================================================================
     function renderHome() {
       const thPct = workspace.profile.threshold;
       const lowSubs = workspace.subjects.filter(s => getSubjectPct(s) < thPct);
-      const atRisk = lowSubs.length > 0;
-      const slots = workspace.timetable[ui.selectedDay] || [];
-      const minExam = workspace.subjects.length ? Math.min(...workspace.subjects.map(s => s.examDays)) : 0;
+      const pendingTasks = workspace.recoveryTasks.filter(t => !t.done).length;
+      const hasRisk = lowSubs.length > 0 || pendingTasks > 0;
+      const daySlots = workspace.timetable[ui.selectedDay] || [];
 
       return `
         <div class="space-y-5">
-          <!-- Glowing Academic Recovery Engine Hero Card -->
-          <div class="relative overflow-hidden rounded-2xl p-4 border ${atRisk ? 'bg-gradient-to-br from-rose-500/15 via-cardDark to-brandViolet/20 border-rose-500/35 glow-alert' : 'bg-gradient-to-br from-emerald-500/15 via-cardDark to-brandCyan/15 border-emerald-500/35 glow-safe'}">
-            <div class="flex items-center justify-between mb-2">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ${atRisk ? 'text-rose-300' : 'text-emerald-300'}">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                Academic Recovery Engine
-              </span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${atRisk ? 'bg-rose-500/20 text-rose-200' : 'bg-emerald-500/20 text-emerald-200'}">
-                ${atRisk ? `${lowSubs.length} Below ${thPct}%` : 'All Safe'}
-              </span>
+          <!-- Academic Recovery Hero Card -->
+          <div onclick="switchTab('recovery')" class="pressable cursor-pointer p-4 rounded-3xl border ${hasRisk ? 'bg-gradient-to-br from-rose-500/15 via-cardDark to-brandViolet/15 border-rose-500/35 glow-alert' : 'bg-gradient-to-br from-emerald-500/15 via-cardDark to-brandCyan/10 border-emerald-500/35 glow-safe'} space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${hasRisk ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                  ${hasRisk ? 'Action Needed' : 'All Clear'}
+                </span>
+                <span class="text-[10px] font-bold text-slate-400">Recovery Engine</span>
+              </div>
+              <span class="text-xs font-bold text-brandCyan">Open →</span>
             </div>
 
-            <h2 class="text-sm font-extrabold text-white mb-1">
-              ${atRisk ? `Attention: ${lowSubs.map(s => `${s.code} (${getSubjectPct(s)}%)`).join(', ')}` : 'All Courses Above Safe Threshold'}
-            </h2>
-            <p class="text-xs text-slate-300 leading-relaxed mb-3.5">
-              Syllabus <span class="text-amber-300 font-semibold">${getOverallSyllabusPct()}% done</span> •
-              Next exam in <span class="text-white font-semibold">${minExam} days</span> •
-              Goal <span class="text-brandCyan font-semibold">${workspace.cgpa.targetCgpa.toFixed(1)} CGPA</span>.
-            </p>
+            <div>
+              <h2 class="text-base font-extrabold text-white">
+                ${lowSubs.length
+                  ? `${lowSubs.map(s => s.code).join(' & ')} below ${thPct}%`
+                  : 'Attendance is in the safe zone!'}
+              </h2>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                ${pendingTasks} recovery step${pendingTasks === 1 ? '' : 's'} active • Overall syllabus at <strong class="text-brandCyan">${getOverallSyllabusPct()}%</strong> • Target CGPA <strong class="text-white">${workspace.cgpa.targetCgpa.toFixed(2)}</strong>.
+              </p>
+            </div>
+          </div>
 
-            <button onclick="switchTab('recovery')" class="pressable w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-brandViolet/30">
-              <span>Open Recovery Plan</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
+          <!-- Quick Stats Row -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="switchTab('attendance')" class="pressable p-3 rounded-2xl bg-cardDark border border-white/10 text-left">
+              <p class="text-[10px] font-semibold text-slate-400">Attendance</p>
+              <p class="text-lg font-extrabold ${getOverallAttendance() >= thPct ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${getOverallAttendance()}%</p>
+            </button>
+            <button onclick="switchTab('exam')" class="pressable p-3 rounded-2xl bg-cardDark border border-white/10 text-left">
+              <p class="text-[10px] font-semibold text-slate-400">Syllabus</p>
+              <p class="text-lg font-extrabold text-brandCyan mt-0.5">${getOverallSyllabusPct()}%</p>
+            </button>
+            <button onclick="switchTab('cgpa')" class="pressable p-3 rounded-2xl bg-cardDark border border-white/10 text-left">
+              <p class="text-[10px] font-semibold text-slate-400">CGPA</p>
+              <p class="text-lg font-extrabold text-indigo-300 mt-0.5">${getCurrentCgpa().toFixed(2)}</p>
             </button>
           </div>
 
-          <!-- One-Tap Daily Check-In Strip -->
-          ${slots.length ? `
-            <section class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-brandCyan">One-Tap Daily Check-In</h3>
-                <span class="text-[10px] text-slate-400 font-medium">${DAY_FULL[ui.selectedDay]}</span>
-              </div>
-              <div class="flex gap-2.5 overflow-x-auto pb-1">
-                ${slots.map(slot => {
-                  const status = workspace.dailyCheckins[`${ui.selectedDay}_${slot.id}`];
-                  return `
-                    <div class="shrink-0 w-44 p-3 rounded-2xl bg-cardDark border ${status === 'present' ? 'border-emerald-500/40' : status === 'absent' ? 'border-rose-500/40' : 'border-white/10'} space-y-2">
-                      <div>
-                        <p class="text-xs font-extrabold text-white">${slot.code}</p>
-                        <p class="text-[10px] text-slate-400">${slot.time}</p>
-                      </div>
-                      <div class="grid grid-cols-3 gap-1">
-                        <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'present')" class="pressable py-1.5 rounded-lg text-[10px] font-bold border ${status === 'present' ? 'bg-emerald-500 text-white border-emerald-400' : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'}">P</button>
-                        <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'absent')" class="pressable py-1.5 rounded-lg text-[10px] font-bold border ${status === 'absent' ? 'bg-rose-500 text-white border-rose-400' : 'bg-rose-500/10 text-rose-300 border-rose-500/20'}">A</button>
-                        <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'cancelled')" class="pressable py-1.5 rounded-lg text-[10px] font-bold border ${status === 'cancelled' ? 'bg-slate-600 text-white border-slate-500' : 'bg-white/5 text-slate-400 border-white/10'}">Off</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          <!-- Timetable Section with Mon-Sat Selector + AI Import + Add Class -->
+          <!-- Timetable Header & Quick Actions -->
           <section class="space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-white">${DAY_FULL[ui.selectedDay]} Timetable</h3>
+              <div>
+                <h3 class="text-sm font-extrabold text-white">${DAY_FULL[ui.selectedDay]} Schedule</h3>
+                <p class="text-[11px] text-slate-400">Section ${workspace.profile.section} • G:${workspace.profile.group}</p>
+              </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="triggerTimetableUpload()" class="pressable px-2.5 py-1.5 rounded-xl bg-brandCyan/15 hover:bg-brandCyan/25 border border-brandCyan/30 text-brandCyan text-[10px] font-bold flex items-center gap-1">
-                  <span>✨ Import</span>
+                <button onclick="triggerTimetableUpload()" class="pressable px-2.5 py-1.5 rounded-xl bg-brandCyan/15 border border-brandCyan/35 text-brandCyan text-[11px] font-bold">
+                  ✨ Import
                 </button>
-                <button onclick="openModal('add-class-modal')" class="pressable px-2.5 py-1.5 rounded-xl bg-brandViolet/20 hover:bg-brandViolet/30 border border-brandViolet/35 text-indigo-200 text-[10px] font-bold">
+                <button onclick="openModal('add-class-modal')" class="pressable px-2.5 py-1.5 rounded-xl bg-brandViolet text-white text-[11px] font-bold">
                   + Class
                 </button>
               </div>
             </div>
 
-            <!-- Mon-Sat Sliding Pill Day Switcher -->
+            <!-- Sliding Day Switcher -->
             <div id="day-switcher" class="relative grid grid-cols-6 p-1 rounded-2xl bg-cardDark border border-white/10">
-              <div id="day-pill" class="sliding-pill absolute top-1 bottom-1 left-1 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 shadow-md shadow-brandViolet/30 pointer-events-none"></div>
+              <div id="day-pill" class="sliding-pill absolute top-1 bottom-1 left-1 rounded-xl bg-brandViolet pointer-events-none"></div>
               ${DAYS.map(d => `
-                <button onclick="selectDay('${d}')" data-pill-item class="pressable relative z-10 py-1.5 rounded-xl text-[11px] font-bold transition-colors ${ui.selectedDay === d ? 'text-white' : 'text-slate-400 hover:text-slate-200'}">
+                <button data-pill-item onclick="selectDay('${d}')" class="relative z-10 py-1.5 text-[11px] font-bold rounded-xl transition-colors ${ui.selectedDay === d ? 'text-white' : 'text-slate-400'}">
                   ${d}
                 </button>
               `).join('')}
             </div>
 
-            <!-- Lecture Cards -->
-            <div class="space-y-2.5 anim-fade-up">
-              ${slots.length ? slots.map(slot => {
+            <!-- Class Cards with One-Tap Check-In -->
+            <div class="space-y-2.5">
+              ${daySlots.length ? daySlots.map(slot => {
                 const sub = getSubject(slot.code);
-                const pct = getSubjectPct(sub);
+                const pct = sub ? getSubjectPct(sub) : 100;
                 const isLow = pct < thPct;
+                const checkStatus = workspace.dailyCheckins[`${ui.selectedDay}_${slot.id}`];
+
                 return `
-                  <div class="p-3.5 rounded-2xl bg-cardDark border ${isLow ? 'border-rose-500/25' : 'border-white/10'} flex items-center justify-between gap-3">
-                    <div class="min-w-0 space-y-1">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-brandViolet/15 text-indigo-300 border border-brandViolet/25">${slot.time}</span>
-                        <span class="text-xs font-extrabold text-white">C:${slot.code}</span>
-                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${isLow ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${pct}%</span>
+                  <div class="p-3.5 rounded-2xl bg-cardDark border ${isLow ? 'border-rose-500/30' : 'border-white/10'} space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-extrabold text-white">${slot.code}</span>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isLow ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${pct}%</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-0.5">${slot.time} • R: ${slot.room}</p>
                       </div>
-                      <p class="text-[11px] text-slate-400 font-medium">
-                        ${slot.type} / G:${workspace.profile.group} • R: ${slot.room} • S:${workspace.profile.section}
-                      </p>
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="toggleClassAlarm('${ui.selectedDay}', '${slot.id}')" title="Toggle Smart Alarm" class="pressable px-2 py-1 rounded-lg text-[10px] font-bold border ${slot.alarm ? 'bg-brandViolet/20 border-brandViolet/40 text-indigo-300' : 'bg-white/5 border-white/10 text-slate-500'}">
+                          ${slot.alarm ? '🔔 ON' : '🔕 OFF'}
+                        </button>
+                        <button onclick="deleteTimetableSlot('${ui.selectedDay}', '${slot.id}')" title="Delete slot" class="pressable p-1 rounded-lg text-slate-500 hover:text-rose-400 text-xs">✕</button>
+                      </div>
                     </div>
 
-                    <div class="flex items-center gap-2 shrink-0">
-                      <button onclick="toggleClassAlarm('${ui.selectedDay}', '${slot.id}')" aria-label="Toggle alarm" class="pressable w-11 h-6 rounded-full p-0.5 transition-colors duration-300 ${slot.alarm ? 'bg-brandViolet' : 'bg-slate-700'}">
-                        <div class="w-5 h-5 rounded-full bg-white shadow-md transition-transform duration-300" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); transform: translateX(${slot.alarm ? '20px' : '0px'});"></div>
+                    <!-- One-Tap Check-In Row -->
+                    <div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-white/5">
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'present')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'present' ? 'bg-emerald-500 border-emerald-400 text-white shadow-md' : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'}">
+                        P • Present
                       </button>
-                      <button onclick="deleteTimetableSlot('${ui.selectedDay}', '${slot.id}')" title="Remove class" class="pressable p-1.5 rounded-lg text-slate-500 hover:text-rose-400">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'absent')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'absent' ? 'bg-rose-500 border-rose-400 text-white shadow-md' : 'bg-rose-500/10 border-rose-500/25 text-rose-300'}">
+                        A • Absent
+                      </button>
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'cancelled')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'cancelled' ? 'bg-slate-600 border-slate-400 text-white' : 'bg-white/5 border-white/10 text-slate-400'}">
+                        Off • Cancel
                       </button>
                     </div>
                   </div>
                 `;
               }).join('') : `
-                <div class="p-6 rounded-2xl bg-cardDark border border-white/10 text-center space-y-2">
+                <div class="p-6 rounded-2xl bg-cardDark border border-dashed border-white/10 text-center space-y-2">
                   <p class="text-xs font-bold text-slate-300">No classes scheduled for ${DAY_FULL[ui.selectedDay]}</p>
-                  <p class="text-[11px] text-slate-500">Tap "+ Class" or "✨ Import" to add lectures.</p>
+                  <p class="text-[11px] text-slate-500">Tap <strong>+ Class</strong> or <strong>✨ Import</strong> to add your timetable.</p>
                 </div>
               `}
             </div>
           </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 4: EXAM HUB & ACADEMIC CONNECT
+    // =========================================================================
+    function renderExamHub() {
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-extrabold text-white">Exam Hub & Connect</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Syllabus tracker & peer/mentor Q&A.</p>
+            </div>
+          </div>
+
+          <!-- Sub-tab Switcher -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-cardDark border border-white/10">
+            <button onclick="setExamSubTab('syllabus')" class="pressable py-2 rounded-xl text-xs font-bold ${ui.examSubTab === 'syllabus' ? 'bg-brandViolet text-white shadow-md' : 'text-slate-400'}">
+              Syllabus Tracker
+            </button>
+            <button onclick="setExamSubTab('connect')" class="pressable py-2 rounded-xl text-xs font-bold ${ui.examSubTab === 'connect' ? 'bg-brandViolet text-white shadow-md' : 'text-slate-400'}">
+              Academic Connect
+            </button>
+          </div>
+
+          ${ui.examSubTab === 'syllabus' ? `
+            <div class="space-y-2.5">
+              ${workspace.subjects.map(sub => {
+                const pct = getSubjectSyllabusPct(sub);
+                const isOpen = !!ui.openAccordions[sub.code];
+                return `
+                  <div class="rounded-2xl bg-cardDark border border-white/10 overflow-hidden">
+                    <button onclick="toggleAccordion('${sub.code}')" class="pressable w-full p-4 text-left flex items-center justify-between gap-3">
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1.5">
+                          <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-white">${sub.code}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${sub.examDays}d left</span>
+                          </div>
+                          <span class="text-xs font-bold text-brandCyan">${pct}%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                          <div class="smooth-bar h-full bg-gradient-to-r from-brandViolet to-brandCyan rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                      </div>
+                      <svg id="acc-chev-${sub.code}" class="accordion-chevron w-4 h-4 text-slate-400 shrink-0 ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+
+                    <div id="acc-body-${sub.code}" class="accordion-body ${isOpen ? 'open' : ''}">
+                      <div class="accordion-inner px-4 pb-4 space-y-2.5 border-t border-white/5 pt-3">
+                        <div class="flex items-center justify-between text-[11px] bg-bgDark px-3 py-2 rounded-xl border border-white/5">
+                          <span class="text-slate-400">Exam Countdown</span>
+                          <div class="flex items-center gap-2">
+                            <button onclick="updateExamDays('${sub.code}', -1)" class="pressable w-6 h-6 rounded-lg bg-white/5 text-white font-bold">-</button>
+                            <span class="font-bold text-amber-300">${sub.examDays} days</span>
+                            <button onclick="updateExamDays('${sub.code}', 1)" class="pressable w-6 h-6 rounded-lg bg-white/5 text-white font-bold">+</button>
+                          </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                          ${(sub.topics || []).map(t => `
+                            <div onclick="toggleTopic('${sub.code}', '${t.id}')" class="pressable cursor-pointer p-2.5 rounded-xl bg-bgDark hover:bg-cardElevated border border-white/5 flex items-center gap-2.5">
+                              <div class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-500'}">
+                                ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                              </div>
+                              <span class="text-xs font-medium ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.title}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+
+                        <form onsubmit="addTopic(event, '${sub.code}')" class="flex gap-2 pt-1">
+                          <input id="new-topic-${sub.code}" type="text" placeholder="Add syllabus topic..." class="flex-1 bg-bgDark border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-brandViolet" />
+                          <button type="submit" class="pressable px-3 py-1.5 rounded-xl bg-brandViolet text-white text-xs font-bold">Add</button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="space-y-3">
+              <form onsubmit="addConnectPost(event)" class="p-3.5 rounded-2xl bg-cardDark border border-white/10 space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <select id="connect-course" class="bg-bgDark border border-white/10 rounded-xl px-2.5 py-1.5 text-xs font-bold text-brandCyan outline-none">
+                    ${workspace.subjects.map(s => `<option value="${s.code}">${s.code}</option>`).join('')}
+                  </select>
+                  <span class="text-[11px] text-slate-400">Ask teachers, seniors, or peers</span>
+                </div>
+                <textarea id="connect-question" rows="2" placeholder="Ask a doubt or share a revision tip..." class="w-full bg-bgDark border border-white/10 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-brandViolet resize-none"></textarea>
+                <button type="submit" class="pressable w-full py-2 rounded-xl bg-gradient-to-r from-brandViolet to-indigo-500 text-white text-xs font-bold">Post Question</button>
+              </form>
+
+              <div class="space-y-2.5">
+                ${(workspace.connectPosts || []).map(post => `
+                  <div class="p-3.5 rounded-2xl bg-cardDark border border-white/10 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold text-white">${post.author}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brandViolet/20 text-indigo-300">${post.course}</span>
+                      </div>
+                      <span class="text-[10px] text-slate-500">${post.time}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${post.question}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `}
         </div>
       `;
     }
@@ -1718,77 +1983,6 @@
     }
 
     // =========================================================================
-    // VIEW 4: EXAM HUB
-    // =========================================================================
-    function renderExamHub() {
-      return `
-        <div class="space-y-4">
-          <div>
-            <h2 class="text-xl font-extrabold text-white">Exam Hub</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Syllabus tracker & exam countdowns synced with Recovery Engine.</p>
-          </div>
-
-          <div class="space-y-2.5">
-            ${workspace.subjects.map(sub => {
-              const pct = getSubjectSyllabusPct(sub);
-              const isOpen = !!ui.openAccordions[sub.code];
-              return `
-                <div class="rounded-2xl bg-cardDark border border-white/10 overflow-hidden">
-                  <button onclick="toggleAccordion('${sub.code}')" class="pressable w-full p-4 text-left flex items-center justify-between gap-3">
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between mb-1.5">
-                        <div class="flex items-center gap-2">
-                          <span class="text-sm font-extrabold text-white">${sub.code}</span>
-                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${sub.examDays}d left</span>
-                        </div>
-                        <span class="text-xs font-bold text-brandCyan">${pct}%</span>
-                      </div>
-                      <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="smooth-bar h-full bg-gradient-to-r from-brandViolet to-brandCyan rounded-full" style="width: ${pct}%"></div>
-                      </div>
-                    </div>
-                    <svg id="acc-chev-${sub.code}" class="accordion-chevron w-4 h-4 text-slate-400 shrink-0 ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-
-                  <div id="acc-body-${sub.code}" class="accordion-body ${isOpen ? 'open' : ''}">
-                    <div class="accordion-inner px-4 pb-4 space-y-2.5 border-t border-white/5 pt-3">
-                      <div class="flex items-center justify-between text-[11px] bg-bgDark px-3 py-2 rounded-xl border border-white/5">
-                        <span class="text-slate-400">Exam Countdown</span>
-                        <div class="flex items-center gap-2">
-                          <button onclick="updateExamDays('${sub.code}', -1)" class="pressable w-6 h-6 rounded-lg bg-white/5 text-white font-bold">-</button>
-                          <span class="font-bold text-amber-300">${sub.examDays} days</span>
-                          <button onclick="updateExamDays('${sub.code}', 1)" class="pressable w-6 h-6 rounded-lg bg-white/5 text-white font-bold">+</button>
-                        </div>
-                      </div>
-
-                      <div class="space-y-1.5">
-                        ${(sub.topics || []).map(t => `
-                          <div onclick="toggleTopic('${sub.code}', '${t.id}')" class="pressable cursor-pointer p-2.5 rounded-xl bg-bgDark hover:bg-cardElevated border border-white/5 flex items-center gap-2.5">
-                            <div class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-500'}">
-                              ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                            </div>
-                            <span class="text-xs font-medium ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.title}</span>
-                          </div>
-                        `).join('')}
-                      </div>
-
-                      <form onsubmit="addTopic(event, '${sub.code}')" class="flex gap-2 pt-1">
-                        <input id="new-topic-${sub.code}" type="text" placeholder="Add syllabus topic..." class="flex-1 bg-bgDark border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-brandViolet" />
-                        <button type="submit" class="pressable px-3 py-1.5 rounded-xl bg-brandViolet text-white text-xs font-bold">Add</button>
-                      </form>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
     // VIEW 5: CGPA GROWTH TRACKER
     // =========================================================================
     function renderCgpa() {
@@ -1906,7 +2100,8 @@
       });
 
       const allDone = workspace.recoveryTasks.length > 0 && workspace.recoveryTasks.every(t => t.done);
-      document.getElementById('recovery-badge').classList.toggle('hidden', allDone);
+      const badge = document.getElementById('recovery-badge');
+      if (badge) badge.classList.toggle('hidden', allDone);
     }
 
     window.addEventListener('resize', () => {
@@ -1915,7 +2110,7 @@
     });
 
     window.onload = function () {
-      initCloudSync();
+      render(true);
     };
   </script>
 </body>
