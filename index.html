@@ -324,8 +324,8 @@
 
     <!-- Floating Bottom Navigation Bar with Sliding Pill -->
     <div class="fixed md:absolute bottom-3 inset-x-3 z-30">
-      <nav class="relative bg-card/92 backdrop-blur-xl border border-line/15 rounded-2xl p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.16)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)]">
-        <div id="nav-pill" class="sliding-pill absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-mist/18 border border-mist/35 pointer-events-none"></div>
+      <nav class="relative bg-card/95 backdrop-blur-xl border border-line/15 rounded-2xl p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.16)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)]">
+        <div id="nav-pill" class="sliding-pill absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-mist/15 border border-mist/30 dark:bg-elevated dark:border-line/15 pointer-events-none"></div>
         <div class="relative grid grid-cols-5">
           <button onclick="switchTab('home')" data-tab="home" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1154,7 +1154,7 @@
       if (!pill || !btns.length) return;
       const activeBtn = btns[idx];
       pill.style.width = activeBtn.offsetWidth + 'px';
-      pill.style.transform = `translateX(${activeBtn.offsetLeft - 6}px)`;
+      pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
       btns.forEach((btn, i) => {
         btn.classList.toggle('text-mist', i === idx);
         btn.classList.toggle('text-muted', i !== idx);
