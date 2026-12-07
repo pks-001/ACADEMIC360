@@ -2,133 +2,118 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta id="meta-theme-color" name="theme-color" content="#121214" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ACADEMIC360" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%235ade8a'/%3E%3Cstop offset='100%25' stop-color='%2322a858'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23111815'/%3E%3Crect x='6' y='6' width='88' height='88' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-family='Inter,sans-serif' font-size='42' font-weight='800' fill='%230b1912' text-anchor='middle'%3EA3%3C/text%3E%3C/svg%3E" />
-  <title>ACADEMIC360 • Green Mist PWA</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    // Apply saved theme immediately to avoid flash
-    (function initThemeEarly() {
-      const saved = localStorage.getItem('academic360_theme') || 'dark';
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-    })();
+  <title>ACADEMIC360 • Team GLITCH</title>
 
+  <!-- Inline SVG App Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2309090b'/%3E%3Ccircle cx='50' cy='50' r='36' fill='none' stroke='%235ade8a' stroke-width='7' stroke-dasharray='180 46' stroke-linecap='round'/%3E%3Ctext x='50' y='57' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23f4f4f5'%3E360%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            outer: 'rgb(var(--bg-outer) / <alpha-value>)',
             app: 'rgb(var(--bg-app) / <alpha-value>)',
             card: 'rgb(var(--bg-card) / <alpha-value>)',
             elevated: 'rgb(var(--bg-elevated) / <alpha-value>)',
-            ink: 'rgb(var(--text-main) / <alpha-value>)',
+            ink: 'rgb(var(--text-ink) / <alpha-value>)',
             sub: 'rgb(var(--text-sub) / <alpha-value>)',
             muted: 'rgb(var(--text-muted) / <alpha-value>)',
-            line: 'rgb(var(--border-base) / <alpha-value>)',
-            mist: 'rgb(var(--accent) / <alpha-value>)',
-            mistSoft: 'rgb(var(--accent-light) / <alpha-value>)',
-            mistInk: 'rgb(var(--accent-fg) / <alpha-value>)',
+            line: 'rgb(var(--border-line) / <alpha-value>)',
+            mist: 'rgb(var(--accent-mist) / <alpha-value>)',
+            mistInk: 'rgb(var(--accent-mist-ink) / <alpha-value>)'
           }
         }
       }
     };
   </script>
-  <style>
-    :root {
-      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
+  <style>
+    /* =====================================================================
+       GREEN MIST DUAL THEME: GRAPHITE DARK + PALE MIST (DAY)
+       ===================================================================== */
+    :root {
       /* Pale Mist (Day Mode) */
-      --bg-outer: 218 231 224;       /* #dae7e0 */
-      --bg-app: 238 245 241;         /* #eef5f1 */
-      --bg-card: 255 255 255;        /* #ffffff */
-      --bg-elevated: 226 238 231;    /* #e2eee7 */
-      --text-main: 19 35 27;         /* #13231b */
-      --text-sub: 72 99 86;          /* #486356 */
-      --text-muted: 112 138 125;     /* #708a7d */
-      --border-base: 22 48 35;
-      --accent: 31 157 85;           /* #1f9d55 */
-      --accent-light: 90 222 138;    /* #5ade8a */
-      --accent-fg: 255 255 255;
-      --card-shadow: 0 4px 18px -6px rgba(19, 35, 27, 0.08);
-      --slider-track: rgba(22, 48, 35, 0.14);
-      --ring-track: rgba(22, 48, 35, 0.10);
-      --ripple-color: rgba(31, 157, 85, 0.22);
+      --bg-app: 238 245 241;        /* #eef5f1 */
+      --bg-card: 255 255 255;       /* #ffffff */
+      --bg-elevated: 229 240 234;   /* #e5f0ea */
+      --text-ink: 18 33 25;         /* #122119 */
+      --text-sub: 74 102 88;        /* #4a6658 */
+      --text-muted: 122 148 135;    /* #7a9487 */
+      --border-line: 20 60 38;
+      --accent-mist: 31 157 85;     /* #1f9d55 */
+      --accent-mist-ink: 255 255 255;
+      --nav-pill-bg: rgba(31, 157, 85, 0.14);
+      --nav-pill-border: rgba(31, 157, 85, 0.25);
+      --card-shadow: 0 4px 18px -6px rgba(18, 48, 32, 0.08);
     }
 
     html.dark {
-      /* Graphite Dark (Grey-Black Mode + Green Mist Accent) */
-      --bg-outer: 9 9 11;            /* #09090b */
-      --bg-app: 18 18 20;            /* #121214 */
-      --bg-card: 28 28 31;           /* #1c1c1f */
-      --bg-elevated: 39 39 42;       /* #27272a */
-      --text-main: 244 244 245;      /* #f4f4f5 */
-      --text-sub: 161 161 170;       /* #a1a1aa */
-      --text-muted: 113 113 122;     /* #71717a */
-      --border-base: 255 255 255;
-      --accent: 90 222 138;          /* #5ade8a */
-      --accent-light: 147 242 181;   /* #93f2b5 */
-      --accent-fg: 9 9 11;           /* #09090b */
-      --card-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.65);
-      --slider-track: rgba(255, 255, 255, 0.14);
-      --ring-track: rgba(255, 255, 255, 0.10);
-      --ripple-color: rgba(90, 222, 138, 0.24);
+      /* Graphite Dark + Green Mist */
+      --bg-app: 9 9 11;             /* #09090b */
+      --bg-card: 18 18 20;          /* #121214 */
+      --bg-elevated: 28 28 31;      /* #1c1c1f */
+      --text-ink: 244 244 245;      /* #f4f4f5 */
+      --text-sub: 161 161 170;      /* #a1a1aa */
+      --text-muted: 113 113 122;    /* #71717a */
+      --border-line: 255 255 255;
+      --accent-mist: 90 222 138;    /* #5ade8a */
+      --accent-mist-ink: 9 20 14;   /* #09140e */
+      --nav-pill-bg: #222226;       /* Neutral grey-black graphite */
+      --nav-pill-border: rgba(255, 255, 255, 0.10);
+      --card-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65);
     }
 
     * {
       -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
 
     body {
-      background-color: rgb(var(--bg-outer));
-      color: rgb(var(--text-main));
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      transition: background-color 0.35s var(--ease-spring), color 0.35s var(--ease-spring);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      overscroll-behavior-y: none;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     .theme-card {
       box-shadow: var(--card-shadow);
-      transition: background-color 0.3s var(--ease-spring), border-color 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+      transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgb(var(--accent) / 0.35); border-radius: 9999px; }
+    .glow-brand {
+      box-shadow: 0 0 28px -8px rgb(var(--accent-mist) / 0.28), var(--card-shadow);
+    }
 
-    /* Tactile pressable button with radial ripple */
+    /* Spring-Physics Pressable + Ripple */
     .pressable {
       position: relative;
       overflow: hidden;
-      transition: transform 0.22s var(--ease-pop), background-color 0.25s var(--ease-spring), border-color 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring);
-      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
     }
     .pressable:active {
-      transform: scale(0.965);
+      transform: scale(0.96);
     }
 
-    .ripple-effect {
+    .ripple-dot {
       position: absolute;
-      border-radius: 50%;
+      border-radius: 9999px;
+      background: rgb(var(--accent-mist) / 0.28);
       transform: scale(0);
-      background: radial-gradient(circle, var(--ripple-color) 0%, transparent 70%);
-      animation: rippleAnim 0.52s var(--ease-spring) forwards;
+      animation: ripple-anim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       pointer-events: none;
     }
-    @keyframes rippleAnim {
-      to { transform: scale(3.2); opacity: 0; }
+    @keyframes ripple-anim {
+      to { transform: scale(3.5); opacity: 0; }
     }
 
-    /* Screen transitions */
+    /* Smooth View Transitions */
     @keyframes slideInRight {
       from { opacity: 0; transform: translateX(18px); }
       to { opacity: 1; transform: translateX(0); }
@@ -137,41 +122,49 @@
       from { opacity: 0; transform: translateX(-18px); }
       to { opacity: 1; transform: translateX(0); }
     }
-    .anim-slide-right { animation: slideInRight 0.34s var(--ease-spring) forwards; }
-    .anim-slide-left  { animation: slideInLeft  0.34s var(--ease-spring) forwards; }
+    .view-slide-right { animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .view-slide-left  { animation: slideInLeft  0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    /* Sliding pill indicator */
-    .sliding-pill {
-      transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring), opacity 0.25s var(--ease-spring);
-      will-change: transform, width;
+    /* Sliding Highlight Pills */
+    #nav-active-pill {
+      background: var(--nav-pill-bg);
+      border: 1px solid var(--nav-pill-border);
+      transition: transform 0.34s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.34s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.3s ease;
+    }
+    #day-active-pill {
+      transition: transform 0.32s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.32s cubic-bezier(0.34, 1.4, 0.64, 1);
     }
 
-    /* Smooth CSS Grid Accordion */
+    /* Smooth Bars & Rings */
+    .smooth-bar {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-progress {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth Accordions */
     .accordion-body {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.36s var(--ease-spring), opacity 0.28s var(--ease-spring);
-      opacity: 0;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .accordion-body.open {
       grid-template-rows: 1fr;
-      opacity: 1;
     }
-    .accordion-inner { overflow: hidden; }
-    .accordion-chevron { transition: transform 0.34s var(--ease-spring); }
-    .accordion-chevron.open { transform: rotate(180deg); }
-
-    /* Progress bars & SVG rings */
-    .smooth-bar {
-      transition: width 0.55s var(--ease-spring), background-color 0.35s var(--ease-spring);
+    .accordion-inner {
+      overflow: hidden;
     }
-    .smooth-ring {
-      transition: stroke-dashoffset 0.65s var(--ease-spring), stroke 0.35s var(--ease-spring);
+    .accordion-chevron {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-chevron.open {
+      transform: rotate(180deg);
     }
 
-    /* Modal transitions */
+    /* Modals */
     .modal-backdrop {
-      transition: opacity 0.25s var(--ease-spring), visibility 0.25s;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
     .modal-backdrop.closed {
       opacity: 0;
@@ -184,125 +177,71 @@
       pointer-events: auto;
     }
     .modal-sheet {
-      transition: transform 0.36s var(--ease-spring), opacity 0.28s var(--ease-spring);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .modal-backdrop.closed .modal-sheet {
-      transform: translateY(24px) scale(0.97);
-      opacity: 0;
+      transform: translateY(28px) scale(0.98);
     }
     .modal-backdrop.open .modal-sheet {
       transform: translateY(0) scale(1);
-      opacity: 1;
     }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.75s linear infinite; }
 
     /* Custom Range Slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: var(--slider-track);
       height: 6px;
       border-radius: 9999px;
+      background: rgb(var(--border-line) / 0.16);
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: rgb(var(--accent));
-      border: 2.5px solid rgb(var(--bg-card));
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: rgb(var(--accent-mist));
+      border: 3px solid rgb(var(--bg-card));
+      box-shadow: 0 2px 10px rgb(var(--accent-mist) / 0.45);
       cursor: pointer;
-      box-shadow: 0 0 12px rgb(var(--accent) / 0.5);
-      transition: transform 0.2s var(--ease-pop);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      transform: scale(1.18);
     }
 
-    /* Soft Glow Cards */
-    .glow-alert {
-      box-shadow: 0 8px 30px -10px rgba(244, 63, 94, 0.28);
-    }
-    .glow-safe {
-      box-shadow: 0 8px 30px -10px rgb(var(--accent) / 0.28);
-    }
-    .glow-brand {
-      box-shadow: 0 8px 28px -10px rgb(var(--accent) / 0.24);
-    }
-
-    /* Toast */
-    #toast {
-      transition: opacity 0.28s var(--ease-spring), transform 0.34s var(--ease-spring);
-    }
-    #toast.toast-hidden {
-      opacity: 0;
-      transform: translate(-50%, 16px) scale(0.95);
-      pointer-events: none;
-    }
-    #toast.toast-visible {
-      opacity: 1;
-      transform: translate(-50%, 0) scale(1);
-      pointer-events: auto;
-    }
-
-    /* Spinner */
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .spinner { animation: spin 0.8s linear infinite; }
+    /* Clean Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex justify-center items-start md:py-5 md:px-4 selection:bg-mist/30">
+<body class="bg-app text-ink min-h-screen flex items-center justify-center md:p-5 selection:bg-mist/30">
 
-  <!-- Ambient Desktop Mist Glow -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden hidden md:block">
-    <div class="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-mist/15 rounded-full blur-[120px]"></div>
-    <div class="absolute bottom-0 right-1/4 w-[440px] h-[440px] bg-mistSoft/15 rounded-full blur-[120px]"></div>
-  </div>
+  <!-- App Shell (Phone Frame on Desktop, Full-Screen on Mobile) -->
+  <div id="app-shell" class="relative w-full md:max-w-[430px] h-[100dvh] md:h-[850px] md:max-h-[92vh] bg-app md:rounded-[38px] md:border md:border-line/15 md:shadow-2xl flex flex-col overflow-hidden">
 
-  <!-- Centered Mobile PWA Shell -->
-  <div id="app-shell" class="relative w-full md:max-w-[440px] min-h-screen md:min-h-[860px] md:h-[870px] bg-app md:rounded-[36px] md:border md:border-line/15 md:shadow-[0_24px_80px_rgba(0,0,0,0.35)] dark:md:shadow-[0_24px_80px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden transition-colors duration-300">
-
-    <!-- Sticky Glass Top Header -->
-    <header class="sticky top-0 z-30 bg-app/85 backdrop-blur-xl border-b border-line/10 px-4 pt-3.5 pb-3 flex items-center justify-between gap-2 transition-colors duration-300">
+    <!-- Top Header -->
+    <header class="shrink-0 px-4 pt-4 pb-3 bg-app/90 backdrop-blur-md border-b border-line/10 flex items-center justify-between gap-2 z-20">
       <button onclick="openModal('profile-modal')" class="pressable flex items-center gap-2.5 text-left rounded-2xl pr-2 py-0.5">
-        <div id="header-avatar" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-mist to-emerald-600 flex items-center justify-center shadow-md shadow-mist/25 font-extrabold text-sm text-mistInk select-none shrink-0">
+        <div id="hdr-avatar" class="w-9 h-9 rounded-xl bg-mist/15 border border-mist/35 text-mist font-extrabold text-sm flex items-center justify-center shrink-0">
           K
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 id="header-greeting" class="text-sm font-extrabold tracking-tight text-ink truncate">Hi, Kash</h1>
-            <span id="header-section" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mist/15 text-mist border border-mist/30">K4P25ZX</span>
+            <span class="text-xs font-extrabold tracking-tight text-ink">ACADEMIC360</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-mist/15 text-mist">PWA</span>
           </div>
-          <div class="flex items-center gap-1.5 mt-0.5">
-            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-mist"></span>
-            <p id="sync-status" class="text-[10px] text-sub font-medium">Saved Locally</p>
-          </div>
+          <p id="hdr-subtitle" class="text-[11px] text-sub truncate">Kash • K4P25ZX</p>
         </div>
       </button>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Day / Dark Mode Toggle -->
-        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Switch Day / Dark Mode" class="pressable p-2 rounded-xl bg-card hover:bg-elevated border border-line/12 text-mist theme-card">
-          <!-- Sun icon (shown in Dark Mode to switch to Day) -->
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <!-- Moon icon (shown in Day Mode to switch to Dark) -->
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Switch Theme" class="pressable w-9 h-9 rounded-xl bg-card border border-line/12 text-ink flex items-center justify-center theme-card">
+          <!-- Icon injected by syncThemeUI -->
         </button>
-
-        <!-- PWA Install Info Button -->
-        <button onclick="openModal('pwa-modal')" title="Install PWA" class="pressable p-2 rounded-xl bg-card hover:bg-elevated border border-line/12 text-sub hover:text-ink theme-card">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-        </button>
-
-        <!-- Settings Button -->
-        <button onclick="openModal('profile-modal')" title="Profile & Settings" class="pressable p-2 rounded-xl bg-card hover:bg-elevated border border-line/12 text-sub hover:text-ink theme-card">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button onclick="openModal('profile-modal')" title="Settings & AI Key" class="pressable w-9 h-9 rounded-xl bg-card border border-line/12 text-sub hover:text-ink flex items-center justify-center theme-card">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
@@ -311,147 +250,150 @@
     </header>
 
     <!-- Main Scrollable Viewport -->
-    <main id="main-content" class="flex-1 overflow-y-auto px-4 pt-4 pb-28">
-      <!-- Dynamic view rendered here -->
-    </main>
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-4 py-4 pb-24"></main>
 
-    <!-- Floating Glassmorphic Toast with optional Undo -->
-    <div id="toast" class="toast-hidden fixed md:absolute bottom-24 left-1/2 z-50 bg-card/95 backdrop-blur-xl border border-mist/40 text-ink text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap flex items-center gap-2.5">
-      <span class="w-2 h-2 rounded-full bg-mist shrink-0"></span>
-      <span id="toast-text">Updated</span>
-      <button id="toast-undo-btn" onclick="handleUndo()" class="hidden text-mist hover:opacity-80 font-extrabold underline underline-offset-2 ml-1">Undo</button>
+    <!-- Bottom 5-Tab Navigation Bar -->
+    <nav class="shrink-0 px-3 pb-3 pt-2 bg-app/95 backdrop-blur-lg border-t border-line/10 z-20">
+      <div id="bottom-nav-track" class="relative grid grid-cols-5 items-center bg-card border border-line/12 rounded-2xl p-1 theme-card">
+        <!-- Sliding Active Rectangle -->
+        <div id="nav-active-pill" class="absolute top-1 bottom-1 left-0 rounded-xl pointer-events-none"></div>
+
+        <button onclick="switchTab('home')" data-tab="home" class="nav-btn pressable relative z-10 py-2 flex flex-col items-center gap-0.5 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="text-[10px] font-bold">Home</span>
+        </button>
+
+        <button onclick="switchTab('recovery')" data-tab="recovery" class="nav-btn pressable relative z-10 py-2 flex flex-col items-center gap-0.5 rounded-xl">
+          <div class="relative">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span id="recovery-badge" class="hidden absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
+          </div>
+          <span class="text-[10px] font-bold">Recovery</span>
+        </button>
+
+        <button onclick="switchTab('attendance')" data-tab="attendance" class="nav-btn pressable relative z-10 py-2 flex flex-col items-center gap-0.5 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-[10px] font-bold">Attend</span>
+        </button>
+
+        <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn pressable relative z-10 py-2 flex flex-col items-center gap-0.5 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span class="text-[10px] font-bold">Exam</span>
+        </button>
+
+        <button onclick="switchTab('cgpa')" data-tab="cgpa" class="nav-btn pressable relative z-10 py-2 flex flex-col items-center gap-0.5 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          <span class="text-[10px] font-bold">CGPA</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Floating Toast with Optional Undo -->
+    <div id="toast" class="pointer-events-none opacity-0 translate-y-3 transition-all duration-200 fixed md:absolute bottom-24 left-1/2 -translate-x-1/2 z-50 max-w-[90%]">
+      <div class="px-4 py-2.5 rounded-2xl bg-elevated border border-line/15 shadow-xl flex items-center gap-3">
+        <span id="toast-msg" class="text-xs font-bold text-ink whitespace-nowrap"></span>
+        <button id="toast-undo-btn" onclick="triggerUndo()" class="hidden pointer-events-auto text-xs font-extrabold text-mist hover:underline">Undo</button>
+      </div>
     </div>
 
-    <!-- Floating Bottom Navigation Bar with Sliding Pill -->
-    <div class="fixed md:absolute bottom-3 inset-x-3 z-30">
-      <nav class="relative bg-card/95 backdrop-blur-xl border border-line/15 rounded-2xl p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.16)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)]">
-        <div id="nav-pill" class="sliding-pill absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-mist/15 border border-mist/30 dark:bg-elevated dark:border-line/15 pointer-events-none"></div>
-        <div class="relative grid grid-cols-5">
-          <button onclick="switchTab('home')" data-tab="home" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-            </svg>
-            <span class="text-[10px] font-bold">Home</span>
-          </button>
-
-          <button onclick="switchTab('recovery')" data-tab="recovery" class="nav-btn pressable relative flex flex-col items-center justify-center py-1.5 rounded-xl">
-            <span id="recovery-badge" class="absolute top-1.5 right-3.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-card"></span>
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            <span class="text-[10px] font-bold">Recovery</span>
-          </button>
-
-          <button onclick="switchTab('attendance')" data-tab="attendance" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span class="text-[10px] font-bold">Attend</span>
-          </button>
-
-          <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-            <span class="text-[10px] font-bold">Exam</span>
-          </button>
-
-          <button onclick="switchTab('cgpa')" data-tab="cgpa" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-xl">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg>
-            <span class="text-[10px] font-bold">CGPA</span>
-          </button>
-        </div>
-      </nav>
-    </div>
-
-    <!-- 1. Settings, Appearance, Profile, Gemini AI Key & Backup Modal -->
-    <div id="profile-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+    <!-- =====================================================================
+         MODAL 1: SETTINGS, PROFILE, THEME, ALARMS, GEMINI KEY & BACKUP
+         ===================================================================== -->
+    <div id="profile-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-3">
+      <div class="modal-sheet w-full max-w-sm max-h-[88dvh] overflow-y-auto no-scrollbar bg-card border border-line/15 rounded-3xl p-5 space-y-5 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-ink">Settings & Profile</h3>
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Settings & Profile</h3>
+            <p class="text-[11px] text-sub">Saved privately on your device</p>
+          </div>
           <button onclick="closeModal('profile-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
         </div>
 
-        <!-- Green Mist Appearance Switcher -->
-        <div class="p-3.5 rounded-2xl bg-app border border-line/12 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-ink">Green Mist Theme</span>
-            <span id="theme-mode-label" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mist/15 text-mist">Graphite Dark</span>
-          </div>
+        <!-- Theme Picker -->
+        <div class="p-3.5 rounded-2xl bg-app border border-line/10 space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-mist">Green Mist Theme</span>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setTheme('dark')" id="btn-theme-dark" class="pressable py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5">
+            <button type="button" onclick="setTheme('dark')" id="btn-theme-dark" class="pressable py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5">
               🌙 Graphite Dark
             </button>
-            <button type="button" onclick="setTheme('light')" id="btn-theme-light" class="pressable py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5">
+            <button type="button" onclick="setTheme('light')" id="btn-theme-light" class="pressable py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5">
               ☀️ Pale Mist
             </button>
           </div>
         </div>
 
-        <!-- Private Gemini API Key Section -->
-        <div class="p-3.5 rounded-2xl bg-app border border-mist/30 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-mist flex items-center gap-1.5">✨ Gemini AI Key</span>
-            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-sub hover:text-ink underline underline-offset-2">Get Free Key ↗</a>
-          </div>
-          <p class="text-[10px] text-sub leading-relaxed">Stored privately in your device's localStorage. Never uploaded or shared.</p>
-
-          <div class="relative flex items-center">
-            <input id="gemini-key-input" type="password" placeholder="Paste Gemini API Key (AIza...)" class="w-full bg-card border border-line/15 rounded-xl pl-3 pr-14 py-2 text-xs text-ink outline-none focus:border-mist" />
-            <button type="button" onclick="toggleKeyVisibility()" id="toggle-key-btn" class="absolute right-2 text-[10px] font-bold text-sub hover:text-ink px-2 py-1 rounded-lg bg-elevated">Show</button>
-          </div>
-
-          <div>
-            <label class="text-[10px] font-semibold text-sub block mb-1">Gemini Model</label>
-            <select id="gemini-model-select" class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash (Fast)</option>
-              <option value="gemini-1.5-flash">gemini-1.5-flash</option>
-            </select>
-          </div>
-
+        <!-- Student Profile -->
+        <form onsubmit="handleSaveProfile(event)" class="p-3.5 rounded-2xl bg-app border border-line/10 space-y-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-mist">Student Profile</span>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="saveGeminiSettings()" class="pressable py-2 rounded-xl bg-mist/15 hover:bg-mist/25 border border-mist/35 text-mist text-xs font-bold">
-              Save Key
-            </button>
-            <button type="button" onclick="testGeminiConnection()" id="test-ai-btn" class="pressable py-2 rounded-xl bg-card hover:bg-elevated border border-line/15 text-ink text-xs font-bold">
-              Test Connection
-            </button>
-          </div>
-          <p id="ai-test-status" class="text-[10px] font-semibold hidden"></p>
-        </div>
-
-        <!-- Student Profile Form -->
-        <form onsubmit="saveProfile(event)" class="space-y-3">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Student Profile</p>
-          <div>
-            <label class="text-[11px] font-semibold text-sub block mb-1">Student Name</label>
-            <input id="prof-name" type="text" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="text-[11px] font-semibold text-sub block mb-1">Section</label>
-              <input id="prof-section" type="text" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
+              <label class="text-[10px] font-semibold text-sub block mb-1">Name</label>
+              <input id="prof-name" type="text" required class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-sub block mb-1">Group</label>
-              <input id="prof-group" type="text" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
+              <label class="text-[10px] font-semibold text-sub block mb-1">Section</label>
+              <input id="prof-section" type="text" required class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink uppercase outline-none focus:border-mist" />
             </div>
           </div>
-          <div>
-            <label class="text-[11px] font-semibold text-sub block mb-1">Attendance Threshold (%)</label>
-            <input id="prof-threshold" type="number" min="50" max="95" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] font-semibold text-sub block mb-1">Group</label>
+              <input id="prof-group" type="text" required class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-sub block mb-1">Min Attendance (%)</label>
+              <input id="prof-threshold" type="number" min="50" max="95" required class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
+            </div>
           </div>
-          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md shadow-mist/25">
-            Save Profile
-          </button>
+          <button type="submit" class="pressable w-full py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Save Profile</button>
         </form>
 
-        <!-- Backup & Restore Section -->
-        <div class="pt-3 border-t border-line/12 space-y-2">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Data Backup & Reset</p>
+        <!-- Smart Class Alarms (.ics Calendar Sync) -->
+        <div class="p-3.5 rounded-2xl bg-app border border-line/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-mist">🔔 Smart Class Alarms</span>
+            <span class="text-[10px] text-sub">Works when locked</span>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-semibold text-sub block">Remind me before class</label>
+            <div class="grid grid-cols-4 gap-1.5" id="alarm-lead-picker">
+              <button type="button" onclick="setAlarmLeadMins(5)" data-lead="5" class="alarm-lead-btn pressable py-1.5 rounded-xl text-[11px] font-bold border">5 min</button>
+              <button type="button" onclick="setAlarmLeadMins(10)" data-lead="10" class="alarm-lead-btn pressable py-1.5 rounded-xl text-[11px] font-bold border">10 min</button>
+              <button type="button" onclick="setAlarmLeadMins(15)" data-lead="15" class="alarm-lead-btn pressable py-1.5 rounded-xl text-[11px] font-bold border">15 min</button>
+              <button type="button" onclick="setAlarmLeadMins(30)" data-lead="30" class="alarm-lead-btn pressable py-1.5 rounded-xl text-[11px] font-bold border">30 min</button>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-semibold text-sub block">Stop weekly alarms after (Semester End)</label>
+            <input id="alarm-end-date" type="date" onchange="setAlarmEndDate(this.value)" class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
+          </div>
+          <button type="button" onclick="exportAlarmsToCalendar()" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md shadow-mist/20">
+            📅 Sync Alarms to Phone Calendar (.ics)
+          </button>
+        </div>
+
+        <!-- Private Gemini API Key -->
+        <div class="p-3.5 rounded-2xl bg-app border border-line/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-mist">✨ Gemini AI Key</span>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[10px] font-bold text-mist hover:underline">Get Free Key ↗</a>
+          </div>
+          <input id="gemini-key-input" type="password" placeholder="Paste Gemini API key (stays on phone)" class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
+          <select id="gemini-model-select" class="w-full bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="saveGeminiKey()" class="pressable py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Save Key</button>
+            <button type="button" onclick="testGeminiConnection()" class="pressable py-2 rounded-xl bg-elevated border border-line/12 text-ink text-xs font-bold">Test Connection</button>
+          </div>
+          <p id="ai-test-status" class="hidden text-[11px] font-semibold"></p>
+        </div>
+
+        <!-- Backup & Reset -->
+        <div class="p-3.5 rounded-2xl bg-app border border-line/10 space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sub">Data & Workspace</span>
+          <input id="backup-file-input" type="file" accept="application/json" onchange="handleBackupImport(event)" class="hidden" />
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="exportBackup()" class="pressable py-2 rounded-xl bg-elevated border border-line/12 text-ink text-xs font-bold">
               Export JSON
@@ -460,6 +402,9 @@
               Import JSON
             </button>
           </div>
+          <button type="button" onclick="startFreshWorkspace()" class="pressable w-full py-2 rounded-xl bg-mist/12 hover:bg-mist/20 border border-mist/30 text-mist text-xs font-bold">
+            ✨ Start Fresh (Blank Slate)
+          </button>
           <button type="button" onclick="resetToDemoData()" class="pressable w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs font-bold">
             Reset Workspace to Kash (K4P25ZX) Demo
           </button>
@@ -467,36 +412,56 @@
       </div>
     </div>
 
-    <!-- 2. PWA Install & Offline Info Modal -->
-    <div id="pwa-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+    <!-- =====================================================================
+         MODAL 2: AI TIMETABLE SCREENSHOT IMPORT
+         ===================================================================== -->
+    <div id="ai-import-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-sm max-h-[85dvh] overflow-y-auto no-scrollbar bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-ink">Install ACADEMIC360 PWA</h3>
-          <button onclick="closeModal('pwa-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
-        </div>
-        <div class="space-y-2.5 text-xs text-sub leading-relaxed">
-          <p>Run <strong class="text-ink">ACADEMIC360</strong> like a native app right from your phone's home screen:</p>
-          <div class="p-3 rounded-xl bg-app border border-line/12 space-y-1">
-            <p class="font-bold text-mist">Android (Chrome)</p>
-            <p class="text-[11px] text-sub">Tap the <strong class="text-ink">⋮ Menu</strong> → <strong class="text-ink">Add to Home screen</strong> → <strong class="text-ink">Install</strong>.</p>
+          <div>
+            <h3 class="text-base font-extrabold text-ink">✨ AI Timetable Import</h3>
+            <p class="text-[11px] text-sub">Upload a timetable screenshot</p>
           </div>
-          <div class="p-3 rounded-xl bg-app border border-line/12 space-y-1">
-            <p class="font-bold text-mist">iOS (Safari)</p>
-            <p class="text-[11px] text-sub">Tap the <strong class="text-ink">Share</strong> icon → scroll down → <strong class="text-ink">Add to Home Screen</strong>.</p>
-          </div>
+          <button onclick="closeModal('ai-import-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
         </div>
-        <button onclick="closeModal('pwa-modal')" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Got it</button>
+
+        <label class="pressable block p-5 rounded-2xl border-2 border-dashed border-mist/40 bg-mist/5 text-center space-y-1.5 cursor-pointer">
+          <input id="tt-image-input" type="file" accept="image/*" onchange="handleTimetableImageUpload(event)" class="hidden" />
+          <div class="text-2xl">📸</div>
+          <p class="text-xs font-bold text-ink">Tap to choose timetable image</p>
+          <p class="text-[10px] text-sub">Extracts day, timing, course code & room</p>
+        </label>
+
+        <div id="ai-import-loading" class="hidden py-4 text-center space-y-2">
+          <div class="w-6 h-6 border-2 border-mist border-t-transparent rounded-full spinner mx-auto"></div>
+          <p class="text-xs font-semibold text-sub">Scanning timetable with Gemini Vision...</p>
+        </div>
+
+        <div id="ai-import-preview" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-mist">Extracted Classes</span>
+            <span id="ai-import-count" class="text-[10px] font-bold text-sub"></span>
+          </div>
+          <div id="ai-import-list" class="space-y-1.5 max-h-48 overflow-y-auto no-scrollbar"></div>
+          <button onclick="confirmImportedClasses()" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">
+            Save to Timetable
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- 3. Add Timetable Class Modal -->
+    <!-- =====================================================================
+         MODAL 3: ADD / EDIT TIMETABLE CLASS
+         ===================================================================== -->
     <div id="add-class-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
       <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-ink">Add Timetable Class</h3>
+          <h3 id="cls-modal-title" class="text-base font-extrabold text-ink">Add Timetable Class</h3>
           <button onclick="closeModal('add-class-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
         </div>
         <form onsubmit="handleAddClass(event)" class="space-y-3">
+          <input id="cls-edit-id" type="hidden" />
+          <input id="cls-edit-orig-day" type="hidden" />
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="text-[11px] font-semibold text-sub block mb-1">Day</label>
@@ -524,14 +489,16 @@
               <input id="cls-room" type="text" required placeholder="26-106" class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
             </div>
           </div>
-          <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">
+          <button id="cls-submit-btn" type="submit" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">
             Add to Timetable
           </button>
         </form>
       </div>
     </div>
 
-    <!-- 4. Add / Edit Subject Modal -->
+    <!-- =====================================================================
+         MODAL 4: ADD / EDIT SUBJECT
+         ===================================================================== -->
     <div id="subject-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
       <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
@@ -550,7 +517,7 @@
               <input id="sub-room" type="text" required placeholder="26-106" class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
             </div>
           </div>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="text-[11px] font-semibold text-sub block mb-1">Attended</label>
               <input id="sub-att" type="number" min="0" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none" />
@@ -559,10 +526,10 @@
               <label class="text-[11px] font-semibold text-sub block mb-1">Total</label>
               <input id="sub-tot" type="number" min="0" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none" />
             </div>
-            <div>
-              <label class="text-[11px] font-semibold text-sub block mb-1">Exam (Days)</label>
-              <input id="sub-days" type="number" min="1" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none" />
-            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-sub block mb-1">Exam Date (Auto-Countdown)</label>
+            <input id="sub-exam-date" type="date" required class="w-full bg-app border border-line/15 rounded-xl px-3 py-2 text-xs text-ink outline-none focus:border-mist" />
           </div>
           <button type="submit" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">
             Save Subject
@@ -570,116 +537,81 @@
         </form>
       </div>
     </div>
-
-    <!-- 5. AI Timetable Import & Key Prompt Modal -->
-    <div id="ai-import-modal" class="modal-backdrop closed fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center p-4">
-      <div class="modal-sheet w-full max-w-sm bg-card border border-line/15 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[82vh] overflow-y-auto">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-ink flex items-center gap-1.5">✨ AI Timetable Import</h3>
-          <button onclick="closeModal('ai-import-modal')" class="pressable p-1.5 rounded-xl bg-elevated text-sub hover:text-ink">✕</button>
-        </div>
-        <div id="ai-import-body" class="space-y-3"></div>
-      </div>
-    </div>
-
-    <!-- Hidden File Inputs -->
-    <input id="timetable-file-input" type="file" accept="image/*" class="hidden" onchange="handleTimetableImageSelected(event)" />
-    <input id="backup-file-input" type="file" accept="application/json" class="hidden" onchange="importBackup(event)" />
   </div>
 
-  <!-- Standalone App Logic (100% LocalStorage + Direct Gemini REST API) -->
   <script>
     // =========================================================================
-    // THEME MANAGEMENT (MISTY SLATE DARK / PALE MIST DAY)
+    // CONSTANTS & HELPERS
     // =========================================================================
-    const THEME_KEY = 'academic360_theme';
-
-    function getCurrentTheme() {
-      return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-    }
-
-    function syncThemeUI() {
-      const isDark = getCurrentTheme() === 'dark';
-      const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#121214' : '#eef5f1');
-
-      const label = document.getElementById('theme-mode-label');
-      const btnDark = document.getElementById('btn-theme-dark');
-      const btnLight = document.getElementById('btn-theme-light');
-      if (label) label.textContent = isDark ? 'Graphite Dark' : 'Pale Mist';
-      if (btnDark && btnLight) {
-        btnDark.className = `pressable py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 ${isDark ? 'bg-mist text-mistInk border-mist' : 'bg-card text-sub border-line/15'}`;
-        btnLight.className = `pressable py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 ${!isDark ? 'bg-mist text-mistInk border-mist' : 'bg-card text-sub border-line/15'}`;
-      }
-    }
-
-    window.setTheme = function (mode) {
-      document.documentElement.classList.toggle('dark', mode === 'dark');
-      localStorage.setItem(THEME_KEY, mode);
-      syncThemeUI();
-      showToast(mode === 'dark' ? 'Graphite Dark active' : 'Pale Mist (Day) active');
-    };
-
-    window.toggleTheme = function () {
-      setTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
-    };
-
-    // =========================================================================
-    // DYNAMIC PWA MANIFEST FOR FULL-SCREEN INSTALL
-    // =========================================================================
-    (function attachDynamicManifest() {
-      const manifest = {
-        name: "ACADEMIC360 • Team GLITCH",
-        short_name: "ACADEMIC360",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#121214",
-        theme_color: "#121214",
-        icons: [{
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%235ade8a'/%3E%3Cstop offset='100%25' stop-color='%231f9d55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23111815'/%3E%3Crect x='28' y='28' width='456' height='456' rx='92' fill='url(%23g)'/%3E%3Ctext x='256' y='320' font-family='Inter,sans-serif' font-size='200' font-weight='800' fill='%230b1912' text-anchor='middle'%3EA3%3C/text%3E%3C/svg%3E",
-          sizes: "512x512",
-          type: "image/svg+xml",
-          purpose: "any maskable"
-        }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    })();
-
-    // =========================================================================
-    // GLOBAL RADIAL RIPPLE ON .pressable
-    // =========================================================================
-    document.addEventListener('pointerdown', (e) => {
-      const target = e.target.closest('.pressable');
-      if (!target) return;
-      const rect = target.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const ripple = document.createElement('span');
-      ripple.className = 'ripple-effect';
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-      target.appendChild(ripple);
-      ripple.addEventListener('animationend', () => ripple.remove());
-    });
-
     const STORAGE_KEY = 'academic360_kash_v2';
+    const THEME_STORAGE_KEY = 'academic360_theme';
     const GEMINI_KEY_STORAGE = 'academic360_gemini_key';
     const GEMINI_MODEL_STORAGE = 'academic360_gemini_model';
     const TAB_ORDER = ['home', 'recovery', 'attendance', 'exam', 'cgpa'];
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const DAY_FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
 
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toLocalISO(d) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function dateOffsetISO(daysFromToday) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + daysFromToday);
+      return toLocalISO(d);
+    }
+
+    function getTodayDayCode() {
+      const map = ['Mon', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      return map[new Date().getDay()] || 'Mon';
+    }
+
+    function getWeekDateISO(dayCode) {
+      const targetIdx = DAYS.indexOf(dayCode);
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const jsDay = now.getDay();
+      const mondayOffset = jsDay === 0 ? 1 : 1 - jsDay;
+      const d = new Date(now);
+      d.setDate(now.getDate() + mondayOffset + (targetIdx >= 0 ? targetIdx : 0));
+      return toLocalISO(d);
+    }
+
+    function getExamDaysLeft(sub) {
+      if (!sub) return 0;
+      if (sub.examDate) {
+        const [y, m, day] = sub.examDate.split('-').map(Number);
+        const target = new Date(y, m - 1, day);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return Math.max(0, Math.round((target - today) / 86400000));
+      }
+      return Math.max(0, sub.examDays || 0);
+    }
+
+    // =========================================================================
+    // SEED DATA: KASH (SECTION K4P25ZX)
+    // =========================================================================
     function getSeedWorkspace() {
       return {
         profile: {
           name: 'Kash',
           section: 'K4P25ZX',
           group: 'All',
-          threshold: 80
+          threshold: 80,
+          alarmLeadMins: 10,
+          alarmEndDate: dateOffsetISO(120)
         },
         subjects: [
           {
@@ -687,7 +619,7 @@
             room: '26-106',
             attended: 18,
             total: 23,
-            examDays: 12,
+            examDate: dateOffsetISO(12),
             topics: [
               { id: 'c202_1', title: 'Unit 1: OOP Fundamentals & Classes', done: true },
               { id: 'c202_2', title: 'Unit 2: Inheritance & Polymorphism', done: true },
@@ -701,7 +633,7 @@
             room: '26-106',
             attended: 16,
             total: 20,
-            examDays: 15,
+            examDate: dateOffsetISO(15),
             topics: [
               { id: 'c306_1', title: 'Unit 1: OSI & TCP/IP Reference Models', done: true },
               { id: 'c306_2', title: 'Unit 2: Data Link Layer & Framing', done: true },
@@ -714,7 +646,7 @@
             room: '25-503',
             attended: 16,
             total: 21,
-            examDays: 14,
+            examDate: dateOffsetISO(14),
             topics: [
               { id: 'm401_1', title: 'Unit 1: Propositional & Predicate Logic', done: true },
               { id: 'm401_2', title: 'Unit 2: Relations, Posets & Lattices', done: true },
@@ -727,7 +659,7 @@
             room: '25-503',
             attended: 22,
             total: 25,
-            examDays: 18,
+            examDate: dateOffsetISO(18),
             topics: [
               { id: 'i335_1', title: 'Unit 1: Web Architecture & Modern JS', done: true },
               { id: 'i335_2', title: 'Unit 2: REST APIs & Async Data Flows', done: true },
@@ -740,7 +672,7 @@
             room: '25-503',
             attended: 20,
             total: 22,
-            examDays: 21,
+            examDate: dateOffsetISO(21),
             topics: [
               { id: 'c423_1', title: 'Unit 1: Virtualization & Cloud Models', done: true },
               { id: 'c423_2', title: 'Unit 2: Containers & Orchestration', done: true },
@@ -750,10 +682,9 @@
         ],
         timetable: {
           Mon: [
-            { id: 'mon1', time: '09:20-10:10 AM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true },
-            { id: 'mon2', time: '10:10-11:00 AM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: true },
-            { id: 'mon3', time: '12:40-01:30 PM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
-            { id: 'mon4', time: '02:20-03:10 PM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: false }
+            { id: 'mon1', time: '09:20-10:10 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'mon2', time: '11:00-11:50 AM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'mon3', time: '02:20-03:10 PM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: false }
           ],
           Tue: [
             { id: 'tue1', time: '09:20-10:10 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
@@ -764,370 +695,288 @@
             { id: 'tue6', time: '03:10-04:00 PM', code: 'CSE423', room: '25-503', type: 'Lecture', alarm: false }
           ],
           Wed: [
-            { id: 'wed1', time: '09:20-10:10 AM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: true },
-            { id: 'wed2', time: '11:00-11:50 AM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true },
-            { id: 'wed3', time: '02:20-03:10 PM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true }
+            { id: 'wed1', time: '10:10-11:00 AM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'wed2', time: '12:40-01:30 PM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'wed3', time: '03:10-04:00 PM', code: 'CSE423', room: '25-503', type: 'Lecture', alarm: false }
           ],
           Thu: [
-            { id: 'thu1', time: '10:10-11:00 AM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: true },
-            { id: 'thu2', time: '11:00-11:50 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
-            { id: 'thu3', time: '03:10-04:00 PM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true }
+            { id: 'thu1', time: '09:20-10:10 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
+            { id: 'thu2', time: '11:00-11:50 AM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'thu3', time: '02:20-03:10 PM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: false }
           ],
           Fri: [
-            { id: 'fri1', time: '09:20-10:10 AM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true },
-            { id: 'fri2', time: '11:00-11:50 AM', code: 'CSE306', room: '26-106', type: 'Lecture', alarm: true },
-            { id: 'fri3', time: '02:20-03:10 PM', code: 'INT335', room: '25-503', type: 'Lecture', alarm: false }
+            { id: 'fri1', time: '10:10-11:00 AM', code: 'MTH401', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'fri2', time: '11:00-11:50 AM', code: 'CSE423', room: '25-503', type: 'Lecture', alarm: true },
+            { id: 'fri3', time: '02:20-03:10 PM', code: 'CSE202', room: '26-106', type: 'Lecture', alarm: true }
           ],
           Sat: []
         },
         recoveryTasks: [
           {
-            id: 'r1',
-            title: 'Attend Tuesday double CSE202 lectures (09:20 & 10:10 AM)',
-            impact: 'Boosts CSE202 from 78% → 80% safe zone immediately',
+            id: 'rec_1',
+            title: 'Attend both CSE202 back-to-back lectures in Room 26-106',
+            impact: 'Lifts CSE202 from 78% → 80% safe zone immediately',
             tag: 'CSE202 • Attendance',
             priority: 'Critical',
             done: false
           },
           {
-            id: 'r2',
-            title: 'Attend next 4 MTH401 classes in Room 25-503',
-            impact: 'Recovers MTH401 from 76% → 80% safe zone',
+            id: 'rec_2',
+            title: 'Attend next 4 MTH401 classes without missing (Room 25-503)',
+            impact: 'Recovers MTH401 from 76% → 80% threshold',
             tag: 'MTH401 • Attendance',
             priority: 'Critical',
             done: false
           },
           {
-            id: 'r3',
-            title: 'Finish CSE202 Unit 3 (Templates & Overloading)',
-            impact: 'High-weightage mid-sem topic (12 days left)',
+            id: 'rec_3',
+            title: 'Finish CSE202 Unit 3 (Operator Overloading & Templates)',
+            impact: 'Closes high-weightage syllabus gap before exam',
             tag: 'CSE202 • Syllabus',
-            priority: 'High',
-            done: false
-          },
-          {
-            id: 'r4',
-            title: 'Solve MTH401 Graph Theory PYQ set',
-            impact: 'Protects 8.5 CGPA target before exams',
-            tag: 'MTH401 • Exam Prep',
             priority: 'High',
             done: false
           }
         ],
         connectPosts: [
           {
-            id: 'cp1',
-            author: 'Aarav (Senior)',
+            id: 'post_1',
+            author: 'Kash',
             course: 'CSE202',
-            question: 'Tip: Unit 3 Templates & Operator Overloading always carries 15 marks in mid-sems. Practice vector/array template functions first!',
-            time: '2h ago'
+            time: 'Today',
+            question: 'Ask Prof. about virtual destructor edge cases in Unit 3 before lab.'
           },
           {
-            id: 'cp2',
-            author: 'Kash',
+            id: 'post_2',
+            author: 'Senior Mentor',
             course: 'MTH401',
-            question: 'Does anyone have solved PYQs for Recurrence Relations?',
-            time: '5h ago'
+            time: 'Yesterday',
+            question: 'Focus on homogeneous recurrence relations & Hasse diagrams—they carry 40% weightage.'
           }
         ],
         cgpa: {
-          semesters: [
-            { label: 'Sem 1', sgpa: 7.4 },
-            { label: 'Sem 2', sgpa: 7.7 },
-            { label: 'Sem 3', sgpa: 8.1 },
-            { label: 'Sem 4', sgpa: 8.2 }
-          ],
+          semesters: [7.8, 8.1, 8.2, 8.4],
           targetCgpa: 8.5,
-          remainingSems: 2
+          remainingSems: 4
         },
         dailyCheckins: {}
       };
     }
 
-    // Local UI State
-    let workspace = loadWorkspace();
-    let ui = {
-      activeTab: 'home',
-      slideDir: 'right',
-      selectedDay: 'Tue',
-      examSubTab: 'syllabus',
-      openAccordions: { CSE202: true },
-      aiGeneratingRecovery: false,
-      parsedClassesPreview: null,
-      lastUndoAction: null
-    };
+    // =========================================================================
+    // STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    function migrateWorkspace(ws) {
+      ws.profile = { ...getSeedWorkspace().profile, ...(ws.profile || {}) };
+      if (!ws.profile.alarmEndDate) ws.profile.alarmEndDate = dateOffsetISO(120);
+      ws.subjects = (ws.subjects || []).map(s => ({
+        ...s,
+        examDate: s.examDate || dateOffsetISO(s.examDays || 15),
+        topics: s.topics || []
+      }));
+      ws.timetable = { Mon: [], Tue: [], Wed: [], Thu: [], Fri: [], Sat: [], ...(ws.timetable || {}) };
+      ws.cgpa = { semesters: [], targetCgpa: 8.5, remainingSems: 4, ...(ws.cgpa || {}) };
+      ws.recoveryTasks = ws.recoveryTasks || [];
+      ws.connectPosts = ws.connectPosts || [];
+      ws.dailyCheckins = ws.dailyCheckins || {};
+      return ws;
+    }
 
-    // =========================================================================
-    // PERMANENT LOCALSTORAGE PERSISTENCE & BACKUP
-    // =========================================================================
     function loadWorkspace() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getSeedWorkspace();
-        const parsed = JSON.parse(raw);
-        return {
-          ...getSeedWorkspace(),
-          ...parsed,
-          profile: { ...getSeedWorkspace().profile, ...(parsed.profile || {}) },
-          timetable: { ...getSeedWorkspace().timetable, ...(parsed.timetable || {}) },
-          cgpa: { ...getSeedWorkspace().cgpa, ...(parsed.cgpa || {}) },
-          connectPosts: parsed.connectPosts || getSeedWorkspace().connectPosts,
-          dailyCheckins: parsed.dailyCheckins || {}
-        };
+        return migrateWorkspace(JSON.parse(raw));
       } catch (err) {
         console.error('LocalStorage load error:', err);
         return getSeedWorkspace();
       }
     }
 
+    let workspace = loadWorkspace();
+    let ui = {
+      activeTab: 'home',
+      slideDir: 'right',
+      selectedDay: getTodayDayCode(),
+      examSubTab: 'syllabus',
+      openAccordions: {},
+      aiGeneratingRecovery: false,
+      parsedClassesPreview: null,
+      lastUndoAction: null
+    };
+    if (workspace.subjects[0]) ui.openAccordions[workspace.subjects[0].code] = true;
+
     function persistWorkspace() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
-        const txt = document.getElementById('sync-status');
-        if (txt) txt.textContent = 'Saved Locally';
       } catch (err) {
-        console.error('LocalStorage save error:', err);
-        showToast('Storage full — export a backup');
+        console.error('Save error:', err);
       }
-      render(false);
+      render();
     }
-
-    window.exportBackup = function () {
-      const dataStr = JSON.stringify(workspace, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `academic360_backup_${workspace.profile.name.toLowerCase()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON downloaded');
-    };
-
-    window.triggerBackupImport = function () {
-      document.getElementById('backup-file-input').value = '';
-      document.getElementById('backup-file-input').click();
-    };
-
-    window.importBackup = function (event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!parsed.profile || !parsed.subjects) throw new Error('Invalid backup');
-          workspace = { ...getSeedWorkspace(), ...parsed };
-          closeModal('profile-modal');
-          persistWorkspace();
-          showToast('Backup restored successfully!');
-        } catch (err) {
-          showToast('Invalid backup JSON file');
-        }
-      };
-      reader.readAsText(file);
-    };
 
     // =========================================================================
-    // PRIVATE GEMINI API KEY & DIRECT REST API HELPER
+    // THEME ENGINE (GRAPHITE DARK + PALE MIST)
     // =========================================================================
-    function getGeminiKey() {
-      return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+      setTheme(saved, false);
     }
 
-    function getGeminiModel() {
-      return localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash';
-    }
-
-    window.toggleKeyVisibility = function () {
-      const input = document.getElementById('gemini-key-input');
-      const btn = document.getElementById('toggle-key-btn');
-      if (input.type === 'password') {
-        input.type = 'text';
-        btn.textContent = 'Hide';
-      } else {
-        input.type = 'password';
-        btn.textContent = 'Show';
-      }
+    window.setTheme = function (mode, notify = true) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem(THEME_STORAGE_KEY, mode);
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', isDark ? '#09090b' : '#eef5f1');
+      syncThemeUI();
+      if (notify) showToast(isDark ? 'Switched to Graphite Dark' : 'Switched to Pale Mist');
     };
 
-    window.saveGeminiSettings = function () {
-      const key = document.getElementById('gemini-key-input').value.trim();
-      const model = document.getElementById('gemini-model-select').value;
-      if (key) localStorage.setItem(GEMINI_KEY_STORAGE, key);
-      else localStorage.removeItem(GEMINI_KEY_STORAGE);
-      localStorage.setItem(GEMINI_MODEL_STORAGE, model);
-      showToast(key ? 'Gemini API Key saved privately' : 'Gemini API Key cleared');
+    window.toggleTheme = function () {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(isDark ? 'light' : 'dark');
     };
 
-    window.testGeminiConnection = async function () {
-      const key = document.getElementById('gemini-key-input').value.trim() || getGeminiKey();
-      const model = document.getElementById('gemini-model-select').value;
-      const statusEl = document.getElementById('ai-test-status');
-      const btn = document.getElementById('test-ai-btn');
-
-      if (!key) {
-        statusEl.textContent = '⚠️ Paste an API key first.';
-        statusEl.className = 'text-[10px] font-semibold text-amber-600 dark:text-amber-300 block';
-        return;
+    function syncThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.innerHTML = isDark
+          ? '<svg class="w-4 h-4 text-mist" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>'
+          : '<svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>';
       }
-
-      btn.textContent = 'Testing...';
-      btn.disabled = true;
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with OK' }] }] })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        localStorage.setItem(GEMINI_KEY_STORAGE, key);
-        localStorage.setItem(GEMINI_MODEL_STORAGE, model);
-        statusEl.textContent = `✅ Connected to ${model}!`;
-        statusEl.className = 'text-[10px] font-semibold text-mist block';
-      } catch (err) {
-        statusEl.textContent = `❌ Connection failed (${err.message}). Check key or model.`;
-        statusEl.className = 'text-[10px] font-semibold text-rose-600 dark:text-rose-400 block';
-      } finally {
-        btn.textContent = 'Test Connection';
-        btn.disabled = false;
-      }
-    };
-
-    function promptForApiKey(featureName) {
-      openModal('ai-import-modal');
-      const body = document.getElementById('ai-import-body');
-      body.innerHTML = `
-        <div class="py-4 text-center space-y-3">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-mist/15 border border-mist/30 flex items-center justify-center text-xl">🔑</div>
-          <h4 class="text-sm font-extrabold text-ink">Gemini API Key Required</h4>
-          <p class="text-xs text-sub leading-relaxed">
-            To use <strong class="text-ink">${featureName}</strong>, paste your free Gemini API key in Settings. It stays 100% private on your device.
-          </p>
-          <button onclick="closeModal('ai-import-modal'); openModal('profile-modal');" class="pressable w-full py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md">
-            Open Settings & Add Key
-          </button>
-        </div>
-      `;
-    }
-
-    async function callGeminiWithBackoff(payload, retries = 2) {
-      const apiKey = getGeminiKey();
-      const model = getGeminiModel();
-      if (!apiKey) throw new Error('NO_API_KEY');
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      let delay = 1000;
-      for (let i = 0; i < retries; i++) {
-        try {
-          const res = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return await res.json();
-        } catch (err) {
-          if (i === retries - 1) throw err;
-          await new Promise(r => setTimeout(r, delay));
-          delay *= 2;
-        }
+      const bDark = document.getElementById('btn-theme-dark');
+      const bLight = document.getElementById('btn-theme-light');
+      if (bDark && bLight) {
+        bDark.className = `pressable py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 ${isDark ? 'bg-mist text-mistInk border-mist' : 'bg-card text-sub border-line/12'}`;
+        bLight.className = `pressable py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 ${!isDark ? 'bg-mist text-mistInk border-mist' : 'bg-card text-sub border-line/12'}`;
       }
     }
 
     // =========================================================================
-    // ACADEMIC MATH HELPERS
+    // ACADEMIC CALCULATORS
     // =========================================================================
-    const getThreshold = () => (workspace.profile.threshold || 80) / 100;
-    const getSubject = (code) => workspace.subjects.find(s => s.code.toUpperCase() === code.toUpperCase());
-    const getSubjectPct = (sub) => (!sub || sub.total === 0) ? 100 : Math.round((sub.attended / sub.total) * 100);
-
-    function getClassesToRecover(sub) {
-      const th = getThreshold();
-      if (!sub || sub.total === 0 || sub.attended / sub.total >= th) return 0;
-      return Math.ceil((th * sub.total - sub.attended) / (1 - th));
+    function getSubject(code) {
+      return workspace.subjects.find(s => s.code.toUpperCase() === String(code || '').toUpperCase());
     }
 
-    function getSafeMissCount(sub) {
-      const th = getThreshold();
-      if (!sub || sub.total === 0 || sub.attended / sub.total < th) return 0;
-      return Math.max(0, Math.floor(sub.attended / th - sub.total));
+    function getSubjectPct(sub) {
+      if (!sub || !sub.total) return 100;
+      return Math.round((sub.attended / sub.total) * 100);
     }
 
-    function getOverallAttendance() {
-      const att = workspace.subjects.reduce((a, s) => a + s.attended, 0);
-      const tot = workspace.subjects.reduce((a, s) => a + s.total, 0);
+    function getOverallAttendancePct() {
+      const att = workspace.subjects.reduce((a, s) => a + (s.attended || 0), 0);
+      const tot = workspace.subjects.reduce((a, s) => a + (s.total || 0), 0);
       return tot ? Math.round((att / tot) * 100) : 100;
     }
 
+    function getClassesToRecover(sub) {
+      const th = (workspace.profile.threshold || 80) / 100;
+      if (!sub || !sub.total || (sub.attended / sub.total) >= th) return 0;
+      return Math.max(0, Math.ceil((th * sub.total - sub.attended) / (1 - th)));
+    }
+
+    function getSafeMissCount(sub) {
+      const th = (workspace.profile.threshold || 80) / 100;
+      if (!sub || !sub.total || (sub.attended / sub.total) < th) return 0;
+      return Math.max(0, Math.floor((sub.attended - th * sub.total) / th));
+    }
+
     function getSubjectSyllabusPct(sub) {
-      if (!sub.topics || !sub.topics.length) return 0;
-      return Math.round((sub.topics.filter(t => t.done).length / sub.topics.length) * 100);
+      const topics = sub?.topics || [];
+      if (!topics.length) return 0;
+      return Math.round((topics.filter(t => t.done).length / topics.length) * 100);
     }
 
     function getOverallSyllabusPct() {
-      let d = 0, t = 0;
-      workspace.subjects.forEach(s => {
-        t += (s.topics || []).length;
-        d += (s.topics || []).filter(x => x.done).length;
-      });
-      return t ? Math.round((d / t) * 100) : 0;
+      const all = workspace.subjects.flatMap(s => s.topics || []);
+      if (!all.length) return 0;
+      return Math.round((all.filter(t => t.done).length / all.length) * 100);
     }
 
     function getCurrentCgpa() {
       const sems = workspace.cgpa.semesters || [];
       if (!sems.length) return 0;
-      return +(sems.reduce((a, s) => a + Number(s.sgpa), 0) / sems.length).toFixed(2);
+      return sems.reduce((a, b) => a + b, 0) / sems.length;
     }
 
     function getRequiredSgpa() {
-      const done = workspace.cgpa.semesters.length;
-      const rem = workspace.cgpa.remainingSems;
-      const cur = getCurrentCgpa();
-      return +(((workspace.cgpa.targetCgpa * (done + rem)) - (cur * done)) / rem).toFixed(2);
+      const sems = workspace.cgpa.semesters || [];
+      const rem = Math.max(1, workspace.cgpa.remainingSems || 1);
+      const target = workspace.cgpa.targetCgpa || 8.5;
+      if (!sems.length) return target;
+      const sum = sems.reduce((a, b) => a + b, 0);
+      return ((target * (sems.length + rem)) - sum) / rem;
+    }
+
+    function getCgpaFeasibility(req) {
+      if (req <= 8.8) return { label: 'Achievable', cls: 'text-mist bg-mist/15 border-mist/30', note: 'Consistent performance keeps your target comfortably within reach.' };
+      if (req <= 9.6) return { label: 'Stretch Goal', cls: 'text-amber-700 dark:text-amber-300 bg-amber-500/15 border-amber-500/30', note: 'Requires A/O grades in high-credit core subjects.' };
+      return { label: 'Very Tough', cls: 'text-rose-600 dark:text-rose-300 bg-rose-500/15 border-rose-500/30', note: req > 10 ? 'Exceeds 10.0 scale — adjust target or remaining semesters.' : 'Requires near-perfect scores in every course.' };
     }
 
     // =========================================================================
-    // TOAST & MODALS
+    // TOAST & UNDO
     // =========================================================================
     let toastTimer = null;
     function showToast(msg, undoFn = null) {
-      const toast = document.getElementById('toast');
+      const el = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
       const undoBtn = document.getElementById('toast-undo-btn');
-      document.getElementById('toast-text').textContent = msg;
+      if (!el || !msgEl) return;
+
       ui.lastUndoAction = undoFn;
+      msgEl.textContent = msg;
       undoBtn.classList.toggle('hidden', !undoFn);
 
-      toast.classList.remove('toast-hidden');
-      toast.classList.add('toast-visible');
+      el.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      el.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.remove('toast-visible');
-        toast.classList.add('toast-hidden');
-        ui.lastUndoAction = null;
-      }, undoFn ? 4200 : 2400);
+        el.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, undoFn ? 4200 : 2600);
     }
 
-    window.handleUndo = function () {
-      if (ui.lastUndoAction) {
-        ui.lastUndoAction();
+    window.triggerUndo = function () {
+      if (typeof ui.lastUndoAction === 'function') {
+        const fn = ui.lastUndoAction;
         ui.lastUndoAction = null;
-        document.getElementById('toast').classList.add('toast-hidden');
-        document.getElementById('toast').classList.remove('toast-visible');
+        fn();
+        showToast('Undone');
       }
     };
 
+    // =========================================================================
+    // MODALS, PROFILE, BACKUP & RESET
+    // =========================================================================
     window.openModal = function (id) {
       if (id === 'profile-modal') {
         document.getElementById('prof-name').value = workspace.profile.name;
         document.getElementById('prof-section').value = workspace.profile.section;
         document.getElementById('prof-group').value = workspace.profile.group;
         document.getElementById('prof-threshold').value = workspace.profile.threshold;
+        document.getElementById('alarm-end-date').value = workspace.profile.alarmEndDate || dateOffsetISO(120);
         document.getElementById('gemini-key-input').value = getGeminiKey();
         document.getElementById('gemini-model-select').value = getGeminiModel();
         document.getElementById('ai-test-status').classList.add('hidden');
         syncThemeUI();
+        syncAlarmLeadUI();
       } else if (id === 'add-class-modal') {
+        document.getElementById('cls-modal-title').textContent = 'Add Timetable Class';
+        document.getElementById('cls-submit-btn').textContent = 'Add to Timetable';
+        document.getElementById('cls-edit-id').value = '';
+        document.getElementById('cls-edit-orig-day').value = '';
         document.getElementById('cls-day').value = ui.selectedDay;
+        document.getElementById('cls-code').value = '';
+        document.getElementById('cls-time').value = '';
+        document.getElementById('cls-room').value = '';
+      } else if (id === 'ai-import-modal') {
+        document.getElementById('ai-import-loading').classList.add('hidden');
+        document.getElementById('ai-import-preview').classList.add('hidden');
+        document.getElementById('tt-image-input').value = '';
+        ui.parsedClassesPreview = null;
       }
       const el = document.getElementById(id);
       if (el) {
@@ -1144,102 +993,424 @@
       }
     };
 
-    // =========================================================================
-    // NAVIGATION & SLIDING PILLS
-    // =========================================================================
-    function updateNavPill() {
-      const pill = document.getElementById('nav-pill');
-      const idx = TAB_ORDER.indexOf(ui.activeTab);
-      const btns = document.querySelectorAll('.nav-btn');
-      if (!pill || !btns.length) return;
-      const activeBtn = btns[idx];
-      pill.style.width = activeBtn.offsetWidth + 'px';
-      pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
-      btns.forEach((btn, i) => {
-        btn.classList.toggle('text-mist', i === idx);
-        btn.classList.toggle('text-muted', i !== idx);
-      });
-    }
-
-    function positionSlidingPill(containerId, pillId, activeIndex) {
-      const container = document.getElementById(containerId);
-      const pill = document.getElementById(pillId);
-      if (!container || !pill) return;
-      const items = container.querySelectorAll('[data-pill-item]');
-      const activeItem = items[activeIndex];
-      if (!activeItem) return;
-      pill.style.width = activeItem.offsetWidth + 'px';
-      pill.style.transform = `translateX(${activeItem.offsetLeft - 4}px)`;
-    }
-
-    window.switchTab = function (tab) {
-      const newIdx = TAB_ORDER.indexOf(tab);
-      const oldIdx = TAB_ORDER.indexOf(ui.activeTab);
-      ui.slideDir = newIdx >= oldIdx ? 'right' : 'left';
-      ui.activeTab = tab;
-      render(true);
-      document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    // =========================================================================
-    // PROFILE & WORKSPACE ACTIONS
-    // =========================================================================
-    window.saveProfile = function (e) {
+    window.handleSaveProfile = function (e) {
       e.preventDefault();
-      workspace.profile.name = document.getElementById('prof-name').value.trim() || 'Kash';
-      workspace.profile.section = document.getElementById('prof-section').value.trim() || 'K4P25ZX';
+      workspace.profile.name = document.getElementById('prof-name').value.trim() || 'Student';
+      workspace.profile.section = document.getElementById('prof-section').value.trim().toUpperCase() || 'SEC-A';
       workspace.profile.group = document.getElementById('prof-group').value.trim() || 'All';
       workspace.profile.threshold = Math.min(95, Math.max(50, parseInt(document.getElementById('prof-threshold').value, 10) || 80));
-      closeModal('profile-modal');
       persistWorkspace();
       showToast('Profile saved');
     };
 
+    window.exportBackup = function () {
+      const blob = new Blob([JSON.stringify(workspace, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `academic360_backup_${toLocalISO(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded');
+    };
+
+    window.triggerBackupImport = function () {
+      document.getElementById('backup-file-input').click();
+    };
+
+    window.handleBackupImport = function (e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.profile || !parsed.subjects) throw new Error('Invalid backup');
+          workspace = migrateWorkspace(parsed);
+          closeModal('profile-modal');
+          persistWorkspace();
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast('Invalid backup JSON file');
+        }
+      };
+      reader.readAsText(file);
+    };
+
     window.resetToDemoData = function () {
       workspace = getSeedWorkspace();
+      ui.openAccordions = workspace.subjects[0] ? { [workspace.subjects[0].code]: true } : {};
       closeModal('profile-modal');
       persistWorkspace();
       showToast('Workspace reset to Kash (K4P25ZX)');
     };
 
+    window.startFreshWorkspace = function () {
+      const snapshot = JSON.parse(JSON.stringify(workspace));
+      workspace = {
+        profile: {
+          name: 'Student',
+          section: 'SEC-A',
+          group: 'All',
+          threshold: workspace.profile.threshold || 80,
+          alarmLeadMins: workspace.profile.alarmLeadMins || 10,
+          alarmEndDate: dateOffsetISO(120)
+        },
+        subjects: [],
+        timetable: { Mon: [], Tue: [], Wed: [], Thu: [], Fri: [], Sat: [] },
+        recoveryTasks: [],
+        connectPosts: [],
+        cgpa: { semesters: [], targetCgpa: 8.5, remainingSems: 6 },
+        dailyCheckins: {}
+      };
+      ui.openAccordions = {};
+      closeModal('profile-modal');
+      persistWorkspace();
+      showToast('Started fresh blank workspace!', () => {
+        workspace = snapshot;
+        persistWorkspace();
+      });
+    };
+
     // =========================================================================
-    // TIMETABLE & ONE-TAP DAILY CHECK-IN ACTIONS
+    // SMART CLASS ALARMS (.ICS CALENDAR SYNC — APPLE & GOOGLE COMPATIBLE)
+    // =========================================================================
+    function syncAlarmLeadUI() {
+      const lead = workspace.profile.alarmLeadMins || 10;
+      document.querySelectorAll('.alarm-lead-btn').forEach(btn => {
+        const active = parseInt(btn.dataset.lead, 10) === lead;
+        btn.className = `alarm-lead-btn pressable py-1.5 rounded-xl text-[11px] font-bold border ${active ? 'bg-mist text-mistInk border-mist' : 'bg-card text-sub border-line/12'}`;
+      });
+    }
+
+    window.setAlarmLeadMins = function (mins) {
+      workspace.profile.alarmLeadMins = mins;
+      syncAlarmLeadUI();
+      persistWorkspace();
+      showToast(`Alarm reminder set to ${mins} mins before class`);
+    };
+
+    window.setAlarmEndDate = function (val) {
+      if (!val) return;
+      workspace.profile.alarmEndDate = val;
+      persistWorkspace();
+      showToast(`Alarms will end on ${val}`);
+    };
+
+    function getNextDateForWeekday(dayCode) {
+      const targetJsDay = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[dayCode] ?? 1;
+      const d = new Date();
+      const diff = (targetJsDay - d.getDay() + 7) % 7;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function parseTimeRangeTo24h(timeStr) {
+      const m = String(timeStr || '').match(/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+      if (!m) return { startH: 9, startMin: 0, endH: 9, endMin: 50 };
+      let sh = parseInt(m[1], 10), sm = parseInt(m[2], 10);
+      let eh = parseInt(m[3], 10), em = parseInt(m[4], 10);
+      const meridiem = (m[5] || '').toUpperCase();
+      if (meridiem === 'PM') {
+        if (eh < 12) eh += 12;
+        if (sh < 12 && sh <= eh - 12 + 1) sh += 12;
+      } else if (meridiem === 'AM') {
+        if (sh === 12) sh = 0;
+        if (eh === 12) eh = 0;
+      }
+      return { startH: sh, startMin: sm, endH: eh, endMin: em };
+    }
+
+    function formatIcsDateTime(d, h, min) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(h)}${pad(min)}00`;
+    }
+
+    window.exportAlarmsToCalendar = function () {
+      const dayToRrule = { Mon: 'MO', Tue: 'TU', Wed: 'WE', Thu: 'TH', Fri: 'FR', Sat: 'SA' };
+      const leadMins = workspace.profile.alarmLeadMins || 10;
+      const endDateStr = (workspace.profile.alarmEndDate || dateOffsetISO(120)).replace(/-/g, '');
+      // Floating local UNTIL (no 'Z') matches floating DTSTART for both Apple & Google Calendar
+      const rruleUntil = `;UNTIL=${endDateStr}T235959`;
+      const events = [];
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      DAYS.forEach(day => {
+        const slots = workspace.timetable[day] || [];
+        const baseDate = getNextDateForWeekday(day);
+        slots.forEach(slot => {
+          if (!slot.alarm) return;
+          const { startH, startMin, endH, endMin } = parseTimeRangeTo24h(slot.time);
+          const dtStart = formatIcsDateTime(baseDate, startH, startMin);
+          const dtEnd = formatIcsDateTime(baseDate, endH, endMin);
+          const uid = `${slot.id}-${day}@academic360.local`;
+
+          events.push([
+            'BEGIN:VEVENT',
+            `UID:${uid}`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART:${dtStart}`,
+            `DTEND:${dtEnd}`,
+            `RRULE:FREQ=WEEKLY;BYDAY=${dayToRrule[day]}${rruleUntil}`,
+            `SUMMARY:${slot.code} (${slot.type || 'Lecture'})`,
+            `LOCATION:Room ${slot.room || 'TBA'}`,
+            `DESCRIPTION:ACADEMIC360 Smart Class Alarm • Section ${workspace.profile.section} • Room ${slot.room || 'TBA'}`,
+            'BEGIN:VALARM',
+            `TRIGGER:-PT${leadMins}M`,
+            'ACTION:DISPLAY',
+            `DESCRIPTION:${slot.code} starts in ${leadMins} mins (Room ${slot.room || 'TBA'})`,
+            'END:VALARM',
+            'END:VEVENT'
+          ].join('\r\n'));
+        });
+      });
+
+      if (!events.length) {
+        showToast('Turn 🔔 ON for at least one class first');
+        return;
+      }
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Team GLITCH//ACADEMIC360//EN',
+        'CALSCALE:GREGORIAN',
+        'X-WR-CALNAME:ACADEMIC360 Classes',
+        ...events,
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ACADEMIC360_Alarms_${workspace.profile.section}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${events.length} class alarms (.ics)`);
+    };
+
+    // =========================================================================
+    // GEMINI AI INTEGRATION (PRIVATE KEY IN LOCALSTORAGE)
+    // =========================================================================
+    function getGeminiKey() { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; }
+    function getGeminiModel() { return localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash'; }
+
+    window.saveGeminiKey = function () {
+      const key = document.getElementById('gemini-key-input').value.trim();
+      const model = document.getElementById('gemini-model-select').value;
+      localStorage.setItem(GEMINI_KEY_STORAGE, key);
+      localStorage.setItem(GEMINI_MODEL_STORAGE, model);
+      showToast(key ? 'Gemini API Key saved privately' : 'Gemini API Key cleared');
+    };
+
+    async function callGemini(parts) {
+      const key = getGeminiKey();
+      if (!key) {
+        openModal('profile-modal');
+        throw new Error('Add your free Gemini API key in Settings first');
+      }
+      const model = getGeminiModel();
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err?.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return JSON.parse(text);
+    }
+
+    window.testGeminiConnection = async function () {
+      saveGeminiKey();
+      const statusEl = document.getElementById('ai-test-status');
+      statusEl.className = 'text-[11px] font-semibold text-sub';
+      statusEl.textContent = 'Testing connection...';
+      statusEl.classList.remove('hidden');
+      try {
+        await callGemini([{ text: 'Reply with JSON {"ok": true}' }]);
+        statusEl.className = 'text-[11px] font-bold text-mist';
+        statusEl.textContent = '✓ Connected! AI Import & AI Recovery are ready.';
+      } catch (err) {
+        statusEl.className = 'text-[11px] font-bold text-rose-500';
+        statusEl.textContent = '✕ ' + err.message;
+      }
+    };
+
+    window.handleTimetableImageUpload = function (e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64 = String(reader.result).split(',')[1];
+        document.getElementById('ai-import-loading').classList.remove('hidden');
+        document.getElementById('ai-import-preview').classList.add('hidden');
+        try {
+          const prompt = `Extract all college timetable classes from this screenshot. Return strictly JSON: {"classes": [{"day": "Mon|Tue|Wed|Thu|Fri|Sat", "time": "09:20-10:10 AM", "code": "CSE202", "room": "26-106"}]}.`;
+          const parsed = await callGemini([
+            { text: prompt },
+            { inlineData: { mimeType: file.type || 'image/png', data: base64 } }
+          ]);
+          const classes = Array.isArray(parsed?.classes) ? parsed.classes : [];
+          if (!classes.length) throw new Error('No classes detected in screenshot');
+          ui.parsedClassesPreview = classes;
+          document.getElementById('ai-import-count').textContent = `${classes.length} slots`;
+          document.getElementById('ai-import-list').innerHTML = classes.map(c => `
+            <div class="p-2.5 rounded-xl bg-app border border-line/10 flex items-center justify-between text-xs">
+              <div>
+                <span class="font-extrabold text-ink">${esc(c.code)}</span>
+                <span class="text-[10px] text-mist font-bold ml-1.5">${esc(c.day)}</span>
+                <p class="text-[10px] text-sub">${esc(c.time)} • R: ${esc(c.room || 'TBA')}</p>
+              </div>
+            </div>
+          `).join('');
+          document.getElementById('ai-import-preview').classList.remove('hidden');
+        } catch (err) {
+          showToast(err.message || 'Could not parse timetable');
+        } finally {
+          document.getElementById('ai-import-loading').classList.add('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.confirmImportedClasses = function () {
+      const list = ui.parsedClassesPreview || [];
+      if (!list.length) return;
+      list.forEach((c, idx) => {
+        const day = DAYS.includes(c.day) ? c.day : ui.selectedDay;
+        const code = String(c.code || 'COURSE').trim().toUpperCase();
+        const room = String(c.room || 'TBA').trim();
+        const time = String(c.time || '09:00-09:50 AM').trim();
+        workspace.timetable[day].push({
+          id: `imp_${Date.now()}_${idx}`,
+          time, code, room, type: 'Lecture', alarm: true
+        });
+        if (!getSubject(code)) {
+          workspace.subjects.push({
+            code, room, attended: 0, total: 0, examDate: dateOffsetISO(20),
+            topics: [{ id: 't_' + Date.now() + '_' + idx, title: 'Unit 1: Syllabus Overview', done: false }]
+          });
+        }
+      });
+      closeModal('ai-import-modal');
+      persistWorkspace();
+      showToast(`Imported ${list.length} classes!`);
+    };
+
+    window.generateAIRecoveryPlan = async function () {
+      if (ui.aiGeneratingRecovery) return;
+      ui.aiGeneratingRecovery = true;
+      render();
+      try {
+        const snapshot = {
+          threshold: workspace.profile.threshold,
+          currentCgpa: getCurrentCgpa().toFixed(2),
+          targetCgpa: workspace.cgpa.targetCgpa,
+          requiredSgpa: getRequiredSgpa().toFixed(2),
+          subjects: workspace.subjects.map(s => ({
+            code: s.code,
+            attendancePct: getSubjectPct(s),
+            classesNeededToRecover: getClassesToRecover(s),
+            syllabusPct: getSubjectSyllabusPct(s),
+            examInDays: getExamDaysLeft(s)
+          }))
+        };
+        const prompt = `You are ACADEMIC360's Academic Recovery Engine. Based on this student data: ${JSON.stringify(snapshot)}, create 4 concise, actionable recovery steps connecting attendance, syllabus, exams, and CGPA. Return strictly JSON: {"tasks": [{"title": "...", "impact": "...", "tag": "CODE • Category", "priority": "Critical|High|Medium"}]}`;
+        const parsed = await callGemini([{ text: prompt }]);
+        const tasks = (parsed?.tasks || []).map((t, idx) => ({
+          id: `ai_rec_${Date.now()}_${idx}`,
+          title: t.title || 'Review priority topic',
+          impact: t.impact || 'Improves academic standing',
+          tag: t.tag || 'AI • Plan',
+          priority: ['Critical', 'High', 'Medium'].includes(t.priority) ? t.priority : 'High',
+          done: false
+        }));
+        if (!tasks.length) throw new Error('Empty AI plan returned');
+        workspace.recoveryTasks = [...tasks, ...workspace.recoveryTasks.filter(t => t.done)];
+        persistWorkspace();
+        showToast(`Generated ${tasks.length} AI recovery steps`);
+      } catch (err) {
+        showToast(err.message || 'AI Plan failed');
+      } finally {
+        ui.aiGeneratingRecovery = false;
+        render();
+      }
+    };
+
+    // =========================================================================
+    // TIMETABLE & DAILY CHECK-IN ACTIONS
     // =========================================================================
     window.selectDay = function (day) {
       ui.selectedDay = day;
-      render(false);
+      render();
     };
 
-    window.toggleClassAlarm = function (day, slotId) {
+    window.openEditClassModal = function (day, slotId) {
       const slot = (workspace.timetable[day] || []).find(c => c.id === slotId);
       if (!slot) return;
-      slot.alarm = !slot.alarm;
-      persistWorkspace();
-      showToast(`${slot.code} alarm ${slot.alarm ? 'ON' : 'OFF'}`);
-    };
-
-    window.deleteTimetableSlot = function (day, slotId) {
-      workspace.timetable[day] = (workspace.timetable[day] || []).filter(c => c.id !== slotId);
-      persistWorkspace();
-      showToast('Class removed from timetable');
+      document.getElementById('cls-modal-title').textContent = `Edit ${slot.code}`;
+      document.getElementById('cls-submit-btn').textContent = 'Save Changes';
+      document.getElementById('cls-edit-id').value = slot.id;
+      document.getElementById('cls-edit-orig-day').value = day;
+      document.getElementById('cls-day').value = day;
+      document.getElementById('cls-code').value = slot.code;
+      document.getElementById('cls-time').value = slot.time;
+      document.getElementById('cls-room').value = slot.room;
+      const el = document.getElementById('add-class-modal');
+      if (el) {
+        el.classList.remove('closed');
+        el.classList.add('open');
+      }
     };
 
     window.handleAddClass = function (e) {
       e.preventDefault();
+      const editId = document.getElementById('cls-edit-id').value;
+      const origDay = document.getElementById('cls-edit-orig-day').value;
       const day = document.getElementById('cls-day').value;
       const code = document.getElementById('cls-code').value.trim().toUpperCase();
       const time = document.getElementById('cls-time').value.trim();
       const room = document.getElementById('cls-room').value.trim();
 
       if (!workspace.timetable[day]) workspace.timetable[day] = [];
-      workspace.timetable[day].push({
-        id: 'cls_' + Date.now(),
-        time, code, room, type: 'Lecture', alarm: true
-      });
+
+      if (editId && origDay) {
+        const origList = workspace.timetable[origDay] || [];
+        const existingIdx = origList.findIndex(c => c.id === editId);
+        const existing = existingIdx !== -1 ? origList[existingIdx] : null;
+        const updatedSlot = {
+          id: editId,
+          time,
+          code,
+          room,
+          type: existing?.type || 'Lecture',
+          alarm: existing ? existing.alarm : true
+        };
+        if (origDay === day && existingIdx !== -1) {
+          // Preserve exact time-slot position on the same day
+          origList[existingIdx] = updatedSlot;
+        } else {
+          workspace.timetable[origDay] = origList.filter(c => c.id !== editId);
+          workspace.timetable[day].push(updatedSlot);
+        }
+      } else {
+        workspace.timetable[day].push({
+          id: 'cls_' + Date.now(),
+          time, code, room, type: 'Lecture', alarm: true
+        });
+      }
 
       if (!getSubject(code)) {
         workspace.subjects.push({
-          code, room, attended: 0, total: 0, examDays: 20,
+          code, room, attended: 0, total: 0, examDate: dateOffsetISO(20),
           topics: [{ id: 't_' + Date.now(), title: 'Unit 1: Core Concepts', done: false }]
         });
       }
@@ -1247,13 +1418,33 @@
       closeModal('add-class-modal');
       ui.selectedDay = day;
       persistWorkspace();
-      showToast(`Added ${code} to ${DAY_FULL[day]}`);
+      showToast(editId ? `Updated ${code} (${DAY_FULL[day]})` : `Added ${code} to ${DAY_FULL[day]}`);
+    };
+
+    window.toggleClassAlarm = function (day, slotId) {
+      const slot = (workspace.timetable[day] || []).find(c => c.id === slotId);
+      if (!slot) return;
+      slot.alarm = !slot.alarm;
+      persistWorkspace();
+      showToast(slot.alarm ? `🔔 Alarm ON for ${slot.code}` : `🔕 Alarm OFF for ${slot.code}`);
+    };
+
+    window.deleteTimetableSlot = function (day, slotId) {
+      const list = workspace.timetable[day] || [];
+      const idx = list.findIndex(c => c.id === slotId);
+      if (idx === -1) return;
+      const [removed] = list.splice(idx, 1);
+      persistWorkspace();
+      showToast(`Removed ${removed.code}`, () => {
+        workspace.timetable[day].splice(idx, 0, removed);
+        persistWorkspace();
+      });
     };
 
     window.oneTapCheckIn = function (day, slotId, status) {
       const slot = (workspace.timetable[day] || []).find(c => c.id === slotId);
       if (!slot) return;
-      const key = `${day}_${slotId}`;
+      const key = `${getWeekDateISO(day)}_${slotId}`;
       const prevStatus = workspace.dailyCheckins[key] || null;
       if (prevStatus === status) return;
 
@@ -1261,11 +1452,13 @@
       const prevAtt = sub ? sub.attended : 0;
       const prevTot = sub ? sub.total : 0;
 
-      if (sub && prevStatus === 'present') { sub.attended = Math.max(0, sub.attended - 1); sub.total = Math.max(0, sub.total - 1); }
-      if (sub && prevStatus === 'absent')  { sub.total = Math.max(0, sub.total - 1); }
+      if (sub) {
+        if (prevStatus === 'present') { sub.attended = Math.max(0, sub.attended - 1); sub.total = Math.max(0, sub.total - 1); }
+        else if (prevStatus === 'absent') { sub.total = Math.max(0, sub.total - 1); }
 
-      if (sub && status === 'present') { sub.attended += 1; sub.total += 1; }
-      if (sub && status === 'absent')  { sub.total += 1; }
+        if (status === 'present') { sub.attended += 1; sub.total += 1; }
+        else if (status === 'absent') { sub.total += 1; }
+      }
 
       workspace.dailyCheckins[key] = status;
       persistWorkspace();
@@ -1280,254 +1473,105 @@
     };
 
     // =========================================================================
-    // AI FEATURE 1: GEMINI TIMETABLE SCREENSHOT IMPORT
+    // RECOVERY ENGINE ACTIONS
     // =========================================================================
-    window.triggerTimetableUpload = function () {
-      if (!getGeminiKey()) {
-        promptForApiKey('AI Timetable Import');
-        return;
-      }
-      document.getElementById('timetable-file-input').value = '';
-      document.getElementById('timetable-file-input').click();
-    };
-
-    window.handleTimetableImageSelected = async function (event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-
-      openModal('ai-import-modal');
-      const body = document.getElementById('ai-import-body');
-      body.innerHTML = `
-        <div class="py-10 flex flex-col items-center justify-center text-center space-y-3">
-          <div class="w-10 h-10 rounded-full border-2 border-mist border-t-transparent spinner"></div>
-          <p class="text-xs font-bold text-ink">Analyzing Timetable with Gemini Vision...</p>
-          <p class="text-[11px] text-sub">Extracting days, timings, course codes & room numbers.</p>
-        </div>
-      `;
-
-      try {
-        const base64 = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result.split(',')[1]);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-
-        const payload = {
-          contents: [{
-            role: 'user',
-            parts: [
-              { text: "Extract all college timetable classes from this screenshot. Return a JSON array of objects with fields: day (one of Mon, Tue, Wed, Thu, Fri, Sat), time (e.g. '09:20-10:10 AM'), code (course code like 'CSE202'), room (like '26-106'), section (like 'K4P25ZX' or empty string), type (e.g. 'Lecture' or 'Lab')." },
-              { inlineData: { mimeType: file.type || 'image/png', data: base64 } }
-            ]
-          }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "ARRAY",
-              items: {
-                type: "OBJECT",
-                properties: {
-                  day: { type: "STRING" },
-                  time: { type: "STRING" },
-                  code: { type: "STRING" },
-                  room: { type: "STRING" },
-                  section: { type: "STRING" },
-                  type: { type: "STRING" }
-                },
-                required: ["day", "time", "code", "room"]
-              }
-            }
-          }
-        };
-
-        const result = await callGeminiWithBackoff(payload);
-        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        const parsed = JSON.parse(text || '[]');
-        ui.parsedClassesPreview = parsed;
-
-        if (!parsed.length) {
-          body.innerHTML = `<p class="text-xs text-rose-600 dark:text-rose-300 text-center py-6">No timetable classes detected. Try a clearer screenshot.</p>`;
-          return;
-        }
-
-        body.innerHTML = `
-          <p class="text-xs text-sub">Found <strong class="text-mist">${parsed.length} classes</strong>. Review & import into your timetable:</p>
-          <div class="space-y-2">
-            ${parsed.map(c => `
-              <div class="p-3 rounded-xl bg-app border border-line/12 flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-extrabold text-ink">${c.code} <span class="text-mist font-semibold">• ${c.day}</span></p>
-                  <p class="text-[11px] text-sub">${c.time} • R: ${c.room || 'TBA'}</p>
-                </div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-mist/15 text-mist">${c.type || 'Lecture'}</span>
-              </div>
-            `).join('')}
-          </div>
-          <div class="flex gap-2 pt-2">
-            <button onclick="closeModal('ai-import-modal')" class="pressable flex-1 py-2.5 rounded-xl bg-elevated text-sub text-xs font-bold">Cancel</button>
-            <button onclick="confirmAIImport()" class="pressable flex-1 py-2.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md">Import</button>
-          </div>
-        `;
-      } catch (err) {
-        console.error('AI Import Error:', err);
-        body.innerHTML = `
-          <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-center space-y-2">
-            <p class="text-xs font-bold text-rose-600 dark:text-rose-300">Could not parse screenshot</p>
-            <p class="text-[11px] text-sub">Please check your API key or connection and try again.</p>
-          </div>
-        `;
-      }
-    };
-
-    window.confirmAIImport = function () {
-      const list = ui.parsedClassesPreview || [];
-      list.forEach((item, idx) => {
-        const day = DAYS.includes(item.day) ? item.day : ui.selectedDay;
-        const code = (item.code || 'COURSE').toUpperCase();
-        const room = item.room || 'TBA';
-        if (!workspace.timetable[day]) workspace.timetable[day] = [];
-        workspace.timetable[day].push({
-          id: 'ai_' + Date.now() + '_' + idx,
-          time: item.time || '09:00-10:00 AM',
-          code,
-          room,
-          type: item.type || 'Lecture',
-          alarm: true
-        });
-        if (!getSubject(code)) {
-          workspace.subjects.push({
-            code, room, attended: 0, total: 0, examDays: 20,
-            topics: [{ id: 't_' + Date.now() + '_' + idx, title: 'Unit 1: Syllabus Overview', done: false }]
-          });
-        }
-      });
-      if (list[0] && DAYS.includes(list[0].day)) ui.selectedDay = list[0].day;
-      closeModal('ai-import-modal');
-      persistWorkspace();
-      showToast(`Imported ${list.length} classes!`);
-    };
-
-    // =========================================================================
-    // AI FEATURE 2: GEMINI RECOVERY PLAN GENERATOR
-    // =========================================================================
-    window.generateAIRecoveryPlan = async function () {
-      if (!getGeminiKey()) {
-        promptForApiKey('AI Recovery Plan Generator');
-        return;
-      }
-      if (ui.aiGeneratingRecovery) return;
-      ui.aiGeneratingRecovery = true;
-      render(false);
-
-      try {
-        const summary = {
-          student: workspace.profile.name,
-          thresholdPct: workspace.profile.threshold,
-          currentCgpa: getCurrentCgpa(),
-          targetCgpa: workspace.cgpa.targetCgpa,
-          requiredSgpa: getRequiredSgpa(),
-          subjects: workspace.subjects.map(s => ({
-            code: s.code,
-            attendancePct: getSubjectPct(s),
-            classesNeededToRecover: getClassesToRecover(s),
-            syllabusPct: getSubjectSyllabusPct(s),
-            examInDays: s.examDays
-          }))
-        };
-
-        const payload = {
-          systemInstruction: {
-            parts: [{ text: "You are ACADEMIC360's Academic Recovery Engine. Analyze the student's live attendance, syllabus completion, exam countdowns, and CGPA goal. Generate 4 concise, high-impact, prioritized recovery tasks for this week." }]
-          },
-          contents: [{
-            parts: [{ text: `Student Academic Snapshot: ${JSON.stringify(summary)}` }]
-          }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "ARRAY",
-              items: {
-                type: "OBJECT",
-                properties: {
-                  title: { type: "STRING" },
-                  impact: { type: "STRING" },
-                  tag: { type: "STRING" },
-                  priority: { type: "STRING", enum: ["Critical", "High", "Medium"] }
-                },
-                required: ["title", "impact", "tag", "priority"]
-              }
-            }
-          }
-        };
-
-        const result = await callGeminiWithBackoff(payload);
-        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        const tasks = JSON.parse(text || '[]');
-
-        if (tasks.length) {
-          const formatted = tasks.map((t, i) => ({
-            id: 'ai_rec_' + Date.now() + '_' + i,
-            title: t.title,
-            impact: t.impact,
-            tag: t.tag,
-            priority: t.priority || 'High',
-            done: false
-          }));
-          workspace.recoveryTasks = [...formatted, ...workspace.recoveryTasks.filter(t => t.done)];
-          persistWorkspace();
-          showToast('AI Recovery Plan generated!');
-        }
-      } catch (err) {
-        console.error('AI Recovery Error:', err);
-        showToast('AI Recovery failed — check key');
-      } finally {
-        ui.aiGeneratingRecovery = false;
-        render(false);
-      }
-    };
-
     window.toggleRecoveryTask = function (id) {
-      const t = workspace.recoveryTasks.find(x => x.id === id);
-      if (!t) return;
-      t.done = !t.done;
+      const task = workspace.recoveryTasks.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
       persistWorkspace();
-      showToast(t.done ? 'Recovery step completed!' : 'Marked pending');
     };
 
     window.deleteRecoveryTask = function (id) {
-      workspace.recoveryTasks = workspace.recoveryTasks.filter(x => x.id !== id);
+      const idx = workspace.recoveryTasks.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const [removed] = workspace.recoveryTasks.splice(idx, 1);
       persistWorkspace();
-    };
-
-    // =========================================================================
-    // ATTENDANCE GUARDIAN CRUD & LOGGING
-    // =========================================================================
-    window.logAttendance = function (code, type) {
-      const sub = getSubject(code);
-      if (!sub) return;
-      const prevAtt = sub.attended;
-      const prevTot = sub.total;
-
-      if (type === 'present' || type === 'duty') {
-        sub.attended += 1;
-        sub.total += 1;
-      } else if (type === 'absent') {
-        sub.total += 1;
-      } else if (type === 'cancelled') {
-        showToast(`${code} marked Cancelled (no change)`);
-        return;
-      }
-
-      persistWorkspace();
-      const label = type === 'present' ? 'Present' : type === 'duty' ? 'Duty Leave' : 'Absent';
-      showToast(`${code}: ${label} → ${getSubjectPct(sub)}%`, () => {
-        sub.attended = prevAtt;
-        sub.total = prevTot;
+      showToast('Step removed', () => {
+        workspace.recoveryTasks.splice(idx, 0, removed);
         persistWorkspace();
       });
     };
 
+    window.generateSmartRuleRecoveryPlan = function () {
+      const thPct = workspace.profile.threshold;
+      const tasks = [];
+
+      workspace.subjects
+        .filter(s => getSubjectPct(s) < thPct)
+        .sort((a, b) => getSubjectPct(a) - getSubjectPct(b))
+        .forEach((sub, idx) => {
+          const needed = getClassesToRecover(sub);
+          tasks.push({
+            id: `rule_att_${Date.now()}_${idx}`,
+            title: `Attend next ${needed} ${sub.code} class${needed > 1 ? 'es' : ''} in Room ${sub.room}`,
+            impact: `Recovers ${sub.code} from ${getSubjectPct(sub)}% → ${thPct}% safe zone`,
+            tag: `${sub.code} • Attendance`,
+            priority: 'Critical',
+            done: false
+          });
+        });
+
+      workspace.subjects
+        .filter(s => (s.topics || []).some(t => !t.done))
+        .sort((a, b) => getExamDaysLeft(a) - getExamDaysLeft(b))
+        .slice(0, 2)
+        .forEach((sub, idx) => {
+          const nextTopic = sub.topics.find(t => !t.done);
+          const days = getExamDaysLeft(sub);
+          tasks.push({
+            id: `rule_syl_${Date.now()}_${idx}`,
+            title: `Complete ${sub.code}: ${nextTopic.title}`,
+            impact: `Exam in ${days} day${days === 1 ? '' : 's'} • Syllabus at ${getSubjectSyllabusPct(sub)}%`,
+            tag: `${sub.code} • Syllabus`,
+            priority: days <= 14 ? 'High' : 'Medium',
+            done: false
+          });
+        });
+
+      const req = getRequiredSgpa();
+      if (workspace.cgpa.semesters.length && req >= 8.5) {
+        tasks.push({
+          id: `rule_cgpa_${Date.now()}`,
+          title: `Solve 2 PYQ sets for upcoming exams to stay on ${req.toFixed(2)} SGPA pace`,
+          impact: `Protects your ${workspace.cgpa.targetCgpa.toFixed(2)} target CGPA`,
+          tag: 'CGPA • Exam Prep',
+          priority: req > 9.2 ? 'Critical' : 'High',
+          done: false
+        });
+      }
+
+      if (!tasks.length) {
+        showToast('All courses look healthy — no urgent recovery needed!');
+        return;
+      }
+
+      workspace.recoveryTasks = [...tasks, ...workspace.recoveryTasks.filter(t => t.done)];
+      persistWorkspace();
+      showToast(`Generated ${tasks.length} smart recovery step${tasks.length > 1 ? 's' : ''}`);
+    };
+
+    window.handleAddRecoveryTask = function (e) {
+      e.preventDefault();
+      const input = document.getElementById('manual-recovery-input');
+      const title = input.value.trim();
+      if (!title) return;
+      workspace.recoveryTasks.unshift({
+        id: 'man_rec_' + Date.now(),
+        title,
+        impact: 'Personal recovery target',
+        tag: 'Custom • Plan',
+        priority: 'High',
+        done: false
+      });
+      input.value = '';
+      persistWorkspace();
+      showToast('Recovery step added');
+    };
+
+    // =========================================================================
+    // SUBJECT & ATTENDANCE ACTIONS
+    // =========================================================================
     window.openSubjectModal = function (editCode = null) {
       const sub = editCode ? getSubject(editCode) : null;
       document.getElementById('sub-modal-title').textContent = sub ? `Edit ${sub.code}` : 'Add Subject';
@@ -1536,7 +1580,7 @@
       document.getElementById('sub-room').value = sub ? sub.room : '';
       document.getElementById('sub-att').value = sub ? sub.attended : 0;
       document.getElementById('sub-tot').value = sub ? sub.total : 0;
-      document.getElementById('sub-days').value = sub ? sub.examDays : 15;
+      document.getElementById('sub-exam-date').value = sub ? (sub.examDate || dateOffsetISO(15)) : dateOffsetISO(15);
       openModal('subject-modal');
     };
 
@@ -1547,16 +1591,37 @@
       const room = document.getElementById('sub-room').value.trim();
       const attended = parseInt(document.getElementById('sub-att').value, 10) || 0;
       const total = Math.max(attended, parseInt(document.getElementById('sub-tot').value, 10) || 0);
-      const examDays = parseInt(document.getElementById('sub-days').value, 10) || 15;
+      const examDate = document.getElementById('sub-exam-date').value || dateOffsetISO(15);
+
+      // Block duplicate course codes
+      const conflict = getSubject(code);
+      if (conflict && conflict.code.toUpperCase() !== orig.toUpperCase()) {
+        showToast(`${code} already exists — use a unique course code`);
+        return;
+      }
 
       if (orig) {
         const sub = getSubject(orig);
         if (sub) {
-          sub.code = code; sub.room = room; sub.attended = attended; sub.total = total; sub.examDays = examDays;
+          sub.code = code; sub.room = room; sub.attended = attended; sub.total = total; sub.examDate = examDate;
+          if (orig.toUpperCase() !== code) {
+            DAYS.forEach(d => {
+              (workspace.timetable[d] || []).forEach(slot => {
+                if (slot.code.toUpperCase() === orig.toUpperCase()) slot.code = code;
+              });
+            });
+            (workspace.connectPosts || []).forEach(p => {
+              if (p.course.toUpperCase() === orig.toUpperCase()) p.course = code;
+            });
+            if (ui.openAccordions[orig]) {
+              ui.openAccordions[code] = true;
+              delete ui.openAccordions[orig];
+            }
+          }
         }
       } else {
         workspace.subjects.push({
-          code, room, attended, total, examDays,
+          code, room, attended, total, examDate,
           topics: [{ id: 't_' + Date.now(), title: 'Unit 1: Core Concepts', done: false }]
         });
       }
@@ -1566,14 +1631,40 @@
     };
 
     window.deleteSubject = function (code) {
+      const snapshot = JSON.parse(JSON.stringify(workspace));
       workspace.subjects = workspace.subjects.filter(s => s.code !== code);
+      DAYS.forEach(d => {
+        workspace.timetable[d] = (workspace.timetable[d] || []).filter(slot => slot.code.toUpperCase() !== code.toUpperCase());
+      });
       persistWorkspace();
-      showToast(`${code} removed`);
+      showToast(`${code} & its timetable slots removed`, () => {
+        workspace = snapshot;
+        persistWorkspace();
+      });
+    };
+
+    window.logAttendance = function (code, type) {
+      const sub = getSubject(code);
+      if (!sub) return;
+      const prevAtt = sub.attended, prevTot = sub.total;
+      if (type === 'present' || type === 'duty') { sub.attended += 1; sub.total += 1; }
+      else if (type === 'absent') { sub.total += 1; }
+      persistWorkspace();
+      const labels = { present: 'Present', absent: 'Absent', duty: 'Duty Leave', cancelled: 'Cancelled' };
+      showToast(`${code}: ${labels[type]} (${getSubjectPct(sub)}%)`, () => {
+        sub.attended = prevAtt; sub.total = prevTot;
+        persistWorkspace();
+      });
     };
 
     // =========================================================================
-    // EXAM HUB & CGPA ACTIONS
+    // EXAM HUB & ACADEMIC CONNECT ACTIONS
     // =========================================================================
+    window.setExamSubTab = function (tab) {
+      ui.examSubTab = tab;
+      render();
+    };
+
     window.toggleAccordion = function (code) {
       ui.openAccordions[code] = !ui.openAccordions[code];
       const body = document.getElementById(`acc-body-${code}`);
@@ -1581,13 +1672,14 @@
       if (body && chev) {
         body.classList.toggle('open', ui.openAccordions[code]);
         chev.classList.toggle('open', ui.openAccordions[code]);
+      } else {
+        render();
       }
     };
 
     window.toggleTopic = function (code, topicId) {
       const sub = getSubject(code);
-      if (!sub) return;
-      const t = sub.topics.find(x => x.id === topicId);
+      const t = sub?.topics?.find(x => x.id === topicId);
       if (!t) return;
       t.done = !t.done;
       persistWorkspace();
@@ -1606,34 +1698,69 @@
       showToast(`Topic added to ${code}`);
     };
 
+    window.deleteTopic = function (code, topicId) {
+      const sub = getSubject(code);
+      if (!sub) return;
+      const idx = sub.topics.findIndex(t => t.id === topicId);
+      if (idx === -1) return;
+      const [removed] = sub.topics.splice(idx, 1);
+      persistWorkspace();
+      showToast('Topic deleted', () => {
+        sub.topics.splice(idx, 0, removed);
+        persistWorkspace();
+      });
+    };
+
     window.updateExamDays = function (code, delta) {
       const sub = getSubject(code);
       if (!sub) return;
-      sub.examDays = Math.max(1, (sub.examDays || 10) + delta);
+      const nextDays = Math.max(0, getExamDaysLeft(sub) + delta);
+      sub.examDate = dateOffsetISO(nextDays);
       persistWorkspace();
-    };
-
-    window.setExamSubTab = function (tab) {
-      ui.examSubTab = tab;
-      render(false);
     };
 
     window.addConnectPost = function (e) {
       e.preventDefault();
       const course = document.getElementById('connect-course').value;
-      const qInput = document.getElementById('connect-question');
-      const question = qInput.value.trim();
+      const qEl = document.getElementById('connect-question');
+      const question = qEl.value.trim();
       if (!question) return;
       workspace.connectPosts.unshift({
-        id: 'cp_' + Date.now(),
+        id: 'post_' + Date.now(),
         author: workspace.profile.name,
         course,
-        question,
-        time: 'Just now'
+        time: 'Just now',
+        question
       });
-      qInput.value = '';
+      qEl.value = '';
       persistWorkspace();
-      showToast('Posted to Academic Connect!');
+      showToast('Saved to Academic Connect');
+    };
+
+    // =========================================================================
+    // CGPA TRACKER ACTIONS
+    // =========================================================================
+    window.updateSemesterSgpa = function (idx, val) {
+      const num = Math.min(10, Math.max(0, parseFloat(val) || 0));
+      workspace.cgpa.semesters[idx] = num;
+      persistWorkspace();
+    };
+
+    window.addSemester = function () {
+      if (workspace.cgpa.semesters.length >= 10) return;
+      workspace.cgpa.semesters.push(8.0);
+      persistWorkspace();
+      showToast(`Added Sem ${workspace.cgpa.semesters.length}`);
+    };
+
+    window.removeLastSemester = function () {
+      if (!workspace.cgpa.semesters.length) return;
+      const removed = workspace.cgpa.semesters.pop();
+      persistWorkspace();
+      showToast(`Removed Sem ${workspace.cgpa.semesters.length + 1}`, () => {
+        workspace.cgpa.semesters.push(removed);
+        persistWorkspace();
+      });
     };
 
     window.updateRemainingSems = function (n) {
@@ -1643,60 +1770,85 @@
 
     window.updateTargetCgpa = function (val) {
       workspace.cgpa.targetCgpa = parseFloat(val) || 8.5;
-      persistWorkspace();
-    };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace)); } catch (_) {}
 
-    window.updateSemesterSgpa = function (idx, val) {
-      const num = Math.min(10, Math.max(0, parseFloat(val) || 0));
-      workspace.cgpa.semesters[idx].sgpa = num;
-      persistWorkspace();
-    };
+      const req = getRequiredSgpa();
+      const feas = getCgpaFeasibility(req);
+      const targetEl = document.getElementById('cgpa-target-val');
+      const reqEl = document.getElementById('cgpa-req-val');
+      const badgeEl = document.getElementById('cgpa-feas-badge');
+      const noteEl = document.getElementById('cgpa-feas-note');
 
-    window.addSemester = function () {
-      const next = workspace.cgpa.semesters.length + 1;
-      workspace.cgpa.semesters.push({ label: `Sem ${next}`, sgpa: 8.0 });
-      persistWorkspace();
-      showToast(`Added Sem ${next}`);
-    };
-
-    window.removeSemester = function () {
-      if (!workspace.cgpa.semesters.length) return;
-      const removed = workspace.cgpa.semesters.pop();
-      persistWorkspace();
-      showToast(`Removed ${removed.label}`, () => {
-        workspace.cgpa.semesters.push(removed);
-        persistWorkspace();
-      });
+      if (targetEl) targetEl.textContent = workspace.cgpa.targetCgpa.toFixed(2);
+      if (reqEl) {
+        reqEl.className = `text-2xl font-extrabold ${req > 10 ? 'text-rose-500 dark:text-rose-400' : 'text-ink'}`;
+        reqEl.innerHTML = `${req > 10 ? '> 10.00' : req.toFixed(2)} <span class="text-xs font-medium text-sub">SGPA</span>`;
+      }
+      if (badgeEl) {
+        badgeEl.className = `text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${feas.cls}`;
+        badgeEl.textContent = feas.label;
+      }
+      if (noteEl) noteEl.textContent = feas.note;
     };
 
     // =========================================================================
-    // VIEW 1: HOME DASHBOARD & TIMETABLE
+    // NAVIGATION & SLIDING PILLS
+    // =========================================================================
+    window.switchTab = function (tab) {
+      if (tab === ui.activeTab) return;
+      ui.slideDir = TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(ui.activeTab) ? 'right' : 'left';
+      ui.activeTab = tab;
+      document.getElementById('main-content').scrollTop = 0;
+      render();
+    };
+
+    function updateNavPill() {
+      const pill = document.getElementById('nav-active-pill');
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${ui.activeTab}"]`);
+      if (!pill || !activeBtn) return;
+      pill.style.width = `${activeBtn.offsetWidth}px`;
+      pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === ui.activeTab;
+        btn.classList.toggle('text-mist', active);
+        btn.classList.toggle('text-sub', !active);
+      });
+    }
+
+    function updateDayPill() {
+      const pill = document.getElementById('day-active-pill');
+      const activeBtn = document.querySelector(`.day-btn[data-day="${ui.selectedDay}"]`);
+      if (!pill || !activeBtn) return;
+      pill.style.width = `${activeBtn.offsetWidth}px`;
+      pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    }
+
+    // =========================================================================
+    // VIEW 1: HOME DASHBOARD
     // =========================================================================
     function renderHome() {
       const thPct = workspace.profile.threshold;
       const lowSubs = workspace.subjects.filter(s => getSubjectPct(s) < thPct);
       const pendingTasks = workspace.recoveryTasks.filter(t => !t.done).length;
-      const hasRisk = lowSubs.length > 0 || pendingTasks > 0;
       const daySlots = workspace.timetable[ui.selectedDay] || [];
+      const currentCgpa = getCurrentCgpa();
 
       return `
-        <div class="space-y-5">
+        <div class="space-y-4">
           <!-- Academic Recovery Hero Card -->
-          <div onclick="switchTab('recovery')" class="pressable theme-card cursor-pointer p-4 rounded-3xl border ${hasRisk ? 'bg-gradient-to-br from-rose-500/10 via-card to-mist/10 border-rose-500/30 glow-alert' : 'bg-gradient-to-br from-mist/15 via-card to-emerald-500/10 border-mist/35 glow-safe'} space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${hasRisk ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300' : 'bg-mist/20 text-mist'}">
-                  ${hasRisk ? 'Action Needed' : 'All Clear'}
-                </span>
-                <span class="text-[10px] font-bold text-sub">Recovery Engine</span>
-              </div>
-              <span class="text-xs font-extrabold text-mist">Open →</span>
+          <div onclick="switchTab('recovery')" class="pressable theme-card glow-brand p-4 rounded-3xl bg-gradient-to-br from-card to-elevated border border-mist/35 space-y-3 cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-mist flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-mist animate-pulse"></span>
+                Academic Recovery Engine
+              </span>
+              <span class="text-[11px] font-bold text-mist">Open Plan →</span>
             </div>
-
             <div>
               <h2 class="text-base font-extrabold text-ink">
                 ${lowSubs.length
-                  ? `${lowSubs.map(s => s.code).join(' & ')} below ${thPct}%`
+                  ? `${lowSubs.map(s => esc(s.code)).join(' & ')} below ${thPct}%`
                   : 'Attendance is in the safe zone!'}
               </h2>
               <p class="text-xs text-sub mt-1 leading-relaxed">
@@ -1708,28 +1860,31 @@
           <!-- Quick Stats Row -->
           <div class="grid grid-cols-3 gap-2.5">
             <button onclick="switchTab('attendance')" class="pressable theme-card p-3 rounded-2xl bg-card border border-line/12 text-left">
-              <p class="text-[10px] font-semibold text-sub">Attendance</p>
-              <p class="text-lg font-extrabold ${getOverallAttendance() >= thPct ? 'text-mist' : 'text-rose-500 dark:text-rose-400'} mt-0.5">${getOverallAttendance()}%</p>
+              <span class="text-[10px] font-semibold text-sub block">Attendance</span>
+              <span class="text-lg font-extrabold ${getOverallAttendancePct() < thPct ? 'text-rose-500' : 'text-mist'}">${getOverallAttendancePct()}%</span>
             </button>
             <button onclick="switchTab('exam')" class="pressable theme-card p-3 rounded-2xl bg-card border border-line/12 text-left">
-              <p class="text-[10px] font-semibold text-sub">Syllabus</p>
-              <p class="text-lg font-extrabold text-mist mt-0.5">${getOverallSyllabusPct()}%</p>
+              <span class="text-[10px] font-semibold text-sub block">Syllabus</span>
+              <span class="text-lg font-extrabold text-ink">${getOverallSyllabusPct()}%</span>
             </button>
             <button onclick="switchTab('cgpa')" class="pressable theme-card p-3 rounded-2xl bg-card border border-line/12 text-left">
-              <p class="text-[10px] font-semibold text-sub">CGPA</p>
-              <p class="text-lg font-extrabold text-ink mt-0.5">${getCurrentCgpa().toFixed(2)}</p>
+              <span class="text-[10px] font-semibold text-sub block">CGPA</span>
+              <span class="text-lg font-extrabold text-ink">${currentCgpa ? currentCgpa.toFixed(2) : '—'}</span>
             </button>
           </div>
 
-          <!-- Timetable Header & Quick Actions -->
+          <!-- Timetable & One-Tap Check-In -->
           <section class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-extrabold text-ink">${DAY_FULL[ui.selectedDay]} Schedule</h3>
-                <p class="text-[11px] text-sub">Section ${workspace.profile.section} • G:${workspace.profile.group}</p>
+                <p class="text-[11px] text-sub">Section ${esc(workspace.profile.section)} • G:${esc(workspace.profile.group)}</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="triggerTimetableUpload()" class="pressable px-2.5 py-1.5 rounded-xl bg-mist/15 border border-mist/35 text-mist text-[11px] font-bold">
+                <button onclick="exportAlarmsToCalendar()" title="Sync Alarms to Phone Calendar (.ics)" class="pressable px-2.5 py-1.5 rounded-xl bg-card border border-line/15 text-ink text-[11px] font-bold theme-card">
+                  🔔 Sync
+                </button>
+                <button onclick="openModal('ai-import-modal')" class="pressable px-2.5 py-1.5 rounded-xl bg-mist/15 border border-mist/30 text-mist text-[11px] font-bold">
                   ✨ Import
                 </button>
                 <button onclick="openModal('add-class-modal')" class="pressable px-2.5 py-1.5 rounded-xl bg-mist text-mistInk text-[11px] font-extrabold">
@@ -1739,59 +1894,60 @@
             </div>
 
             <!-- Sliding Day Switcher -->
-            <div id="day-switcher" class="theme-card relative grid grid-cols-6 p-1 rounded-2xl bg-card border border-line/12">
-              <div id="day-pill" class="sliding-pill absolute top-1 bottom-1 left-1 rounded-xl bg-mist pointer-events-none"></div>
+            <div class="relative grid grid-cols-6 bg-card border border-line/12 rounded-2xl p-1 theme-card">
+              <div id="day-active-pill" class="absolute top-1 bottom-1 left-0 rounded-xl bg-mist pointer-events-none"></div>
               ${DAYS.map(d => `
-                <button data-pill-item onclick="selectDay('${d}')" class="relative z-10 py-1.5 text-[11px] font-bold rounded-xl transition-colors ${ui.selectedDay === d ? 'text-mistInk' : 'text-sub'}">
+                <button onclick="selectDay('${d}')" data-day="${d}" class="day-btn pressable relative z-10 py-1.5 rounded-xl text-[11px] font-extrabold ${ui.selectedDay === d ? 'text-mistInk' : 'text-sub'}">
                   ${d}
                 </button>
               `).join('')}
             </div>
 
-            <!-- Class Cards with One-Tap Check-In -->
+            <!-- Class Slots -->
             <div class="space-y-2.5">
               ${daySlots.length ? daySlots.map(slot => {
                 const sub = getSubject(slot.code);
                 const pct = sub ? getSubjectPct(sub) : 100;
                 const isLow = pct < thPct;
-                const checkStatus = workspace.dailyCheckins[`${ui.selectedDay}_${slot.id}`];
+                const checkStatus = workspace.dailyCheckins[`${getWeekDateISO(ui.selectedDay)}_${slot.id}`];
 
                 return `
                   <div class="theme-card p-3.5 rounded-2xl bg-card border ${isLow ? 'border-rose-500/35' : 'border-line/12'} space-y-2.5">
                     <div class="flex items-start justify-between gap-2">
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                          <span class="text-xs font-extrabold text-ink">${slot.code}</span>
+                          <span class="text-xs font-extrabold text-ink">${esc(slot.code)}</span>
                           <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isLow ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300' : 'bg-mist/15 text-mist'}">${pct}%</span>
                         </div>
-                        <p class="text-[11px] text-sub mt-0.5">${slot.time} • R: ${slot.room}</p>
+                        <p class="text-[11px] text-sub mt-0.5">${esc(slot.time)} • R: ${esc(slot.room)}</p>
                       </div>
                       <div class="flex items-center gap-1.5">
                         <button onclick="toggleClassAlarm('${ui.selectedDay}', '${slot.id}')" title="Toggle Smart Alarm" class="pressable px-2 py-1 rounded-lg text-[10px] font-bold border ${slot.alarm ? 'bg-mist/15 border-mist/35 text-mist' : 'bg-elevated border-line/12 text-muted'}">
                           ${slot.alarm ? '🔔 ON' : '🔕 OFF'}
                         </button>
+                        <button onclick="openEditClassModal('${ui.selectedDay}', '${slot.id}')" title="Edit slot" class="pressable px-1.5 py-1 rounded-lg text-[10px] font-bold text-sub hover:text-mist">Edit</button>
                         <button onclick="deleteTimetableSlot('${ui.selectedDay}', '${slot.id}')" title="Delete slot" class="pressable p-1 rounded-lg text-muted hover:text-rose-500 text-xs">✕</button>
                       </div>
                     </div>
 
-                    <!-- One-Tap Check-In Row -->
-                    <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-line/10">
-                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'present')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'present' ? 'bg-mist border-mist text-mistInk shadow-sm' : 'bg-mist/10 border-mist/25 text-mist'}">
+                    <!-- One-Tap Daily Check-In -->
+                    <div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-line/10">
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'present')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'present' ? 'bg-mist text-mistInk border-mist' : 'bg-app border-line/10 text-sub hover:text-mist'}">
                         P • Present
                       </button>
-                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'absent')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'absent' ? 'bg-rose-500 border-rose-500 text-white shadow-sm' : 'bg-rose-500/10 border-rose-500/25 text-rose-600 dark:text-rose-300'}">
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'absent')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'absent' ? 'bg-rose-500 text-white border-rose-500' : 'bg-app border-line/10 text-sub hover:text-rose-500'}">
                         A • Absent
                       </button>
-                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'cancelled')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'cancelled' ? 'bg-sub border-sub text-app' : 'bg-elevated border-line/12 text-sub'}">
+                      <button onclick="oneTapCheckIn('${ui.selectedDay}', '${slot.id}', 'cancelled')" class="pressable py-1.5 rounded-xl text-[10px] font-bold border ${checkStatus === 'cancelled' ? 'bg-elevated text-ink border-line/25' : 'bg-app border-line/10 text-muted'}">
                         Off • Cancel
                       </button>
                     </div>
                   </div>
                 `;
               }).join('') : `
-                <div class="theme-card p-6 rounded-2xl bg-card border border-dashed border-line/20 text-center space-y-2">
+                <div class="theme-card p-6 rounded-2xl bg-card border border-dashed border-line/20 text-center space-y-1.5">
                   <p class="text-xs font-bold text-ink">No classes scheduled for ${DAY_FULL[ui.selectedDay]}</p>
-                  <p class="text-[11px] text-sub">Tap <strong class="text-ink">+ Class</strong> or <strong class="text-mist">✨ Import</strong> to add your timetable.</p>
+                  <p class="text-[11px] text-sub">Tap <strong class="text-mist">+ Class</strong> or <strong class="text-mist">✨ Import</strong> to add your schedule.</p>
                 </div>
               `}
             </div>
@@ -1801,78 +1957,59 @@
     }
 
     // =========================================================================
-    // VIEW 2: RECOVERY ENGINE (WITH GEMINI AI GENERATOR)
+    // VIEW 2: ACADEMIC RECOVERY ENGINE
     // =========================================================================
     function renderRecovery() {
-      const doneCount = workspace.recoveryTasks.filter(t => t.done).length;
-      const total = workspace.recoveryTasks.length || 1;
-      const pct = Math.round((doneCount / total) * 100);
-      const lowSubs = workspace.subjects.filter(s => getSubjectPct(s) < workspace.profile.threshold);
-
-      const stages = [
-        { num: '01', label: 'Notice', active: true },
-        { num: '02', label: 'Understand', active: true },
-        { num: '03', label: 'Plan', active: workspace.recoveryTasks.length > 0 },
-        { num: '04', label: 'Connect', active: doneCount >= 1 },
-        { num: '05', label: 'Adapt', active: doneCount >= 3 }
-      ];
+      const total = workspace.recoveryTasks.length;
+      const done = workspace.recoveryTasks.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 100;
+      const stages = ['Notice', 'Understand', 'Plan', 'Connect', 'Adapt'];
+      const activeStage = pct === 100 ? 4 : pct >= 50 ? 3 : total > 0 ? 2 : 0;
 
       return `
-        <div class="space-y-5">
+        <div class="space-y-4">
           <div class="flex items-start justify-between gap-2">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-widest text-mist">Core Innovation</span>
               <h2 class="text-xl font-extrabold text-ink">Recovery Engine</h2>
             </div>
-            <button onclick="generateAIRecoveryPlan()" ${ui.aiGeneratingRecovery ? 'disabled' : ''} class="pressable px-3 py-2 rounded-xl bg-mist text-mistInk text-[11px] font-extrabold flex items-center gap-1.5 shadow-md shadow-mist/25 disabled:opacity-60">
-              ${ui.aiGeneratingRecovery ? '<span class="w-3.5 h-3.5 border-2 border-mistInk border-t-transparent rounded-full spinner"></span><span>Thinking...</span>' : '<span>✨ AI Plan</span>'}
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="generateSmartRuleRecoveryPlan()" title="Auto-build plan from live data (No API key needed)" class="pressable px-2.5 py-2 rounded-xl bg-card border border-line/15 text-ink text-[11px] font-bold theme-card">
+                ⚡ Auto
+              </button>
+              <button onclick="generateAIRecoveryPlan()" ${ui.aiGeneratingRecovery ? 'disabled' : ''} class="pressable px-3 py-2 rounded-xl bg-mist text-mistInk text-[11px] font-extrabold flex items-center gap-1.5 shadow-md shadow-mist/25 disabled:opacity-60">
+                ${ui.aiGeneratingRecovery ? '<span class="w-3.5 h-3.5 border-2 border-mistInk border-t-transparent rounded-full spinner"></span><span>Thinking...</span>' : '<span>✨ AI Plan</span>'}
+              </button>
+            </div>
           </div>
 
-          <!-- 5-Stage Dynamic Pipeline -->
-          <div class="theme-card p-3.5 rounded-2xl bg-card border border-line/12">
-            <div class="grid grid-cols-5 gap-1 text-center">
-              ${stages.map(st => `
-                <div class="flex flex-col items-center">
-                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-extrabold mb-1 transition-all duration-300 ${st.active ? 'bg-mist text-mistInk shadow-md shadow-mist/30 scale-105' : 'bg-elevated text-muted border border-line/12'}">
-                    ${st.num}
-                  </div>
-                  <span class="text-[9px] font-bold ${st.active ? 'text-ink' : 'text-muted'}">${st.label}</span>
+          <!-- 5-Stage Pipeline -->
+          <div class="theme-card p-4 rounded-2xl bg-card border border-line/12 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-ink">Recovery Progress</span>
+              <span class="font-extrabold text-mist">${done}/${total} Completed (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-line/12 rounded-full overflow-hidden">
+              <div class="smooth-bar h-full bg-mist rounded-full" style="width: ${pct}%"></div>
+            </div>
+            <div class="grid grid-cols-5 gap-1 pt-1">
+              ${stages.map((st, idx) => `
+                <div class="text-center py-1 rounded-lg text-[9px] font-bold ${idx <= activeStage ? 'bg-mist/15 text-mist' : 'bg-app text-muted'}">
+                  ${st}
                 </div>
               `).join('')}
             </div>
           </div>
 
-          <!-- Connected Risk Breakdown -->
-          <div class="grid grid-cols-3 gap-2">
-            <div class="theme-card p-3 rounded-2xl bg-card border border-line/12">
-              <p class="text-[10px] text-sub">At-Risk Courses</p>
-              <p class="text-base font-extrabold ${lowSubs.length ? 'text-rose-500 dark:text-rose-400' : 'text-mist'} mt-0.5">${lowSubs.length}</p>
-            </div>
-            <div class="theme-card p-3 rounded-2xl bg-card border border-line/12">
-              <p class="text-[10px] text-sub">Syllabus Done</p>
-              <p class="text-base font-extrabold text-amber-600 dark:text-amber-300 mt-0.5">${getOverallSyllabusPct()}%</p>
-            </div>
-            <div class="theme-card p-3 rounded-2xl bg-card border border-line/12">
-              <p class="text-[10px] text-sub">Req. SGPA</p>
-              <p class="text-base font-extrabold text-mist mt-0.5">${getRequiredSgpa().toFixed(2)}</p>
-            </div>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="theme-card p-4 rounded-2xl bg-gradient-to-br from-card to-elevated border border-mist/30 space-y-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-ink">Recovery Progress</span>
-              <span class="font-extrabold text-mist">${doneCount}/${workspace.recoveryTasks.length} (${pct}%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-line/12 rounded-full overflow-hidden">
-              <div class="smooth-bar h-full bg-gradient-to-r from-emerald-500 to-mist rounded-full" style="width: ${pct}%"></div>
-            </div>
-          </div>
+          <!-- Manual Add Recovery Step -->
+          <form onsubmit="handleAddRecoveryTask(event)" class="flex gap-2">
+            <input id="manual-recovery-input" type="text" placeholder="Add a custom recovery step..." class="flex-1 bg-card border border-line/15 rounded-xl px-3 py-2 text-xs text-ink placeholder-muted outline-none focus:border-mist" />
+            <button type="submit" class="pressable px-3.5 py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold">+ Add</button>
+          </form>
 
           <!-- Checklist -->
           <section class="space-y-2.5">
-            ${workspace.recoveryTasks.map(task => {
+            ${workspace.recoveryTasks.length ? workspace.recoveryTasks.map(task => {
               const prioClass = task.priority === 'Critical'
                 ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
                 : task.priority === 'High'
@@ -1885,16 +2022,21 @@
                   </button>
                   <div onclick="toggleRecoveryTask('${task.id}')" class="flex-1 min-w-0 cursor-pointer">
                     <div class="flex items-center gap-2 mb-1 flex-wrap">
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${prioClass}">${task.priority}</span>
-                      <span class="text-[10px] font-semibold text-sub">${task.tag}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${prioClass}">${esc(task.priority)}</span>
+                      <span class="text-[10px] font-semibold text-sub">${esc(task.tag)}</span>
                     </div>
-                    <p class="text-xs font-bold ${task.done ? 'line-through text-muted' : 'text-ink'}">${task.title}</p>
-                    <p class="text-[11px] text-sub mt-0.5">${task.impact}</p>
+                    <p class="text-xs font-bold ${task.done ? 'line-through text-muted' : 'text-ink'}">${esc(task.title)}</p>
+                    <p class="text-[11px] text-sub mt-0.5">${esc(task.impact)}</p>
                   </div>
                   <button onclick="deleteRecoveryTask('${task.id}')" class="pressable p-1 text-muted hover:text-rose-500">✕</button>
                 </div>
               `;
-            }).join('')}
+            }).join('') : `
+              <div class="theme-card p-6 rounded-2xl bg-card border border-dashed border-line/20 text-center space-y-1.5">
+                <p class="text-xs font-bold text-ink">No recovery tasks yet</p>
+                <p class="text-[11px] text-sub">Tap <strong class="text-ink">⚡ Auto</strong> to scan your subjects or add a custom task above.</p>
+              </div>
+            `}
           </section>
         </div>
       `;
@@ -1904,46 +2046,40 @@
     // VIEW 3: ATTENDANCE GUARDIAN
     // =========================================================================
     function renderAttendance() {
-      const overall = getOverallAttendance();
+      const overall = getOverallAttendancePct();
       const thPct = workspace.profile.threshold;
-      const radius = 38;
-      const circumference = 2 * Math.PI * radius;
-      const offset = circumference - (overall / 100) * circumference;
+      const r = 30;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (overall / 100) * circ;
 
       return `
-        <div class="space-y-5">
+        <div class="space-y-4">
           <div class="flex items-center justify-between">
             <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-mist">Threshold: ${thPct}%</span>
               <h2 class="text-xl font-extrabold text-ink">Attendance Guardian</h2>
-              <p class="text-xs text-sub mt-0.5">Threshold: <strong class="text-mist">${thPct}%</strong></p>
             </div>
-            <button onclick="openSubjectModal()" class="pressable px-3 py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold shadow-md shadow-mist/25">
-              + Subject
-            </button>
+            <button onclick="openSubjectModal()" class="pressable px-3 py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold">+ Subject</button>
           </div>
 
-          <!-- Overall SVG Ring -->
+          <!-- Overall Ring Card -->
           <div class="theme-card p-4 rounded-2xl bg-card border border-line/12 flex items-center gap-4">
-            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
-              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
-                <circle cx="48" cy="48" r="${radius}" stroke="var(--ring-track)" stroke-width="8" fill="none" />
-                <circle cx="48" cy="48" r="${radius}" stroke="${overall >= thPct ? 'rgb(var(--accent))' : '#f43f5e'}" stroke-width="8" fill="none"
-                  stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" class="smooth-ring" />
+            <div class="relative w-[72px] h-[72px] shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="${r}" fill="none" stroke="rgb(var(--border-line) / 0.12)" stroke-width="7" />
+                <circle cx="36" cy="36" r="${r}" fill="none" stroke="${overall < thPct ? '#f43f5e' : 'rgb(var(--accent-mist))'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" class="ring-progress" />
               </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span class="text-lg font-extrabold text-ink">${overall}%</span>
-                <span class="text-[9px] text-sub uppercase font-bold">Overall</span>
-              </div>
+              <div class="absolute inset-0 flex items-center justify-center text-sm font-extrabold text-ink">${overall}%</div>
             </div>
             <div class="space-y-1">
-              <p class="text-xs font-bold text-ink">${workspace.profile.name} • ${workspace.profile.section}</p>
+              <p class="text-xs font-bold text-ink">${esc(workspace.profile.name)} • ${esc(workspace.profile.section)}</p>
               <p class="text-[11px] text-sub leading-relaxed">Log Present, Absent, Duty Leave, or Cancelled with instant recovery math & Undo.</p>
             </div>
           </div>
 
           <!-- Subject Cards -->
           <div class="space-y-3">
-            ${workspace.subjects.map(sub => {
+            ${workspace.subjects.length ? workspace.subjects.map(sub => {
               const pct = getSubjectPct(sub);
               const needed = getClassesToRecover(sub);
               const safeMiss = getSafeMissCount(sub);
@@ -1956,76 +2092,75 @@
                   <div class="flex items-start justify-between gap-2">
                     <div>
                       <div class="flex items-center gap-2">
-                        <h3 class="text-sm font-extrabold text-ink">${sub.code}</h3>
-                        <button onclick="openSubjectModal('${sub.code}')" class="text-[10px] text-sub hover:text-mist font-semibold">Edit</button>
-                        <button onclick="deleteSubject('${sub.code}')" class="text-[10px] text-muted hover:text-rose-500 font-semibold">Del</button>
+                        <h3 class="text-sm font-extrabold text-ink">${esc(sub.code)}</h3>
+                        <button onclick="openSubjectModal('${esc(sub.code)}')" class="text-[10px] text-sub hover:text-mist font-semibold">Edit</button>
+                        <button onclick="deleteSubject('${esc(sub.code)}')" class="text-[10px] text-muted hover:text-rose-500 font-semibold">Del</button>
                       </div>
-                      <p class="text-[11px] text-sub mt-0.5">R: ${sub.room} • ${sub.attended}/${sub.total} classes</p>
+                      <p class="text-[11px] text-sub mt-0.5">R: ${esc(sub.room)} • ${sub.attended}/${sub.total} classes</p>
                     </div>
-                    <span class="text-lg font-extrabold ${isBelow ? 'text-rose-500 dark:text-rose-400' : isBorder ? 'text-amber-600 dark:text-amber-400' : 'text-mist'}">${pct}%</span>
+                    <span class="text-lg font-extrabold ${isBelow ? 'text-rose-500' : 'text-mist'}">${pct}%</span>
                   </div>
 
-                  <div class="relative w-full h-2 bg-line/12 rounded-full overflow-hidden">
+                  <div class="w-full h-1.5 bg-line/12 rounded-full overflow-hidden">
                     <div class="smooth-bar h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
-                    <div class="absolute top-0 bottom-0 w-0.5 bg-ink/50" style="left: ${thPct}%"></div>
                   </div>
 
-                  <div class="text-[11px] font-medium px-3 py-2 rounded-xl ${isBelow ? 'bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/20' : 'bg-mist/12 text-mist border border-mist/25'}">
+                  <p class="text-[11px] font-semibold ${isBelow ? 'text-rose-500 dark:text-rose-300' : 'text-sub'}">
                     ${isBelow
-                      ? `⚠️ Attend next <strong>${needed}</strong> class${needed > 1 ? 'es' : ''} to reach ${thPct}%.`
-                      : `✅ Safe to miss <strong>${safeMiss}</strong> class${safeMiss === 1 ? '' : 'es'} and stay ≥ ${thPct}%.`}
-                  </div>
+                      ? `⚠️ Attend next <strong>${needed}</strong> class${needed === 1 ? '' : 'es'} continuously to hit ${thPct}%.`
+                      : `✓ Safe zone — you can safely miss <strong>${safeMiss}</strong> class${safeMiss === 1 ? '' : 'es'}.`}
+                  </p>
 
                   <div class="grid grid-cols-4 gap-1.5">
-                    <button onclick="logAttendance('${sub.code}', 'present')" class="pressable py-2 rounded-xl bg-mist/15 border border-mist/30 text-mist text-[10px] font-bold">Present</button>
-                    <button onclick="logAttendance('${sub.code}', 'absent')" class="pressable py-2 rounded-xl bg-rose-500/12 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold">Absent</button>
-                    <button onclick="logAttendance('${sub.code}', 'duty')" class="pressable py-2 rounded-xl bg-teal-500/12 border border-teal-500/30 text-teal-700 dark:text-teal-300 text-[10px] font-bold">Duty L.</button>
-                    <button onclick="logAttendance('${sub.code}', 'cancelled')" class="pressable py-2 rounded-xl bg-elevated border border-line/12 text-sub text-[10px] font-bold">Cancel</button>
+                    <button onclick="logAttendance('${esc(sub.code)}', 'present')" class="pressable py-2 rounded-xl bg-mist/15 border border-mist/30 text-mist text-[10px] font-bold">Present</button>
+                    <button onclick="logAttendance('${esc(sub.code)}', 'absent')" class="pressable py-2 rounded-xl bg-rose-500/12 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold">Absent</button>
+                    <button onclick="logAttendance('${esc(sub.code)}', 'duty')" class="pressable py-2 rounded-xl bg-teal-500/12 border border-teal-500/30 text-teal-700 dark:text-teal-300 text-[10px] font-bold">Duty L.</button>
+                    <button onclick="logAttendance('${esc(sub.code)}', 'cancelled')" class="pressable py-2 rounded-xl bg-elevated border border-line/12 text-sub text-[10px] font-bold">Cancel</button>
                   </div>
                 </div>
               `;
-            }).join('')}
+            }).join('') : `
+              <div class="theme-card p-6 rounded-2xl bg-card border border-dashed border-line/20 text-center space-y-1.5">
+                <p class="text-xs font-bold text-ink">No subjects added yet</p>
+                <p class="text-[11px] text-sub">Tap <strong class="text-mist">+ Subject</strong> above to start tracking your attendance.</p>
+              </div>
+            `}
           </div>
         </div>
       `;
     }
 
     // =========================================================================
-    // VIEW 4: EXAM HUB & ACADEMIC CONNECT
+    // VIEW 4: EXAM PREP HUB + ACADEMIC CONNECT
     // =========================================================================
     function renderExamHub() {
       return `
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-xl font-extrabold text-ink">Exam Hub & Connect</h2>
-              <p class="text-xs text-sub mt-0.5">Syllabus tracker & peer/mentor Q&A.</p>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-mist">Prepare Smarter</span>
+              <h2 class="text-xl font-extrabold text-ink">Exam Hub</h2>
             </div>
-          </div>
-
-          <!-- Sub-tab Switcher -->
-          <div class="theme-card grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-card border border-line/12">
-            <button onclick="setExamSubTab('syllabus')" class="pressable py-2 rounded-xl text-xs font-extrabold ${ui.examSubTab === 'syllabus' ? 'bg-mist text-mistInk shadow-sm' : 'text-sub'}">
-              Syllabus Tracker
-            </button>
-            <button onclick="setExamSubTab('connect')" class="pressable py-2 rounded-xl text-xs font-extrabold ${ui.examSubTab === 'connect' ? 'bg-mist text-mistInk shadow-sm' : 'text-sub'}">
-              Academic Connect
-            </button>
+            <div class="flex bg-card border border-line/12 rounded-xl p-1">
+              <button onclick="setExamSubTab('syllabus')" class="pressable px-2.5 py-1 rounded-lg text-[11px] font-bold ${ui.examSubTab === 'syllabus' ? 'bg-mist text-mistInk' : 'text-sub'}">Syllabus</button>
+              <button onclick="setExamSubTab('connect')" class="pressable px-2.5 py-1 rounded-lg text-[11px] font-bold ${ui.examSubTab === 'connect' ? 'bg-mist text-mistInk' : 'text-sub'}">Connect</button>
+            </div>
           </div>
 
           ${ui.examSubTab === 'syllabus' ? `
             <div class="space-y-2.5">
-              ${workspace.subjects.map(sub => {
+              ${workspace.subjects.length ? workspace.subjects.map(sub => {
                 const pct = getSubjectSyllabusPct(sub);
+                const daysLeft = getExamDaysLeft(sub);
                 const isOpen = !!ui.openAccordions[sub.code];
                 return `
                   <div class="theme-card rounded-2xl bg-card border border-line/12 overflow-hidden">
-                    <button onclick="toggleAccordion('${sub.code}')" class="pressable w-full p-4 text-left flex items-center justify-between gap-3">
+                    <button onclick="toggleAccordion('${esc(sub.code)}')" class="pressable w-full p-4 text-left flex items-center justify-between gap-3">
                       <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between mb-1.5">
                           <div class="flex items-center gap-2">
-                            <span class="text-sm font-extrabold text-ink">${sub.code}</span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">${sub.examDays}d left</span>
+                            <span class="text-sm font-extrabold text-ink">${esc(sub.code)}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">${daysLeft}d left</span>
                           </div>
                           <span class="text-xs font-extrabold text-mist">${pct}%</span>
                         </div>
@@ -2033,54 +2168,65 @@
                           <div class="smooth-bar h-full bg-mist rounded-full" style="width: ${pct}%"></div>
                         </div>
                       </div>
-                      <svg id="acc-chev-${sub.code}" class="accordion-chevron w-4 h-4 text-sub shrink-0 ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <svg id="acc-chev-${esc(sub.code)}" class="accordion-chevron w-4 h-4 text-sub shrink-0 ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                       </svg>
                     </button>
 
-                    <div id="acc-body-${sub.code}" class="accordion-body ${isOpen ? 'open' : ''}">
+                    <div id="acc-body-${esc(sub.code)}" class="accordion-body ${isOpen ? 'open' : ''}">
                       <div class="accordion-inner px-4 pb-4 space-y-2.5 border-t border-line/10 pt-3">
                         <div class="flex items-center justify-between text-[11px] bg-app px-3 py-2 rounded-xl border border-line/10">
-                          <span class="text-sub">Exam Countdown</span>
+                          <div>
+                            <span class="text-sub block">Exam Countdown</span>
+                            <span class="text-[10px] text-muted">${esc(sub.examDate || '')}</span>
+                          </div>
                           <div class="flex items-center gap-2">
-                            <button onclick="updateExamDays('${sub.code}', -1)" class="pressable w-6 h-6 rounded-lg bg-card border border-line/12 text-ink font-bold">-</button>
-                            <span class="font-bold text-amber-700 dark:text-amber-300">${sub.examDays} days</span>
-                            <button onclick="updateExamDays('${sub.code}', 1)" class="pressable w-6 h-6 rounded-lg bg-card border border-line/12 text-ink font-bold">+</button>
+                            <button onclick="updateExamDays('${esc(sub.code)}', -1)" class="pressable w-6 h-6 rounded-lg bg-card border border-line/12 text-ink font-bold">-</button>
+                            <span class="font-bold text-amber-700 dark:text-amber-300">${daysLeft} days</span>
+                            <button onclick="updateExamDays('${esc(sub.code)}', 1)" class="pressable w-6 h-6 rounded-lg bg-card border border-line/12 text-ink font-bold">+</button>
                           </div>
                         </div>
 
                         <div class="space-y-1.5">
                           ${(sub.topics || []).map(t => `
-                            <div onclick="toggleTopic('${sub.code}', '${t.id}')" class="pressable cursor-pointer p-2.5 rounded-xl bg-app hover:bg-elevated border border-line/10 flex items-center gap-2.5">
-                              <div class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${t.done ? 'bg-mist border-mist text-mistInk' : 'border-muted'}">
-                                ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                            <div class="p-2.5 rounded-xl bg-app hover:bg-elevated border border-line/10 flex items-center justify-between gap-2">
+                              <div onclick="toggleTopic('${esc(sub.code)}', '${t.id}')" class="pressable cursor-pointer flex items-center gap-2.5 flex-1 min-w-0">
+                                <div class="w-4 h-4 rounded flex items-center justify-center shrink-0 border ${t.done ? 'bg-mist border-mist text-mistInk' : 'border-muted'}">
+                                  ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                                </div>
+                                <span class="text-xs font-medium truncate ${t.done ? 'line-through text-muted' : 'text-ink'}">${esc(t.title)}</span>
                               </div>
-                              <span class="text-xs font-medium ${t.done ? 'line-through text-muted' : 'text-ink'}">${t.title}</span>
+                              <button onclick="deleteTopic('${esc(sub.code)}', '${t.id}')" title="Delete topic" class="pressable px-1 text-muted hover:text-rose-500 text-xs shrink-0">✕</button>
                             </div>
                           `).join('')}
                         </div>
 
-                        <form onsubmit="addTopic(event, '${sub.code}')" class="flex gap-2 pt-1">
-                          <input id="new-topic-${sub.code}" type="text" placeholder="Add syllabus topic..." class="flex-1 bg-app border border-line/15 rounded-xl px-3 py-1.5 text-xs text-ink placeholder-muted outline-none focus:border-mist" />
+                        <form onsubmit="addTopic(event, '${esc(sub.code)}')" class="flex gap-2 pt-1">
+                          <input id="new-topic-${esc(sub.code)}" type="text" placeholder="Add syllabus topic..." class="flex-1 bg-app border border-line/15 rounded-xl px-3 py-1.5 text-xs text-ink placeholder-muted outline-none focus:border-mist" />
                           <button type="submit" class="pressable px-3 py-1.5 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Add</button>
                         </form>
                       </div>
                     </div>
                   </div>
                 `;
-              }).join('')}
+              }).join('') : `
+                <div class="theme-card p-6 rounded-2xl bg-card border border-dashed border-line/20 text-center space-y-1.5">
+                  <p class="text-xs font-bold text-ink">No subjects yet</p>
+                  <p class="text-[11px] text-sub">Add subjects in the <strong class="text-mist">Attend</strong> tab to track syllabus units and exams.</p>
+                </div>
+              `}
             </div>
           ` : `
             <div class="space-y-3">
               <form onsubmit="addConnectPost(event)" class="theme-card p-3.5 rounded-2xl bg-card border border-line/12 space-y-2.5">
                 <div class="flex items-center gap-2">
                   <select id="connect-course" class="bg-app border border-line/15 rounded-xl px-2.5 py-1.5 text-xs font-bold text-mist outline-none">
-                    ${workspace.subjects.map(s => `<option value="${s.code}">${s.code}</option>`).join('')}
+                    ${workspace.subjects.length ? workspace.subjects.map(s => `<option value="${esc(s.code)}">${esc(s.code)}</option>`).join('') : '<option value="GENERAL">GENERAL</option>'}
                   </select>
-                  <span class="text-[11px] text-sub">Ask teachers, seniors, or peers</span>
+                  <span class="text-[11px] text-sub">Personal notes & doubts log</span>
                 </div>
-                <textarea id="connect-question" rows="2" placeholder="Ask a doubt or share a revision tip..." class="w-full bg-app border border-line/15 rounded-xl p-2.5 text-xs text-ink placeholder-muted outline-none focus:border-mist resize-none"></textarea>
-                <button type="submit" class="pressable w-full py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Post Question</button>
+                <textarea id="connect-question" rows="2" placeholder="Log a doubt to ask your professor or save a revision tip..." class="w-full bg-app border border-line/15 rounded-xl p-2.5 text-xs text-ink placeholder-muted outline-none focus:border-mist resize-none"></textarea>
+                <button type="submit" class="pressable w-full py-2 rounded-xl bg-mist text-mistInk text-xs font-extrabold">Save Note / Doubt</button>
               </form>
 
               <div class="space-y-2.5">
@@ -2088,12 +2234,12 @@
                   <div class="theme-card p-3.5 rounded-2xl bg-card border border-line/12 space-y-1.5">
                     <div class="flex items-center justify-between">
                       <div class="flex items-center gap-2">
-                        <span class="text-xs font-extrabold text-ink">${post.author}</span>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mist/15 text-mist">${post.course}</span>
+                        <span class="text-xs font-extrabold text-ink">${esc(post.author)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mist/15 text-mist">${esc(post.course)}</span>
                       </div>
-                      <span class="text-[10px] text-muted">${post.time}</span>
+                      <span class="text-[10px] text-muted">${esc(post.time)}</span>
                     </div>
-                    <p class="text-xs text-sub leading-relaxed">${post.question}</p>
+                    <p class="text-xs text-sub leading-relaxed">${esc(post.question)}</p>
                   </div>
                 `).join('')}
               </div>
@@ -2107,69 +2253,65 @@
     // VIEW 5: CGPA GROWTH TRACKER
     // =========================================================================
     function renderCgpa() {
+      const sems = workspace.cgpa.semesters || [];
       const current = getCurrentCgpa();
       const req = getRequiredSgpa();
-      const feas = req <= 8.8
-        ? { label: 'Achievable', cls: 'text-mist bg-mist/15 border-mist/30', note: 'Consistent performance keeps your target comfortably within reach.' }
-        : req <= 9.6
-        ? { label: 'Stretch Goal', cls: 'text-amber-700 dark:text-amber-300 bg-amber-500/15 border-amber-500/30', note: 'Requires A/O grades in high-credit core subjects.' }
-        : { label: 'Very Tough', cls: 'text-rose-600 dark:text-rose-300 bg-rose-500/15 border-rose-500/30', note: req > 10 ? 'Exceeds 10.0 scale — adjust target or remaining semesters.' : 'Requires near-perfect scores in every course.' };
+      const feas = getCgpaFeasibility(req);
 
       return `
-        <div class="space-y-5">
-          <div class="flex items-center justify-between">
+        <div class="space-y-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-mist">My Academic Future</span>
+            <h2 class="text-xl font-extrabold text-ink">CGPA Growth Tracker</h2>
+          </div>
+
+          <!-- Current CGPA Summary -->
+          <div class="theme-card p-4 rounded-2xl bg-card border border-line/12 flex items-center justify-between">
             <div>
-              <h2 class="text-xl font-extrabold text-ink">CGPA Growth Tracker</h2>
-              <p class="text-xs text-sub mt-0.5">My Academic Future roadmap.</p>
+              <span class="text-[11px] font-semibold text-sub">Current CGPA</span>
+              <p class="text-3xl font-extrabold text-ink mt-0.5">${sems.length ? current.toFixed(2) : '—'}</p>
             </div>
-            <div class="flex items-center gap-1.5">
-              ${workspace.cgpa.semesters.length > 0 ? `
-                <button onclick="removeSemester()" class="pressable px-2.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-bold text-rose-600 dark:text-rose-300">- Sem</button>
-              ` : ''}
-              <button onclick="addSemester()" class="pressable px-3 py-1.5 rounded-xl bg-card border border-line/15 text-xs font-bold text-mist theme-card">+ Sem</button>
+            <div class="text-right">
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-mist/15 text-mist">${sems.length} Sem${sems.length === 1 ? '' : 's'} Done</span>
+              <p class="text-[11px] text-sub mt-1.5">Scale: 10.00</p>
             </div>
           </div>
 
-          <!-- Current CGPA + Editable Semester Bars -->
-          <div class="theme-card p-4 rounded-2xl bg-card border border-line/12 space-y-4">
-            <div class="flex items-end justify-between">
-              <div>
-                <span class="text-[11px] text-sub font-medium">Current CGPA</span>
-                <p class="text-3xl font-extrabold text-ink mt-0.5">${current.toFixed(2)} <span class="text-xs font-semibold text-sub">/ 10.0</span></p>
+          <!-- Completed Semesters -->
+          <div class="theme-card p-4 rounded-2xl bg-card border border-line/12 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-ink">Completed Semesters</h3>
+              <div class="flex items-center gap-1.5">
+                <button onclick="removeLastSemester()" ${sems.length === 0 ? 'disabled' : ''} class="pressable px-2.5 py-1 rounded-lg bg-elevated border border-line/12 text-sub text-[11px] font-bold disabled:opacity-40">− Sem</button>
+                <button onclick="addSemester()" class="pressable px-2.5 py-1 rounded-lg bg-mist text-mistInk text-[11px] font-extrabold">+ Sem</button>
               </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-mist/15 text-mist">${workspace.cgpa.semesters.length} Sems Done</span>
             </div>
 
-            <div class="flex gap-2.5 overflow-x-auto pb-1 items-end">
-              ${workspace.cgpa.semesters.length ? workspace.cgpa.semesters.map((s, idx) => {
-                const hPct = Math.max(20, Math.round((s.sgpa / 10) * 100));
-                return `
-                  <div class="shrink-0 w-16 flex flex-col items-center gap-1.5">
-                    <input type="number" step="0.1" min="0" max="10" value="${s.sgpa}" onchange="updateSemesterSgpa(${idx}, this.value)"
-                      class="w-12 text-center bg-app border border-line/15 rounded-lg py-0.5 text-[11px] font-bold text-mist outline-none focus:border-mist" />
-                    <div class="w-full bg-line/10 rounded-xl h-20 flex items-end overflow-hidden p-1">
-                      <div class="smooth-bar w-full rounded-lg bg-gradient-to-t from-emerald-600 to-mist" style="height: ${hPct}%"></div>
-                    </div>
-                    <span class="text-[10px] font-medium text-sub">${s.label}</span>
+            ${sems.length ? `
+              <div class="grid grid-cols-2 gap-2">
+                ${sems.map((val, idx) => `
+                  <div class="p-2.5 rounded-xl bg-app border border-line/10 flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-sub">Sem ${idx + 1}</span>
+                    <input type="number" step="0.01" min="0" max="10" value="${val.toFixed(2)}" onchange="updateSemesterSgpa(${idx}, this.value)" class="w-16 bg-card border border-line/15 rounded-lg px-2 py-1 text-xs font-extrabold text-ink text-right outline-none focus:border-mist" />
                   </div>
-                `;
-              }).join('') : `
-                <p class="text-xs text-sub py-3 w-full text-center">No completed semesters yet. Tap <strong class="text-mist">+ Sem</strong> to add past SGPAs.</p>
-              `}
-            </div>
+                `).join('')}
+              </div>
+            ` : `
+              <p class="text-[11px] text-sub text-center py-2">No completed semesters yet — set your Target CGPA below.</p>
+            `}
           </div>
 
           <!-- Interactive Target Calculator -->
           <div class="theme-card p-4 rounded-2xl bg-gradient-to-br from-card to-elevated border border-mist/35 space-y-4 glow-brand">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-ink">Target Simulator</h3>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${feas.cls}">${feas.label}</span>
+              <span id="cgpa-feas-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${feas.cls}">${feas.label}</span>
             </div>
 
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs">
                 <span class="text-sub font-medium">Target CGPA</span>
-                <span class="font-extrabold text-mist">${workspace.cgpa.targetCgpa.toFixed(2)}</span>
+                <span id="cgpa-target-val" class="font-extrabold text-mist">${workspace.cgpa.targetCgpa.toFixed(2)}</span>
               </div>
               <input type="range" min="6.5" max="9.8" step="0.05" value="${workspace.cgpa.targetCgpa}" oninput="updateTargetCgpa(this.value)" class="w-full" />
             </div>
@@ -2190,10 +2332,10 @@
 
             <div class="p-3.5 rounded-xl bg-app border border-line/12 text-center space-y-1">
               <p class="text-[11px] text-sub">Required Avg SGPA in Next ${workspace.cgpa.remainingSems} Sem${workspace.cgpa.remainingSems > 1 ? 's' : ''}</p>
-              <p class="text-2xl font-extrabold ${req > 10 ? 'text-rose-500 dark:text-rose-400' : 'text-ink'}">
+              <p id="cgpa-req-val" class="text-2xl font-extrabold ${req > 10 ? 'text-rose-500 dark:text-rose-400' : 'text-ink'}">
                 ${req > 10 ? '> 10.00' : req.toFixed(2)} <span class="text-xs font-medium text-sub">SGPA</span>
               </p>
-              <p class="text-[11px] text-sub pt-0.5">${feas.note}</p>
+              <p id="cgpa-feas-note" class="text-[11px] text-sub pt-0.5">${feas.note}</p>
             </div>
           </div>
         </div>
@@ -2201,45 +2343,80 @@
     }
 
     // =========================================================================
-    // MASTER RENDER
+    // MASTER RENDER & RIPPLE ENGINE
     // =========================================================================
-    function render(animateScreen = false) {
-      document.getElementById('header-avatar').textContent = (workspace.profile.name || 'K')[0].toUpperCase();
-      document.getElementById('header-greeting').textContent = `Hi, ${workspace.profile.name}`;
-      document.getElementById('header-section').textContent = workspace.profile.section;
+    function render() {
+      // Update Header
+      const hdrAvatar = document.getElementById('hdr-avatar');
+      const hdrSub = document.getElementById('hdr-subtitle');
+      if (hdrAvatar) hdrAvatar.textContent = (workspace.profile.name || 'K').charAt(0).toUpperCase();
+      if (hdrSub) hdrSub.textContent = `${workspace.profile.name} • ${workspace.profile.section}`;
 
+      // Update Recovery Badge
+      const badge = document.getElementById('recovery-badge');
+      const pending = workspace.recoveryTasks.filter(t => !t.done).length;
+      if (badge) {
+        badge.textContent = pending;
+        badge.classList.toggle('hidden', pending === 0);
+      }
+
+      // Render Active View
       const main = document.getElementById('main-content');
-      let content = '';
-      if (ui.activeTab === 'home') content = renderHome();
-      else if (ui.activeTab === 'recovery') content = renderRecovery();
-      else if (ui.activeTab === 'attendance') content = renderAttendance();
-      else if (ui.activeTab === 'exam') content = renderExamHub();
-      else if (ui.activeTab === 'cgpa') content = renderCgpa();
-
-      const animClass = animateScreen ? (ui.slideDir === 'right' ? 'anim-slide-right' : 'anim-slide-left') : '';
-      main.innerHTML = `<div class="${animClass}">${content}</div>`;
+      const views = {
+        home: renderHome,
+        recovery: renderRecovery,
+        attendance: renderAttendance,
+        exam: renderExamHub,
+        cgpa: renderCgpa
+      };
+      const cls = ui.slideDir === 'right' ? 'view-slide-right' : 'view-slide-left';
+      main.innerHTML = `<div class="${cls}">${(views[ui.activeTab] || renderHome)()}</div>`;
 
       requestAnimationFrame(() => {
         updateNavPill();
-        if (ui.activeTab === 'home') {
-          positionSlidingPill('day-switcher', 'day-pill', DAYS.indexOf(ui.selectedDay));
-        }
+        updateDayPill();
       });
-
-      const allDone = workspace.recoveryTasks.length > 0 && workspace.recoveryTasks.every(t => t.done);
-      const badge = document.getElementById('recovery-badge');
-      if (badge) badge.classList.toggle('hidden', allDone);
     }
+
+    // Radial Touch Ripple on all .pressable buttons
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target.closest('.pressable');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const dot = document.createElement('span');
+      const size = Math.max(rect.width, rect.height) * 0.6;
+      dot.className = 'ripple-dot';
+      dot.style.width = dot.style.height = `${size}px`;
+      dot.style.left = `${e.clientX - rect.left - size / 2}px`;
+      dot.style.top = `${e.clientY - rect.top - size / 2}px`;
+      target.appendChild(dot);
+      setTimeout(() => dot.remove(), 560);
+    });
+
+    // Dynamic PWA Manifest for Add-to-Home-Screen
+    try {
+      const manifest = {
+        name: 'ACADEMIC360 • Student Companion',
+        short_name: 'ACADEMIC360',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#09090b',
+        theme_color: '#09090b'
+      };
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+      document.head.appendChild(link);
+    } catch (_) {}
 
     window.addEventListener('resize', () => {
       updateNavPill();
-      if (ui.activeTab === 'home') positionSlidingPill('day-switcher', 'day-pill', DAYS.indexOf(ui.selectedDay));
+      updateDayPill();
     });
 
-    window.onload = function () {
-      syncThemeUI();
-      render(true);
-    };
+    // Boot
+    initTheme();
+    render();
   </script>
 </body>
 </html>
